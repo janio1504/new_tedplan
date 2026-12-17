@@ -79,7 +79,6 @@ class MunicipioController {
           "id_conselho_municipal_saneamento_basico",
           //"cm.possui_conselho",
           //"cm.descricao_outros",
-          "id_dados_demograficos",
 
           "m.nome as municipio_nome",
           "m.codigo_ibge as municipio_codigo_ibge",
@@ -168,47 +167,7 @@ class MunicipioController {
 
           "simisab_nome_responsavel as simisab_responsavel",
           "simisab_telefone as simisab_telefone",
-          "simisab_email as simisab_email",
-
-          "dd.populacao_urbana as dd_populacao_urbana",
-          "dd.populacao_rural as dd_populacao_rural",
-          "dd.populacao_total as dd_populacao_total",
-          "dd.total_moradias as dd_total_moradias",
-
-          // Campos de dados demográficos completos
-          // "dd.OGM4001 as OGM4001",
-          // "dd.OGM4002 as OGM4002",
-          // "dd.OGM4003 as OGM4003",
-          // "dd.OGM4004 as OGM4004",
-          // "dd.OGM4005 as OGM4005",
-          // "dd.OGM4006 as OGM4006",
-          // "dd.OGM4007 as OGM4007",
-          // "dd.OGM4008 as OGM4008",
-          // "dd.OGM4009 as OGM4009",
-
-          // Campos de dados geográficos completos
-          // "dg.id_dados_geograficos as id_dados_geograficos",
-          // "dg.ogm0001 as OGM0001",
-          // "dg.ogm0002 as OGM0002",
-          // "dg.ogm0003 as OGM0003",
-          // "dg.ogm0004 as OGM0004",
-          // "dg.ogm0005 as OGM0005",
-          // "dg.ogm0006 as OGM0006",
-          // "dg.ogm0007 as OGM0007",
-          // "dg.ogm0008 as OGM0008",
-          // "dg.ogm0009 as OGM0009",
-          // "dg.ogm0010 as OGM0010",
-          // "dg.ogm0011 as OGM0011",
-          // "dg.ogm0012 as OGM0012",
-          // "dg.ogm0101 as OGM0101",
-          // "dg.ogm0102 as OGM0102",
-          // "dg.ogm0103 as OGM0103",
-          // "dg.ogm0104 as OGM0104",
-          // "dg.ogm0105 as OGM0105",
-          // "dg.ogm0106 as OGM0106",
-          // "dg.ogm0107 as OGM0107",
-          // "dg.ogm0108 as OGM0108",
-          // "dg.ogm0109 as OGM0109"
+          "simisab_email as simisab_email"
         )
         .from("tedplan.municipios as m")
         .where("m.id_municipio", municipioId)
@@ -255,16 +214,6 @@ class MunicipioController {
           "tedplan.conselho_municipal_saneamento_basico as cm",
           "m.id_municipio",
           "cm.id_municipio"
-        )
-        .leftJoin(
-          "tedplan.dados_demograficos as dd",
-          "m.id_municipio",
-          "dd.id_municipio"
-        )
-        .leftJoin(
-          "tedplan.dados_geograficos as dg",
-          "m.id_municipio",
-          "dg.id_municipio"
         )
         .first();
 
@@ -494,7 +443,8 @@ class MunicipioController {
       const shouldProcessConselhoMunicipal = hasKey("possui_conselho") || hasKey("descricao_outros");
       const shouldProcessResponsavelSimisab = hasAnyPrefix(["simisab_"]);
       const shouldProcessDadosGeograficos = hasAnyPrefix(["OGM0"]);
-      const shouldProcessDadosDemograficos = hasAnyPrefix(["dd_", "OGM4"]);
+      // tabela tedplan.dados_demograficos removida — demografia via indicadores/menu
+      const shouldProcessDadosDemograficos = false;
 
       if (shouldProcessMunicipio) {
         // Atualizar somente os campos enviados no payload (não sobrescrever com undefined)
@@ -991,9 +941,7 @@ class MunicipioController {
         await addDadosGeograficos();
       }
 
-      if (shouldProcessDadosDemograficos) {
-        await addDadosDemograficos();
-      }
+      // dados_demograficos: não processar (relação removida do schema)
 
       return response.status(200).json({ message: 'Dados salvos com sucesso' });
     } catch (error) {

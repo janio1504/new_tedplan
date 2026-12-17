@@ -1,0 +1,483 @@
+              SECRETARIA NACIONAL DE SANEAMENTO AMBIENTAL / MINISTÉRIO DAS CIDADES
+              SISTEMA NACIONAL DE INFORMAÇÕES EM SANEAMENTO BÁSICO - SINISA
+              INDICADORES DO MÓDULO RESÍDUOS SÓLIDOS
+              04/04/2025
+
+ GRUPO DO          NOME DO                       PALAVRA-                                                                          INFORMAÇÕES OBRIGATÓRIAS PARA O                                                                                                     INDICADOR CORRESPONDENTE OU                      ANO DE
+                                       CÓDIGO                       UNIDADE                                   FÓRMULA DE CÁLCULO                                             CONDIÇÕES PARA CÁLCULO                                INFORMAÇÕES
+INDICADOR         INDICADOR                       CHAVE                                                                                 CÁLCULO DO INDICADOR                                                                                                                  SIMILAR NO SNIS                       IMPLEMENTAÇÃO
+              Cobertura da
+                                                                                       𝐺𝑇𝑅0201                                                                                                                    GTR0201: População total coberta pelo serviço de    IN015 - Taxa de cobertura do serviço de
+              população total com                Cobertura,                                    𝑥 100
+ Cobertura                             IRS0001                      percentual         𝐷𝐹𝐸0001                                               GTR0201 e DFE0001                               -                    coleta indiferenciada direta ou indireta            coleta de RDO em relação à população total        Ano 01
+              coleta de resíduos                 População
+                                                                                                                                                                                                                  DFE0001: População total residente                  (urbana + rural) do município
+              sólidos domiciliares
+              Cobertura da                                                             𝐺𝑇𝑅0202
+                                                                                               𝑥 100                                                                                                              GTR0202: População urbana coberta pelo serviço      IN016 - Taxa de cobertura do serviço de
+              população urbana com               Cobertura,                            𝐷𝐹𝐸0002
+ Cobertura                             IRS0002                      percentual                                                               GTR0202 e DFE0002                               -                    de coleta indiferenciada direta ou indireta         coleta de RDO em relação à população              Ano 01
+              coleta de resíduos                 População
+                                                                                                                                                                                                                  DFE0002: População urbana residente                 urbana
+              sólidos domiciliares
+
+
+                                                                                       𝐺𝑇𝑅0201 − 𝐺𝑇𝑅0202                                                                                                        GTR0201: População total coberta pelo serviço de
+              Cobertura da                                                                               𝑥 100                                                             Quando não cumpridos os critérios de
+                                                                                           𝐷𝐹𝐸0003                                                                                                              coleta indiferenciada direta ou indireta
+              população rural com                Cobertura,                                                                                                                   informações obrigatórias, não se
+ Cobertura                             IRS0003                      percentual                                                          GTR0201, GTR0202 e DFE0003                                              GTR0202: População urbana coberta pelo serviço                                                          Ano 01
+              coleta de resíduos                 População                                                                                                                 assume nenhum valor para o indicador
+                                                                                                                                                                                                                de coleta indiferenciada direta ou indireta
+              sólidos domiciliares                                                                                                                                                     ele é vazio.
+                                                                                                                                                                                                                DFE0003: População rural residente
+
+              Cobertura da
+                                                                                       𝐺𝑇𝑅0203
+              população urbana com                                                             𝑥 100                                                                                                              GTR0203: População urbana coberta pelo serviço      IN014 - Taxa de cobertura do serviço de
+                                                 Cobertura,                            𝐷𝐹𝐸0002
+ Cobertura    coleta direta de         IRS0004                      percentual                                                               GTR0203 e DFE0002                               -                    de coleta direta                                    coleta domiciliar direta (porta-a-porta) da       Ano 01
+                                                 População
+              resíduos sólidos                                                                                                                                                                                    DFE0002: População urbana residente                 população urbana do município
+              domiciliares
+              Cobertura da
+                                                                                       𝐺𝑇𝑅0205
+              população total com                                                              𝑥 100                                                                                                              GTR0205: População total coberta pelo serviço de
+                                                 Cobertura,                            𝐷𝐹𝐸0001
+ Cobertura    coleta seletiva de       IRS0005                      percentual                                                               GTR0205 e DFE0001                               -                    coleta seletiva direta e indireta                                                                     Ano 01
+                                                 População
+              resíduos sólidos                                                                                                                                                                                    DFE0001: População total residente
+              domiciliares
+              Cobertura da
+              população urbana com                                                     𝐺𝑇𝑅0204                                                                                                                    GTR0204: População urbana coberta pelo serviço      IN030 - Taxa de cobertura do serviço de
+                                                 Cobertura,                                    𝑥 100
+ Cobertura    coleta seletiva direta   IRS0006                      percentual         𝐷𝐹𝐸0002                                               GTR0204 e DFE0002                               -                    de coleta seletiva direta                           coleta seletiva porta-a-porta em relação à        Ano 01
+                                                 População
+              de resíduos sólidos                                                                                                                                                                                 DFE0002: População urbana residente                 população urbana do município
+              domiciliares
+
+              Incidência do                                                                                                                                                                                       GTR1008: Massa de resíduos sólidos total
+                                                                                       σ 𝐺𝑇𝑅1008                                                                                                                  coletada para as rotas de transbordo cadastradas
+              transbordo de resíduos                                                             𝑥 100                              GTR1028 e Soma de GTR1008 em caso de
+Operacional                            IRS1001   Transbordo         percentual          𝐺𝑇𝑅1028                                                                                              -                    GTR1028: Massa total anual de resíduos sólidos                                                        Ano 01
+              sólidos urbanos                                                                                                          GTR1011 = Unidade de transbordo
+                                                                                                                                                                                                                  urbanos coletados no município
+                                                                                                                                                                                                                  GTR1011: Tipo de unidade de destino
+
+              Capacidade média                                                                                                                                                                                    GTR1028: Massa total anual de resíduos sólidos
+                                                                                       𝐺𝑇𝑅1028                                                                             Quando não cumpridos os critérios de
+              utilizada dos veículos                                                                                                                                                                              urbanos coletados no município
+                                                                                       𝐺𝑇𝑅1207                                                                                informações obrigatórias, não se
+Operacional   motorizados na coleta    IRS1002    Veículos     toneladas/veículo.ano                                                         GTR1028 e GTR1207                                                    GTR1207: Quantidade total de veículos das frotas                                                      Ano 01
+                                                                                                                                                                           assume nenhum valor para o indicador
+              de resíduos sólidos                                                                                                                                                                                 utilizadas para coleta de resíduos sólidos
+                                                                                                                                                                                       ele é vazio.               domiciliares e/ou de limpeza urbana
+              urbanos
+
+              Quantidade média de                                                                                                                                                                                 GTR1104: Locais de entrega voluntária de
+              pontos e locais de                                                       (𝐺𝑇𝑅1104 + 𝐺𝑇𝑅1105)                                                                                                        recicláveis (LEV) sem atendimento presencial
+                                                                  unidade / 1.000                          𝑥 1.000
+Operacional   entrega voluntária de    IRS1003    PEV, LEV                                  𝐷𝐹𝐸0001                                               DFE0001                                    -                    GTR1105: Pontos de entrega voluntária de                                                              Ano 01
+                                                                    habitantes
+              resíduos recicláveis                                                                                                                                                                                recicláveis (PEV) com atendimento presencial
+              por mil habitante                                                                                                                                                                                   DFE0001: População total residente
+
+              Massa média per                                                                                                                                                                                                                                         IN028 - Massa de resíduos domiciliares e
+                                                                                       𝐺𝑇𝑅1028 1.000                                                                                                              GTR1028: Massa total anual de resíduos sólidos
+              capita de resíduos                                                               𝑥                                                                                                                                                                      públicos (rdo+rpu) coletada per capita em
+Operacional                            IRS1004   Massa média        kg/hab.dia         𝐷𝐹𝐸0001   365                                         GTR1028 e DFE0001                               -                    urbanos coletados no município                                                                        Ano 01
+              sólidos urbanos                                                                                                                                                                                                                                         relação à população total atendida pelo
+                                                                                                                                                                                                                  DFE0001: População total residente
+              coletados                                                                                                                                                                                                                                               serviço de coleta
+
+              Massa média per                                                          𝐺𝑇𝑅1025 1.000                                                                                                              GTR1025: Massa total anual proveniente das rotas IN022 - Massa (RDO) coletada per capita em
+              capita de resíduos                                                               𝑥                                                                                                                  de coleta de resíduos sólidos domiciliares
+Operacional                            IRS1005   Massa média        kg/hab.dia         𝐺𝑇𝑅0201   365                                         GTR1025 e GTR0201                               -                                                                     relação à população atendida com serviço             Ano 01
+              sólidos domiciliares                                                                                                                                                                                GTR0201: População total coberta pelo serviço de
+                                                                                                                                                                                                                  coleta indiferenciada direta ou indireta         de coleta
+              coletados
+
+              Massa média per
+                                                                                       𝐺𝑇𝑅1027 1.000                                                                                                              GTR1027: Massa total anual proveniente das rotas
+              capita de resíduos                                                               𝑥
+Operacional                            IRS1006   Massa média        kg/hab.dia         𝐷𝐹𝐸0002   365                                         GTR1027 e DFE0002                               -                    de coleta de resíduos sólidos de limpeza urbana                                                       Ano 01
+              sólidos de limpeza
+                                                                                                                                                                                                                  DFE0002: População urbana residente
+              urbana coletados
+
+              Massa média per                                                                                                                                                                                    GTR1026: Massa total anual proveniente das rotas
+              capita de resíduos                                                       𝐺𝑇𝑅1026                                                                               Quando não cumpridos critérios de de coleta seletiva de resíduos sólidos domiciliares
+                                                                                               𝑥 1.000                                                                                                                                                             IN054 - Massa per capita de materiais
+Operacional   sólidos domiciliares     IRS1007   Massa média        kg/hab.ano         𝐺𝑇𝑅0205                                               GTR1026 e GTR0205             informações obrigatórias, assume-se o GTR0205: População total coberta pelo serviço de                                                       Ano 01
+                                                                                                                                                                                                                                                                   recicláveis recolhidos via coleta seletiva
+              coletados na coleta                                                                                                                                               valor de 0,00 para o indicador.  coleta seletiva com frequência mínima de 1 (uma)
+              seletiva                                                                                                                                                                                           vez por semana
+
+                                                                                                                                                                                                                 GTR1029: Massa total anual recuperada de
+              Massa média per                                                                                                                                                                                                                                         IN032 - Massa recuperada per capita de
+              capita de resíduos                                                       𝐺𝑇𝑅1029                                                                               Quando não cumpridos critérios de resíduos sólidos domiciliares secos e orgânicos no
+                                                                                                                                                                                                                 município                                            materiais recicláveis (exceto matéria
+Operacional   sólidos domiciliares     IRS1008   Massa média        kg/hab.ano                 𝑥 1.000                                       GTR1029 e GTR0205             informações obrigatórias, assume-se o                                                                                                        Ano 01
+                                                                                       𝐺𝑇𝑅0205                                                                                                                   GTR0205: População total coberta pelo serviço de     orgânica e rejeitos) em relação à população
+              secos e orgânicos                                                                                                                                                 valor de 0,00 para o indicador.
+              recuperados
+                                                                                                                                                                                                                 coleta seletiva com frequência mínima de 1 (uma)     urbana
+                                                                                                                                                                                                                 vez por semana
+              SECRETARIA NACIONAL DE SANEAMENTO AMBIENTAL / MINISTÉRIO DAS CIDADES
+              SISTEMA NACIONAL DE INFORMAÇÕES EM SANEAMENTO BÁSICO - SINISA
+              INDICADORES DO MÓDULO RESÍDUOS SÓLIDOS
+              04/04/2025
+
+ GRUPO DO          NOME DO                         PALAVRA-                                                                                                        INFORMAÇÕES OBRIGATÓRIAS PARA O                                                                                                                INDICADOR CORRESPONDENTE OU                    ANO DE
+                                        CÓDIGO                      UNIDADE                                    FÓRMULA DE CÁLCULO                                                                                     CONDIÇÕES PARA CÁLCULO                                INFORMAÇÕES
+INDICADOR         INDICADOR                         CHAVE                                                                                                               CÁLCULO DO INDICADOR                                                                                                                             SIMILAR NO SNIS                     IMPLEMENTAÇÃO
+                                                                                                                                                                                                                                                           GTR3231: Capacidade já utilizada da unidade de
+                                                                                  σ 𝐺𝑇𝑅3231
+              Capacidade já                                                                 𝑥 100                                                                                                                                                          disposição final até o fim do ano de referência
+                                                      Aterro                      σ 𝐺𝑇𝑅3230
+ Estrutural   utilizada das unidades    IRS2001                     kg/hab.ano                                                                                                     GTR3231 > 0                                        -                    (aterro sanitário)                                                                                    Ano 05
+                                                     sanitário
+              de aterro sanitário                                                                                                                                                                                                                          GTR3230: Capacidade instalada máxima da
+                                                                                                                                                                                                                                                           unidade de disposição final (aterro sanitário)
+              Geração de rejeitos                                                                                                                                  Soma de GTR1024 para casos de GTR1011 =                                                 GTR1008: Massa de resíduos sólidos total
+                                                                                 σ 𝐺𝑇𝑅1024                                                                                                                                                                 coletada para a rota cadastrada
+              nos processos de                                                             𝑥 100                                                                   Unidade de triagem (galpão ou usina) e Soma
+ Estrutural                             IRS2002      Rejeitos       kg/hab.ano   σ 𝐺𝑇𝑅1008                                                                                                                                            -                    GTR1011: Tipo de unidade de destino                                                                   Ano 05
+              triagem de materiais                                                                                                                                    de GTR1008 para casos de GTR1011 =
+                                                                                                                                                                                                                                                           GTR1024: Quantidade total de resíduos não
+              recicláveis                                                                                                                                             Unidade de triagem (galpão ou usina)                                                 recuperados (rejeitos)
+                                                                                                                                                                                                                                                           GTR3201: Tipo de unidade de disposição final
+                                                                                     𝑁º 𝑑𝑒 𝑙𝑖𝑥õ𝑒𝑠 𝑜𝑢 𝑣𝑎𝑧𝑎𝑑𝑜𝑢𝑟𝑜𝑠 𝑒 𝑎𝑡𝑒𝑟𝑟𝑜𝑠 𝑐𝑜𝑛𝑡𝑟𝑜𝑙𝑎𝑑𝑜𝑠 𝑐𝑜𝑚 𝑠𝑖𝑡𝑢𝑎çã𝑜 𝑖𝑔𝑢𝑎𝑙 𝑎                                                                                                 (∑lixões ou vazadouros e aterros controlado)
+                                                                                 σ
+              Parcela de lixões ou                                                              "Encerrado em processo de remediaçã e 𝑅𝑒𝑚𝑒𝑑𝑖𝑎𝑑𝑜"                                                                                                           GTR3205: A unidade de disposição final esteve em
+                                                                                                                                                           𝑥 100
+              vazadouros e                        Lixões, aterro                     σ 𝑁º 𝑡𝑜𝑡𝑎𝑙 𝑑𝑒 𝑙𝑖𝑥õ𝑒𝑠 𝑜𝑢 𝑣𝑎𝑧𝑎𝑑𝑜𝑢𝑟𝑜𝑠 𝑒 𝐴𝑡𝑒𝑟𝑟𝑜𝑠 𝑐𝑜𝑛𝑡𝑟𝑜𝑙𝑎𝑑𝑜𝑠 𝑒𝑛𝑐𝑒𝑟𝑟𝑎𝑑𝑜𝑠             GTR3201 = Lixão ou vazadouro OU Aterro                                                operação no ano de referência?
+ Estrutural                             IRS2003                     kg/hab.ano                                                                                                                                                        -                                                                                                                          Ano 05
+              aterros controlados                  controlado                                                                                                                      controlado                                                              GTR1011: Tipo de unidade de destino (∑lixões ou
+              encerrados                                                                                                                                                                                                                                   vazadouros e aterros controlados)
+                                                                                                                                                                                                                                                           GTR3206: Situação da unidade de disposição final
+                                                                                                                                                                                                                                                           inoperante
+
+                                                                                 𝐺𝑇𝑅1026                                                                                                                            Quando não cumpridos os critérios de   GTR1026: Massa total anual proveniente das rotas      IN053 - Taxa de material recolhido pela
+              Desempenho da coleta                                                       𝑥 100                                                                                                                         informações obrigatórias, não se    de coleta seletiva de resíduos sólidos domiciliares   coleta seletiva (exceto mat. orgânica) em
+ Qualidade                              IRS3001   Coleta seletiva   percentual   𝐺𝑇𝑅1025                                                                                      GTR1025 e GTR1026>0                                                                                                                                                                Ano 01
+              seletiva                                                                                                                                                                                              assume nenhum valor para o indicador   GTR1025: Massa total anual proveniente das rotas      relação à quantidade total coletada de
+                                                                                                                                                                                                                                ele é vazio.               de coleta de resíduos sólidos domiciliares            resíduos sól. domésticos
+
+                                                                                                                                                                                                                                                           GTR1008: Massa de resíduos sólidos total coletada
+                                                                                                                                                                                                                                                           para a rota cadastrada (lixões ou vazadouros e
+                                                                                                                                                                     GTR1028 e Soma de GTR1008 em caso de                                                  aterros controlados)
+              Disposição final
+                                                                                                                                                                      GTR1011 = Lixão OU vazadouro ou Aterro                                               GTR1028: Massa total anual de resíduos sólidos
+              inadequada de                        Disposição                         σ 𝐺𝑇𝑅1008
+ Qualidade                              IRS3002                     percentual                       𝑥 100                                                           controlado, caso a soma de GTR1008 para                          -                    urbanos coletados no município                                                                        Ano 01
+              resíduos sólidos                        final                      (𝐺𝑇𝑅1028 − 𝐺𝑇𝑅1029)                                                                  GTR1011 = Lixão OU vazadouro ou Aterro                                               GTR1029:Massa total anual recuperada de resíduos
+              urbanos
+                                                                                                                                                                   controlado seja 0, o indicador deverá ser 0,0%                                          sólidos domiciliares secos e orgânicos no
+                                                                                                                                                                                                                                                           município
+                                                                                                                                                                                                                                                           GTR1011: Tipo de unidade de destino
+              Recuperação de                                                                                                                                                                                                                               GTR1023: Quantidade total de materiais recicláveis
+              resíduos recicláveis                                                                                                                                                                                                                         recuperados (secos)
+                                                    Resíduos                      σ 𝐺𝑇𝑅1023                                                                          Soma de GTR1008 e GTR1023 em caso de
+              secos em unidades de                                                          𝑥 100                                                                                                                                                          GTR1001: Tipo de coleta executada
+ Qualidade                              IRS3003    recicláveis,     percentual    σ 𝐺𝑇𝑅1008                                                                          GTR1011 = Unidade de triagem (galpão ou                                                                                                                                                     Ano 05
+              tratamento do tipo                                                                                                                                                                                                                           GTR1008: Massa de resíduos sólidos total coletada
+                                                      Secos                                                                                                                         usina)
+              triagem (galpão ou                                                                                                                                                                                                                           para a rota cadastrada
+              usina)                                                                                                                                                                                                                                       GTR1011: Tipo de unidade de destino
+
+
+                                                                                                                                                                                                                                                         GTR1023: Quantidade total de materiais recicláveis
+                                                                                                     σ 𝐺𝑇𝑅1023                                                                                                                                           recuperados (secos)
+                                                                                                                                   𝑥 100                                                                                                                 GTR1028: Massa total anual de resíduos sólidos
+              Recuperação de                                                     𝐺𝑇𝑅1028 𝑥 (𝐺𝑇𝑅1502 + 𝐺𝑇𝑅1503 + 𝐺𝑇𝑅1504 + 𝐺𝑇𝑅1505)
+                                                                                                                                                                     GTR1023, GTR1028, GTR1502, GTR1503,            Quando não cumpridos os critérios de urbanos coletados no município
+              resíduos recicláveis                  Resíduos
+                                                                                                                                                                    GTR1504, GTR1505, Soma de GTR1023 em               informações obrigatórias, não se  GTR1500: Realizou estudo de caracterização dos
+ Qualidade    secos em relação à        IRS3004    recicláveis,     percentual                                                                                                                                                                                                                                                                                   Ano 01
+                                                                                                                                                                     caso de GTR1011 = Unidade de triagem           assume nenhum valor para o indicador resíduos sólidos urbanos nos últimos 5 anos?
+              composição                              Secos
+                                                                                                                                                                       (galpão ou usina) e GTR1500 = Sim                        ele é vazio.             GTR1502: Percentual correspondente a Vidros
+              gravimétrica
+                                                                                                                                                                                                                                                         GTR1503: Percentual correspondente a Metais
+                                                                                                                                                                                                                                                         GTR1504: Percentual correspondente a Plásticos
+                                                                                                                                                                                                                                                         GTR1505: Percentual correspondente a Papéis
+
+
+                                                                                                                                                                                                                                                         GTR1008: Massa de resíduos sólidos total coletada
+                                                                                                                                                                                                                                                         para a rota cadastrada (orgânicos)
+              Recuperação de                                                                                                                                             GTR1008, GTR1028, GTR1501,                                                      GTR1028: Massa total anual de resíduos sólidos
+                                                                                     σ 𝐺𝑇𝑅1008                                                                                                                      Quando não cumpridos os critérios de
+              resíduos recicláveis                  Resíduos                                         𝑥 100                                                           Soma de GTR1008 em caso de GTR1001 =                                                urbanos coletados no município
+                                                                                 (𝐺𝑇𝑅1028 𝑥 𝐺𝑇𝑅1501)                                                                                                                   informações obrigatórias, não se
+ Qualidade    orgânicos em relação à    IRS3005    recicláveis,     percentual                                                                                         Coleta seletiva de resíduos sólidos                                               GTR1500: Realizou estudo de caracterização dos                                                          Ano 01
+                                                                                                                                                                                                                    assume nenhum valor para o indicador
+              composição                            Orgânicos                                                                                                          domiciliares recicláveis orgânicos e                                              resíduos sólidos urbanos nos últimos 5 anos?
+                                                                                                                                                                                                                                ele é vazio.
+              gravimétrica                                                                                                                                                       GTR1500 = Sim                                                           GTR1501: Percentual correspondente a Alimentos e
+                                                                                                                                                                                                                                                         Verdes
+                                                                                                                                                                                                                                                         GTR1011: Tipo de unidade de destino
+
+              Participação da                                                     σ 𝐺𝑇𝑅1018
+                                                                                            𝑥 100                                                                                                                   Quando não cumpridos os critérios de   GTR1018: Quantidade de papéis ou papelão
+              recuperação de papeis                 Resíduos                      σ 𝐺𝑇𝑅1023                                                                                                                            informações obrigatórias, não se    recicláveis recuperados                            IN034 - Incidência de papel e papelão no
+ Qualidade    ou papelão nos            IRS3006    recicláveis,     percentual                                                                                                GTR1023 e GTR1018 ≥ 0                                                                                                                                                              Ano 01
+                                                                                                                                                                                                                    assume nenhum valor para o indicador   GTR1023: Quantidade total de materiais recicláveis total de material recuperado
+              materiais recicláveis               Papel, Papelão
+                                                                                                                                                                                                                                ele é vazio.               recuperados
+              secos recuperados
+
+              Participação da
+                                                                                                                                                                                                                    Quando não cumpridos os critérios de   GTR1019: Quantidade de plásticos recicláveis
+              recuperação de                        Resíduos
+                                                                                                                                                                                                                       informações obrigatórias, não se    recuperados                                        IN035 - Incidência de plásticos no total de
+ Qualidade    plásticos nos materiais   IRS3007    recicláveis,     percentual                                                                                               GTR1023 e GTR1019 ≥ 0                                                                                                                                                               Ano 01
+                                                                                                                                                                                                                    assume nenhum valor para o indicador   GTR1023: Quantidade total de materiais recicláveis material recuperado
+              recicláveis secos                     Plásticos
+                                                                                                                                                                                                                                ele é vazio.               recuperados
+              recuperados
+                   SECRETARIA NACIONAL DE SANEAMENTO AMBIENTAL / MINISTÉRIO DAS CIDADES
+                   SISTEMA NACIONAL DE INFORMAÇÕES EM SANEAMENTO BÁSICO - SINISA
+                   INDICADORES DO MÓDULO RESÍDUOS SÓLIDOS
+                   04/04/2025
+
+  GRUPO DO              NOME DO                         PALAVRA-                                                                             INFORMAÇÕES OBRIGATÓRIAS PARA O                                                                                                        INDICADOR CORRESPONDENTE OU                       ANO DE
+                                             CÓDIGO                          UNIDADE                                    FÓRMULA DE CÁLCULO                                            CONDIÇÕES PARA CÁLCULO                                 INFORMAÇÕES
+ INDICADOR             INDICADOR                         CHAVE                                                                                    CÁLCULO DO INDICADOR                                                                                                                     SIMILAR NO SNIS                        IMPLEMENTAÇÃO
+                   Participação da
+                                                                                                  σ 𝐺𝑇𝑅1020                                                                         Quando não cumpridos os critérios de    GTR1020: Quantidade de metais recicláveis
+                   recuperação de metais                 Resíduos
+                                                                                                            𝑥 100                                                                      informações obrigatórias, não se     recuperados                                        IN038 - Incidência de metais no total de
+   Qualidade       nos materiais             IRS3008    recicláveis,         percentual           σ 𝐺𝑇𝑅1023                                          GTR1023 e GTR1020 ≥ 0                                                                                                                                                            Ano 01
+                                                                                                                                                                                    assume nenhum valor para o indicador    GTR1023: Quantidade total de materiais recicláveis material recuperado
+                   recicláveis secos                      Metais
+                                                                                                                                                                                                ele é vazio.                recuperados
+                   recuperados
+                   Participação da
+                                                                                                                                                                                    Quando não cumpridos os critérios de    GTR1021: Quantidade de vidros recicláveis
+                   recuperação de vidros                 Resíduos                                 σ 𝐺𝑇𝑅1021
+                                                                                                            𝑥 100                                                                      informações obrigatórias, não se     recuperados                                        IN039 - Incidência de vidros no total de
+   Qualidade       nos materiais             IRS3009    recicláveis,         percentual           σ 𝐺𝑇𝑅1023                                          GTR1023 e GTR1021 ≥ 0                                                                                                                                                            Ano 01
+                                                                                                                                                                                    assume nenhum valor para o indicador    GTR1023: Quantidade total de materiais recicláveis material recuperado
+                   recicláveis secos                      Vidros
+                                                                                                                                                                                                ele é vazio.                recuperados
+                   recuperados
+                   Recuperação de                                                                                                                                                                                           GTR1028: Massa total anual de resíduos sólidos
+                                                         Resíduos
+                   resíduos recicláveis                                                          𝐺𝑇𝑅1029                                                                                                                    urbanos coletados no município
+                                                        recicláveis,                                     𝑥 100
+   Qualidade       secos e orgânicos em      IRS3010                         percentual          𝐺𝑇𝑅1028                                                    GTR1028                                    -                    GTR1029:Massa total anual recuperada de resíduos                                                          Ano 01
+                                                          Secos,
+                   relação à quantidade                                                                                                                                                                                     sólidos domiciliares secos e orgânicos no
+                                                         Orgânicos
+                   total coletada                                                                                                                                                                                           município
+                   Produtividade de                                                               𝐺𝐹𝐼2263                                                                                                                   GFI2263: Quantidade total de pessoal do serviço de
+                                                                         empregados/1.000                                                                                                                                                                                      IN044 - Produtividade média dos varredores
+ Administrativo    pessoal do serviço de     IFR0001     Pessoal                                          𝑥 1.000                                      GFI2263 e DFE0002                               -                    limpeza urbana                                                                                            Ano 01
+                                                                            habitantes            𝐷𝐹𝐸0002                                                                                                                                                                      (prefeitura + empresas contratadas)
+                   limpeza urbana                                                                                                                                                                                           DFE0002: População urbana residente
+                   Produtividade de                                                                                                                                                                                         GFI2266: Quantidade total de pessoal do serviço de     IN018 - Produtividade média dos
+                   pessoal do serviço de                                 empregados/1.000
+                                                                                                 𝐺𝐹𝐼2266                                                                                                                    manejo de resíduos sólidos                             empregados na coleta (coletadores +
+ Administrativo                              IFR0002     Pessoal                                         𝑥 1.000                                       GFI2266 e GTR0201                               -                                                                                                                              Ano 01
+                   manejo de resíduos                                       habitantes           𝐺𝑇𝑅0201                                                                                                                    GTR0201: População total coberta pelo serviço de       motoristas) na coleta (rdo + rpu) em relação
+                   sólidos                                                                                                                                                                                                  coleta indiferenciada direta ou indireta               à massa coletada
+
+                   Participação do                                                                                                                                                                                          GFI2259: Quantidade de pessoal próprio do serviço
+                   pessoal próprio no                                                                                                                                                                                       de limpeza urbana
+                   total de pessoal dos                                                          (𝐺𝐹𝐼2259 + 𝐺𝐹𝐼2264)                                                                                                        GFI2264: Quantidade de pessoal próprio do serviço
+ Administrativo                              IFR0003     Pessoal             percentual                              𝑥 100                         GFI2259, GFI2264 e GFI2267                          -                                                                                                                              Ano 01
+                   serviços de limpeza                                                                 𝐺𝐹𝐼2267                                                                                                              de manejo de resíduos sólidos
+                   urbana e manejo de                                                                                                                                                                                       GFI2267: Quantidade total de pessoal do serviço de
+                   resíduos sólidos                                                                                                                                                                                         limpeza urbana e manejo de resíduos sólidos
+
+                   Participação do                                                                                                                                                                                          GFI2261: Quantidade de pessoal terceirizado do
+                   pessoal terceirizado no                                                       (𝐺𝐹𝐼2261 + 𝐺𝐹𝐼2265)                                                                                                        serviço de limpeza urbana
+                   total de pessoal dos                                                                              𝑥 100                                                                                                  GFI2265: Quantidade de pessoal terceirizado do
+ Administrativo                              IFR0004     Pessoal             percentual                𝐺𝐹𝐼2267                                     GFI2261, GFI2265 e GFI2267                          -                                                                                                                              Ano 01
+                   serviços de limpeza                                                                                                                                                                                      serviço de manejo de resíduos sólidos
+                   urbana e manejo de                                                                                                                                                                                       GFI2267: Quantidade total de pessoal do serviço de
+                   resíduos sólidos                                                                                                                                                                                         limpeza urbana e manejo de resíduos sólidos
+
+                   Produtividade de
+                                                                                                                                                                                                                          GTR1310: Quantidade de catadores de materiais
+                   catadores organizados                                                         𝐺𝑇𝑅1310                                                                              Quando não cumpridos critérios de recicláveis total que atuam organizados
+                   no serviço de                                           catadores/1.000               𝑥 1.000
+ Administrativo                              IFR0005     Catador                                 𝐺𝑇𝑅0205                                               GTR1310 e GTR0205            informações obrigatórias, assume-se o (associação/cooperativa) no município                                                                       Ano 01
+                   tratamento de                                              habitantes
+                                                                                                                                                                                         valor de 0,00 para o indicador.  GTR0205: População total coberta pelo serviço de
+                   resíduos sólidos
+                                                                                                                                                                                                                          coleta seletiva direta e indireta
+                   recicláveis secos
+
+                                                                                                                                                                                                                            GTR1310: Quantidade de catadores de materiais
+                   Quantidade média de                                                            𝐺𝑇𝑅1310                                                                             Quando GTR1310=0 e GTR1309=0,         recicláveis total que atuam organizados
+                   catadores organizados                               catadores/associação ou
+ Administrativo                              IFR0006     Catador                                  𝐺𝑇𝑅1309                                              GTR1310 e GTR1309               assume-se o valor de 0,00 para o     (associação/cooperativa) no município                                                                     Ano 01
+                   por associação ou                                         cooperativa
+                                                                                                                                                                                                indicador.                  GTR1309: Quantidade de associações ou
+                   cooperativa
+                                                                                                                                                                                                                            cooperativas de catadores que atuam no município
+
+
+                                                                                                                                                                                                                          GFI1201: Receita operacional direta do manejo de
+                                                                                                                                                                                                                          resíduos sólidos
+                                                                                                                                                                                                                          GTR0001: Quantidade de domicílios urbanos com
+                                                                                                                                                                                                                          coleta indiferenciada ou seletiva, direta ou indireta,
+                   Receita operacional
+                                                                                                            𝐺𝐹𝐼1201                                                                   Quando não cumpridos critérios de e frequência de 1 ou 2 vezes por semana
+                   média do serviço de
+Receita/Cobrança                             IFR1001   Receita média      R$/domicílio.ano       (𝐺𝑇𝑅0001 + 𝐺𝑇𝑅0002 + 𝐺𝑇𝑅0003)                 GFI1201, GTR0001, GTR0002, GTR0003   informações obrigatórias, assume-se o GTR0002: Quantidade de domicílios urbanos com                                                               Ano 01
+                   manejo de resíduos
+                                                                                                                                                                                         valor de 0,00 para o indicador.  coleta indiferenciada ou seletiva, direta ou indireta,
+                   sólidos por domicílio
+                                                                                                                                                                                                                          e frequência igual ou superior a 3 vezes por semana
+                                                                                                                                                                                                                          GTR0003: Quantidade de domicílios urbanos com
+                                                                                                                                                                                                                          coleta indiferenciada ou seletiva, direta ou indireta,
+                                                                                                                                                                                                                          e frequência igual ou superior a 3 vezes por semana
+
+
+                   Receita operacional                                                                                                                                                                                    GFI1201: Receita operacional direta do manejo de
+                                                                                                  𝐺𝐹𝐼1201                                                                             Quando não cumpridos critérios de                                                            IN011 - Receita arrecadada per capita com
+                   média do serviço de                                                                                                                                                                                    resíduos sólidos
+Receita/Cobrança                             IFR1002   Receita média      R$/habitante.ano        𝐺𝑇𝑅0201                                              GFI1201 e GTR0201            informações obrigatórias, assume-se o                                                          taxas ou outras formas de cobrança pela            Ano 01
+                   manejo de resíduos                                                                                                                                                                                     GTR0201: População total coberta pelo serviço de
+                                                                                                                                                                                         valor de 0,00 para o indicador.                                                           prestação de serviços de manejo RSU
+                   sólidos por habitante                                                                                                                                                                                  coleta indiferenciada direta ou indireta
+                   Participação da receita
+                                                                                                                                                                                                                          GFI1201: Receita operacional direta do manejo de
+                   operacional direta na
+                                                                                                 𝐺𝐹𝐼1201                                                                              Quando não cumpridos critérios de resíduos sólidos
+                   receita operacional                                                                   𝑥 100
+Receita/Cobrança                             IFR1003      Receita            percentual          𝐺𝐹𝐼1203                                               GFI1201 e GFI1203            informações obrigatórias, assume-se o GFI1203: Receita operacional total (direta +                                                                Ano 01
+                   total do serviço de
+                                                                                                                                                                                         valor de 0,00 para o indicador.  indireta) de limpeza urbana e manejo resíduos
+                   manejo de resíduos
+                                                                                                                                                                                                                          sólidos
+                   sólidos
+                   SECRETARIA NACIONAL DE SANEAMENTO AMBIENTAL / MINISTÉRIO DAS CIDADES
+                   SISTEMA NACIONAL DE INFORMAÇÕES EM SANEAMENTO BÁSICO - SINISA
+                   INDICADORES DO MÓDULO RESÍDUOS SÓLIDOS
+                   04/04/2025
+
+  GRUPO DO              NOME DO                         PALAVRA-                                                                          INFORMAÇÕES OBRIGATÓRIAS PARA O                                                                                                        INDICADOR CORRESPONDENTE OU           ANO DE
+                                             CÓDIGO                        UNIDADE                                   FÓRMULA DE CÁLCULO                                            CONDIÇÕES PARA CÁLCULO                                INFORMAÇÕES
+ INDICADOR             INDICADOR                         CHAVE                                                                                 CÁLCULO DO INDICADOR                                                                                                                     SIMILAR NO SNIS            IMPLEMENTAÇÃO
+                   Participação da receita
+                                                                                                                                                                                                                       GFI1202: Receita operacional indireta de limpeza
+                   operacional indireta na
+                                                                                           𝐺𝐹𝐼1202                                                                                 Quando não cumpridos critérios de urbana e manejo de resíduos sólidos
+                   receita operacional                                                             𝑥 100
+Receita/Cobrança                             IFR1004      Receita          percentual      𝐺𝐹𝐼1203                                                  GFI1202 e GFI1203            informações obrigatórias, assume-se o GFI1203: Receita operacional total (direta +                                                    Ano 01
+                   total do serviço de
+                                                                                                                                                                                      valor de 0,00 para o indicador.  indireta) de limpeza urbana e manejo resíduos
+                   manejo de resíduos
+                                                                                                                                                                                                                       sólidos
+                   sólidos
+                                                                                                                                                                                                                       GFI1203: Receita operacional total (direta +
+                                                                                           𝐺𝐹𝐼1203 − 𝐺𝐹𝐼1204                                                                                                           indireta) de limpeza urbana e manejo resíduos
+                                                                                                             𝑥 100                                                                Quando não cumpridos os critérios de
+                   Evasão de receitas do                                                        𝐺𝐹𝐼1203                                                                                                                sólidos
+                                                           Rceita,                                                                                                                  informações obrigatórias, não se
+Receita/Cobrança   serviço de manejo de      IFR1005                       percentual                                                        GFI1203, GFI1204 e GFI1206 = Sim                                          GFI1204: Arrecadação de receita operacional direta                                              Ano 01
+                                                        Arrecadação                                                                                                              assume nenhum valor para o indicador
+                   resíduos sólidos                                                                                                                                                                                    do manejo de resíduos sólidos
+                                                                                                                                                                                                ele é vazio.
+                                                                                                                                                                                                                       GFI1206: O prestador cobra pelos serviços de
+                                                                                                                                                                                                                       manejo dos resíduos sólidos domiciliares?
+                   Suficiência de caixa
+                                                                                            𝐺𝐹𝐼1204                                                                                                                    GFI1204: Arrecadação de receita operacional direta
+                   para despesas de                                                                 𝑥 100                                                                          Quando não cumpridos critérios de
+                                                       Arrecadação,                         𝐺𝐹𝐼2221                                                                                                                    do manejo de resíduos sólidos                      IN005 - Auto-suficiência financeira da
+Receita/Cobrança   exploração (DEX) com      IFR1006                       percentual                                                               GFI1204 e GFI2221            informações obrigatórias, assume-se o                                                                                                 Ano 01
+                                                           DEX                                                                                                                                                         GFI2221: Total de despesas de exploração (DEX) do prefeitura com o manejo de RSU
+                   os serviços de manejo                                                                                                                                              valor de 0,00 para o indicador.
+                                                                                                                                                                                                                       serviço de manejo de resíduos sólidos
+                   de resíduos sólidos
+
+
+                                                                                                                                                                                                                        GFI2221: Total de despesas de exploração (DEX) do
+                                                                                                                                                                                                                        serviço de manejo de resíduos sólidos
+                                                                                                                                                                                                                        GTR0001: Quantidade de domicílios urbanos com
+                   Despesa de exploração                                                                                                                                                                                coleta indiferenciada ou seletiva, direta ou indireta,
+                   média do serviço de                                                                𝐺𝐹𝐼2221                                                                                                           e frequência de 1 ou 2 vezes por semana
+   Despesas        manejo de resíduos        IFR2001     DEX média      R$/domicílio.ano                                                    GFI2221, GTR0001, GTR0002 e GTR003                     -                    GTR0002: Quantidade de domicílios urbanos com                                                  Ano 01
+                                                                                           (𝐺𝑇𝑅0001 + 𝐺𝑇𝑅0002 + 𝐺𝑇𝑅0003)
+                   sólidos por domicílio                                                                                                                                                                                coleta indiferenciada ou seletiva, direta ou indireta,
+                                                                                                                                                                                                                        e frequência igual ou superior a 3 vezes por semana
+                                                                                                                                                                                                                        GTR0003: Quantidade de domicílios urbanos com
+                                                                                                                                                                                                                        coleta indiferenciada ou seletiva, direta ou indireta,
+                                                                                                                                                                                                                        e frequência igual ou superior a 3 vezes por semana
+
+
+                   Despesa de exploração                                                                                                                                                                                GFI2221: Total de despesas de exploração (DEX) do
+                                                                                            𝐺𝐹𝐼2221
+                   média do serviço de                                                                                                                                                                                  serviço de manejo de resíduos sólidos
+   Despesas                                  IFR2002     DEX média      R$/habitante.ano    𝐺𝑇𝑅0201                                                 GFI2221 e GTR0201                              -                                                                                                                   Ano 01
+                   manejo de resíduos                                                                                                                                                                                   GTR0201: População total coberta pelo serviço de
+                   sólidos por habitante                                                                                                                                                                                coleta indiferenciada direta ou indireta
+
+                   Despesa de exploração
+                                                                                            𝐺𝐹𝐼2208                                                                                                                     GFI2208: Total de despesas de exploração (DEX) do
+                   média do serviço de
+   Despesas                                  IFR2003     DEX média      R$/habitante.ano    𝐷𝐹𝐸0002                                                 GFI2208 e DFE0002                              -                    serviço de limpeza urbana                                                                      Ano 01
+                   limpeza urbana por
+                                                                                                                                                                                                                        DFE0002: População urbana residente
+                   habitante
+                   Despesa média com                                                                                                                                             Quando não cumpridos os critérios de   GFI2201: Despesa com pessoal próprio do serviço
+                   pessoal próprio do                    Despesa                            𝐺𝐹𝐼2201                                                                                 informações obrigatórias, não se    de limpeza urbana
+   Despesas                                  IFR2004                    R$/empregado.ano                                                            GFI2201 e GFI2259                                                                                                                                                  Ano 01
+                   serviço de limpeza                  média, Pessoal                       𝐺𝐹𝐼2259                                                                              assume nenhum valor para o indicador   GFI2259: Quantidade de pessoal próprio do serviço
+                   urbana                                                                                                                                                                    ele é vazio.               de limpeza urbana
+                   Despesa média com                                                                                                                                             Quando não cumpridos os critérios de   GFI2209: Despesa com pessoal próprio do serviço
+                   pessoal próprio do                    Despesa                            𝐺𝐹𝐼2209                                                                                 informações obrigatórias, não se    de manejo de resíduos sólidos
+   Despesas                                  IFR2005                    R$/empregado.ano                                                            GFI2209 e GFI2264                                                                                                                                                  Ano 01
+                   serviço de manejo de                média, Pessoal                       𝐺𝐹𝐼2264                                                                              assume nenhum valor para o indicador   GFI2264: Quantidade de pessoal próprio do serviço
+                   resíduos sólidos                                                                                                                                                          ele é vazio.               de manejo de resíduos sólidos
+                                                                                                                                                                                                                        GFI2221: Total de despesas de exploração (DEX) do
+                   Margem da despesa de                                                     𝐺𝐹𝐼2221                                                                              Quando não cumpridos os critérios de   serviço de manejo de resíduos sólidos
+                                                                                                    𝑥 100
+                   exploração do serviço                                                    𝐺𝐹𝐼1201                                                                                 informações obrigatórias, não se    GFI1201: Receita operacional direta do manejo de
+   Despesas                                  IFR2006   Margem, DEX         percentual                                                        GFI2221, GFI1201 e GFI1206 = Sim                                                                                                                                          Ano 01
+                   de manejo de resíduos                                                                                                                                         assume nenhum valor para o indicador   resíduos sólidos
+                   sólidos                                                                                                                                                                   ele é vazio.               GFI1206: O prestador cobra pelos serviços de
+                                                                                                                                                                                                                        manejo dos resíduos sólidos domiciliares?
+                   Margem da despesa                                                                                                                                             Quando não cumpridos os critérios de   GFI2209: Despesa com pessoal próprio do serviço
+                   com pessoal próprio                    Margem,                           𝐺𝐹𝐼2209                                                                                 informações obrigatórias, não se    de manejo de resíduos sólidos
+   Despesas                                  IFR2007                       percentual               𝑥 100                                    GFI2209, GFI1201 e GFI1206 = Sim                                                                                                                                          Ano 01
+                   do serviço de manejo                   Pessoal                           𝐺𝐹𝐼1201                                                                              assume nenhum valor para o indicador   GFI1201: Receita operacional direta do manejo de
+                   de resíduos sólidos                                                                                                                                                       ele é vazio.               resíduos sólidos
+                                                                                                                                                                                                                        GFI2201: Despesa com pessoal próprio do serviço
+                   Incidência da despesa
+                                                                                                                                                                                                                        de limpeza urbana
+                   com pessoal próprio
+                                                                                           𝐺𝐹𝐼2201 + 𝐺𝐹𝐼2209                                                                                                            GFI2209: Despesa com pessoal próprio do serviço
+                   na despesa de
+                                                         Despesa,                                            𝑥 100                                                                                                      de manejo de resíduos sólidos
+   Despesas        exploração dos            IFR2008                       percentual      𝐺𝐹𝐼2208 + 𝐺𝐹𝐼2221                                        GFI2208 e GFI2221                              -                                                                                                                   Ano 01
+                                                         Pessoal                                                                                                                                                        GFI2208: Total de despesas de exploração (DEX) do
+                   serviços de limpeza
+                                                                                                                                                                                                                        serviço de limpeza urbana
+                   urbana e manejo de
+                                                                                                                                                                                                                        GFI2221: Total de despesas de exploração (DEX) do
+                   resíduos sólidos
+                                                                                                                                                                                                                        serviço de manejo de resíduos sólidos
+            SECRETARIA NACIONAL DE SANEAMENTO AMBIENTAL / MINISTÉRIO DAS CIDADES
+            SISTEMA NACIONAL DE INFORMAÇÕES EM SANEAMENTO BÁSICO - SINISA
+            INDICADORES DO MÓDULO RESÍDUOS SÓLIDOS
+            04/04/2025
+
+ GRUPO DO        NOME DO                      PALAVRA-                                                                INFORMAÇÕES OBRIGATÓRIAS PARA O                                                                                INDICADOR CORRESPONDENTE OU       ANO DE
+                                    CÓDIGO               UNIDADE                                 FÓRMULA DE CÁLCULO                                     CONDIÇÕES PARA CÁLCULO                   INFORMAÇÕES
+INDICADOR       INDICADOR                      CHAVE                                                                       CÁLCULO DO INDICADOR                                                                                             SIMILAR NO SNIS        IMPLEMENTAÇÃO
+            Incidência da despesa                                                                                                                                                GFI2202: Despesa com serviço terceirizado de
+            com serviço                                                                                                                                                          limpeza urbana
+            terceirizado na                                            𝐺𝐹𝐼2202 + 𝐺𝐹𝐼2210                                                                                         GFI2210: Despesa com serviço terceirizado de
+                                                                                         𝑥 100
+            despesa de exploração             Despesa,                 𝐺𝐹𝐼2208 + 𝐺𝐹𝐼2221                                                                                         manejo de resíduos sólidos
+ Despesas                           IFR2009              percentual                                                            GFI2208 e GFI2221                  -                                                                                                    Ano 01
+            dos serviços de                   Pessoal                                                                                                                            GFI2208: Total de despesas de exploração (DEX) do
+            limpeza urbana e                                                                                                                                                     serviço de limpeza urbana
+            manejo de resíduos                                                                                                                                                   GFI2221: Total de despesas de exploração (DEX) do
+            sólidos                                                                                                                                                              serviço de manejo de resíduos sólidos
+

@@ -24,6 +24,7 @@ import {
   FaChartArea,
   FaChartBar,
   FaChartLine,
+  FaDatabase,
   FaEllipsisV,
   FaFileCsv,
   FaFileExcel,
@@ -33,14 +34,16 @@ import {
 import { TabsInfoIndicador } from "./TabsInfoIndicador";
 import {
   getFormulaEsgoto,
-  isCodigoCalculadoEsgoto,
   CODIGOS_CALCULADOS_ESGOTO,
+  getLabelEsgoto,
 } from "../utils/formulasEsgotamentoSanitario";
 import {
   extrairCodigosFormula,
   indicadoresParaMapa,
   calcularFormula,
+  normalizarListaIndicadores,
 } from "../utils/formulaCalculadora";
+import { getChartOptions } from "../utils/chartOptionsEstatisticas";
 
 interface IMunicipio {
   id_municipio: string;
@@ -73,11 +76,10 @@ export default function Esgoto({ municipio }: MunicipioProps) {
   const [data, setData] = useState(null);
   const [visibleInfo, setVisibleInfo] = useState(false);
   const [descricaoIndicador, setDescricaoIndicador] = useState(null);
-  var options = {
-    title: title,
-    curveType: "default",
-    legend: { position: "rigth" },
-  };
+  const options = useMemo(
+    () => getChartOptions(tituloIndicador || title, typeChart),
+    [tituloIndicador, title, typeChart]
+  );
 
   useEffect(() => {
     let data = {
@@ -165,7 +167,7 @@ export default function Esgoto({ municipio }: MunicipioProps) {
         body.ano = params.ano;
       }
       const res = await api.post("get-por-codigos/", body);
-      return res?.data ?? [];
+      return normalizarListaIndicadores(res?.data);
     } catch (error) {
       console.log(error);
       return [];
@@ -184,7 +186,9 @@ export default function Esgoto({ municipio }: MunicipioProps) {
     const indicadores = await getDadosCodigos(codigos, { id_municipio, id_eixo: 3 });
     const anosUnicos = Array.from(
       new Set(
-        (indicadores as { ano?: number }[]).map((i) => i.ano).filter((a): a is number => a != null)
+        indicadores
+          .map((i) => (i.ano != null ? Number(i.ano) : null))
+          .filter((a): a is number => a != null && !Number.isNaN(a))
       )
     ).sort((a, b) => b - a);
 
@@ -208,7 +212,9 @@ export default function Esgoto({ municipio }: MunicipioProps) {
       return;
     }
     setActiveTab("graficos");
-    setTituloIndicador(`${codigo} - Indicador calculado`);
+    setActiveButtonGrafico(true);
+    setActiveButtonDados(false);
+    setTituloIndicador(getLabelEsgoto(codigo));
     setIndicador(rsFilter);
     setData([["Ano", "Dados", { role: "annotation" }], ...rsFilter]);
   }
@@ -1047,9 +1053,9 @@ export default function Esgoto({ municipio }: MunicipioProps) {
     setData(dados);
   }
 
-  const [activeTab, setActiveTab] = useState("dados");
-  const [activeButtonDados, setActiveButtonDados] = useState(true);
-  const [activeButtonGrafico, setActiveButtonGrafico] = useState(false);
+  const [activeTab, setActiveTab] = useState("graficos");
+  const [activeButtonDados, setActiveButtonDados] = useState(false);
+  const [activeButtonGrafico, setActiveButtonGrafico] = useState(true);
 
   const [visibleMenuChart, setVisibleMenuChart] = useState(false);
   const [visibleMenuReports, setVisibleMenuReports] = useState(false);
@@ -1087,18 +1093,18 @@ export default function Esgoto({ municipio }: MunicipioProps) {
   return (
     <>
       <TabsList>
-        <TabButtonDados
-          $activeButtonDados={activeButtonDados}
-          onClick={() => handleActiveTab({ value: "dados" })}
-        >
-          Dados
-        </TabButtonDados>
         <TabButtonGrafico
           $activeButtonGrafico={activeButtonGrafico}
           onClick={() => handleActiveTab({ value: "graficos" })}
         >
-          Gráficos
+          <FaChartLine /> Gráficos
         </TabButtonGrafico>
+        <TabButtonDados
+          $activeButtonDados={activeButtonDados}
+          onClick={() => handleActiveTab({ value: "dados" })}
+        >
+          <FaDatabase /> Dados
+        </TabButtonDados>
       </TabsList>
       <Tabs>
         <TabsForm>
@@ -1146,10 +1152,8 @@ export default function Esgoto({ municipio }: MunicipioProps) {
           </TabsInstructons>
           <form
             onSubmit={handleSubmit((data: { indicador?: string; id_municipio?: number }) => {
-              if (data.indicador && isCodigoCalculadoEsgoto(data.indicador)) {
+              if (data.indicador) {
                 handleIndicadorFormula({ ...data, indicador: data.indicador });
-              } else {
-                handleIndicador(data);
               }
             })}
           >
@@ -1166,7 +1170,7 @@ export default function Esgoto({ municipio }: MunicipioProps) {
                       <option>Município</option>
                       {municipios?.map((municipio, key) => (
                         <option key={key} value={municipio.id_municipio}>
-                          {municipio.nome}
+                          {municipio.municipio_nome}
                         </option>
                       ))}
                     </select>
@@ -1178,108 +1182,10 @@ export default function Esgoto({ municipio }: MunicipioProps) {
                       <optgroup label="Esgotamento Sanitário (fórmula SINISA)">
                         {CODIGOS_CALCULADOS_ESGOTO.map((cod) => (
                           <option key={cod} value={cod}>
-                            {cod}
+                            {getLabelEsgoto(cod)}
                           </option>
                         ))}
                       </optgroup>
-                      <option value="IN015">
-                        IN015 - Índice de coleta de esgoto
-                      </option>
-                      <option value="IN016">
-                        IN016 - Índice de tratamento de esgoto
-                      </option>
-                      <option value="IN021">
-                        IN021 - Extensão da rede de esgoto por ligação
-                      </option>
-                      <option value="IN024">
-                        IN024 - Índice de atendimento urbano de esgoto referido
-                        aos municípios atendidos com água
-                      </option>
-                      <option value="IN046">
-                        IN046 - Índice de esgoto tratado referido à água
-                        consumida
-                      </option>
-                      <option value="IN047">
-                        IN047 - Índice de atendimento urbano de esgoto referido
-                        aos municípios atendidos com esgoto
-                      </option>
-                      <option value="IN056">
-                        IN007 - Incidência de empregados próprios no total de
-                        empregados no manejo de rsu
-                      </option>
-                      <option value="IN059">
-                        IN059 - Índice de consumo de energia elétrica em
-                        sistemas de esgotamento sanitário
-                      </option>
-                      <option value="IN061">IN061 - Liquidez corrente</option>
-                      <option value="IN062">IN062 - Liquidez geral</option>
-                      <option value="IN063">
-                        IN063 - Grau de endividamento
-                      </option>
-                      <option value="IN064">
-                        IN064 - Margem operacional com depreciação
-                      </option>
-                      <option value="IN065">
-                        IN065 - Margem líquida com depreciação
-                      </option>
-                      <option value="IN066">
-                        IN066 - Retorno sobre o patrimônio líquido
-                      </option>
-                      <option value="IN067">
-                        IN067 - Composição de exigibilidades
-                      </option>
-                      <option value="IN068">
-                        IN068 - Margem operacional sem depreciação
-                      </option>
-                      <option value="IN069">
-                        IN069 - Margem líquida sem depreciação
-                      </option>
-                      <option value="IN071">
-                        IN071 - Economias atingidas por paralisações
-                      </option>
-                      <option value="IN072">
-                        IN072 - Duração média das paralisações
-                      </option>
-                      <option value="IN073">
-                        IN073 - Economias atingidas por intermitências
-                      </option>
-                      <option value="IN074">
-                        IN074 - Duração média das intermitências
-                      </option>
-                      <option value="IN075">
-                        IN075 - Incidência das análises de cloro residual fora
-                        do padrão
-                      </option>
-                      <option value="IN076">
-                        IN076 - Incidência das análises de turbidez fora do
-                        padrão
-                      </option>
-                      <option value="IN077">
-                        IN077 - Duração média dos reparos de extravasamentos de
-                        esgotos
-                      </option>
-                      <option value="IN079">
-                        IN079 - Índice de conformidade da quantidade de amostras
-                        - cloro residual
-                      </option>
-                      <option value="IN080">
-                        IN080 - Índice de conformidade da quantidade de amostras
-                        - turbidez
-                      </option>
-                      <option value="IN082">
-                        IN082 - Extravasamentos de esgotos por extensão de rede
-                      </option>
-                      <option value="IN083">
-                        IN083 - Duração média dos serviços executados
-                      </option>
-                      <option value="IN084">
-                        IN084 - Incidência das análises de coliformes totais
-                        fora do padrão
-                      </option>
-                      <option value="IN085">
-                        IN085 - Índice de conformidade da quantidade de amostras
-                        - coliformes totais
-                      </option>
                     </select>
                   </td>
                   <td>
@@ -1310,7 +1216,9 @@ export default function Esgoto({ municipio }: MunicipioProps) {
             </TabsTable>
           </TabsContent>
         )}
-        {activeTab === "graficos" && (
+        {activeTab === "graficos" &&
+          Array.isArray(data) &&
+          data.length > 0 && (
           <TabsContent ref={printRef}>
             <TabsTitleIndicador>{tituloIndicador}</TabsTitleIndicador>
             <Chart
@@ -1321,6 +1229,13 @@ export default function Esgoto({ municipio }: MunicipioProps) {
               height={"500px"}
             />
           </TabsContent>
+        )}
+        {activeTab === "graficos" &&
+          (!Array.isArray(data) || data.length === 0) && (
+          <TabsInstructons>
+            Selecione o município e o indicador e clique em Buscar para gerar o
+            gráfico.
+          </TabsInstructons>
         )}
         {activeTab === "error" && (
           <TabsError>

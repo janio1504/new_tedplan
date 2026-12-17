@@ -4,6 +4,7 @@ import { toast } from "react-toastify";
 import { BreadCrumbStyle } from "../../styles/indicadores";
 import {
   Container,
+  ContentLayout,
   DivCenter,
   DivForm,
   Sidebar,
@@ -33,10 +34,25 @@ import {
   TooltipText,
   ExpandButton,
   CollapseButton,
+  MainContent,
+  SidebarItem,
+  DivFormCadastro,
 } from "../../styles/indicadores";
-import { FaBars, FaList, FaCaretDown, FaLink, FaUser, FaEnvelope, FaPhone, FaBriefcase, FaTimes } from "react-icons/fa";
+import {
+  FaBars,
+  FaList,
+  FaCaretDown,
+  FaLink,
+  FaUser,
+  FaEnvelope,
+  FaPhone,
+  FaBriefcase,
+  FaTimes,
+  FaEdit,
+  FaTrash,
+  FaFilePdf,
+} from "react-icons/fa";
 import Link from "next/link";
-import Editar from "../../img/editar.png";
 import ajuda from "../../img/ajuda.png";
 import HeadIndicadores from "../../components/headIndicadores";
 import Image from "next/image";
@@ -48,32 +64,22 @@ import { GetServerSideProps } from "next";
 import Router from "next/router";
 import { AuthContext } from "../../contexts/AuthContext";
 import RepresentanteGestaoAssociada from "../../components/RepresentanteGestaoAssociada";
-// import { FormModal } from "../../styles/dashboard";
-import Excluir from "../../img/excluir.png";
-import Pdf from "../../img/pdf.png";
 import {
-  faPlus,
-  faCoffee,
-  faRadiation,
-} from "@fortawesome/free-solid-svg-icons";
+  BotaoEditar,
+  BotaoRemover,
+} from "../../styles/dashboard";
 import api from "../../services/api";
 import MenuHorizontal from "../../components/MenuHorizontal";
-import { FaFilePdf } from "react-icons/fa";
 import styled from "styled-components";
 import {
   capitalizeFrasal,
   onlyLettersAndCharacters,
   toTitleCase,
 } from "@/util/util";
-import {
-  DivFormCadastro,
-  DivTituloForm as DivTituloFormIndicadores,
-  MainContent,
-  SidebarItem,
-} from "@/styles/esgoto-indicadores";
 import { DivFormConteudo, DivTitulo } from "@/styles/drenagem-indicadores";
 import { DivFormEixo, DivTituloConteudo } from "@/styles/financeiro";
-import { MenuHeader, MenuItemsContainer } from "@/styles/residuo-solidos-in";
+import { withSimisabAuth } from "../../utils/withSimisabAuth";
+import { Footer } from "@/styles/dashboard-original";
 
 const InputMask = require("react-input-mask");
 
@@ -1005,21 +1011,57 @@ const CampoIndicadorConselho = ({
 
 // Styled Components movidos para fora do componente para evitar criação dinâmica
 const TabContainer = styled.div`
-    display: flex;
-    gap: 10px;
-  margin-bottom: 0px;
-  `;
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+  margin-bottom: 0;
+  padding-top: 4px;
+`;
 
 const TabButton = styled.button.withConfig({
-  shouldForwardProp: (prop) => prop !== '$active',
-}) <{ $active?: boolean }>`
-    padding: 10px 20px;
-    border: none;
-  background: ${(props) => (props.$active ? "#007bff" : "#e9ecef")};
-  color: ${(props) => (props.$active ? "white" : "black")};
-    cursor: pointer;
-  border-radius: 5px 5px 0px 0px;
-  `;
+  shouldForwardProp: (prop) => prop !== "$active",
+})<{ $active?: boolean }>`
+  padding: 10px 20px;
+  border: none;
+  background: ${(props) => (props.$active ? "#0085bd" : "#e9ecef")};
+  color: ${(props) => (props.$active ? "white" : "#334155")};
+  cursor: pointer;
+  border-radius: 8px 8px 0 0;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+
+  &:hover {
+    background: ${(props) => (props.$active ? "#0277bd" : "#e2e8f0")};
+  }
+`;
+
+const BotaoPdf = styled.a`
+  padding: 10px 16px;
+  background: #dc2626;
+  border: none;
+  color: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+  margin-right: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  line-height: 1;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  &:hover {
+    background: #b91c1c;
+    color: #fff;
+  }
+`;
 
 const TableContainer = styled.div`
     margin-bottom: 50px;
@@ -1091,37 +1133,117 @@ const TableContainer = styled.div`
     }
   `;
 
-const StaticMenuHeader = styled.div.withConfig({
-  shouldForwardProp: (prop) => prop !== '$isActive',
-}) <{ $isActive?: boolean }>`
+const MenuHeader = styled.div.withConfig({
+  shouldForwardProp: (prop) => prop !== "$isOpen",
+})<{ $isOpen: boolean }>`
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 0;
-  font-weight: bold;
-  color: ${props => props.$isActive ? "#0085bd" : "#000"};
-  transition: color 0.3s ease;
+  padding: 11px 12px;
+  margin: 2px 0;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: ${(props) => (props.$isOpen ? "#fff" : "#053d68")};
+  background: ${(props) =>
+    props.$isOpen
+      ? "linear-gradient(135deg, #0085bd 0%, #1caecc 100%)"
+      : "transparent"};
+  border-radius: 10px;
+  transition: all 0.2s ease;
   user-select: none;
 
   &:hover {
-    color: #0085bd;
+    background: ${(props) =>
+      props.$isOpen
+        ? "linear-gradient(135deg, #0073a3 0%, #1899b5 100%)"
+        : "#e8f4fa"};
+    color: ${(props) => (props.$isOpen ? "#fff" : "#0085bd")};
   }
 
   > div:first-child {
     display: flex;
     align-items: center;
     gap: 8px;
-    
+
     svg {
-      color: ${props => props.$isActive ? "#0085bd" : "#666"};
-      transition: color 0.3s ease;
+      color: ${(props) => (props.$isOpen ? "#fff" : "#64748b")};
+      transition: color 0.2s ease;
+      font-size: 14px;
+    }
+  }
+
+  > svg:last-child {
+    transition: transform 0.25s ease;
+    transform: ${(props) =>
+      props.$isOpen ? "rotate(180deg)" : "rotate(0deg)"};
+    font-size: 14px;
+    color: ${(props) => (props.$isOpen ? "#fff" : "#64748b")};
+  }
+
+  &:hover > svg:last-child,
+  &:hover > div:first-child svg {
+    color: ${(props) => (props.$isOpen ? "#fff" : "#0085bd")};
+  }
+`;
+
+const MenuItemsContainer = styled.div.withConfig({
+  shouldForwardProp: (prop) => prop !== "$isOpen",
+})<{ $isOpen: boolean }>`
+  max-height: ${(props) => (props.$isOpen ? "1200px" : "0")};
+  overflow: hidden;
+  opacity: ${(props) => (props.$isOpen ? "1" : "0")};
+  transition: max-height 0.3s ease-in-out, opacity 0.2s ease-in-out;
+  padding-left: 8px;
+  padding-top: ${(props) => (props.$isOpen ? "4px" : "0")};
+  margin-bottom: ${(props) => (props.$isOpen ? "6px" : "0")};
+`;
+
+const StaticMenuHeader = styled.div.withConfig({
+  shouldForwardProp: (prop) => prop !== "$isActive",
+})<{ $isActive?: boolean }>`
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 12px;
+  margin: 2px 0;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: ${(props) => (props.$isActive ? "#fff" : "#053d68")};
+  background: ${(props) =>
+    props.$isActive
+      ? "linear-gradient(135deg, #0085bd 0%, #1caecc 100%)"
+      : "transparent"};
+  border-radius: 10px;
+  transition: all 0.2s ease;
+  user-select: none;
+  border-left: 3px solid
+    ${(props) => (props.$isActive ? "#053d68" : "transparent")};
+
+  &:hover {
+    background: ${(props) =>
+      props.$isActive
+        ? "linear-gradient(135deg, #0073a3 0%, #1899b5 100%)"
+        : "#e8f4fa"};
+    color: ${(props) => (props.$isActive ? "#fff" : "#0085bd")};
+    border-left-color: #0085bd;
+  }
+
+  > div:first-child {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    svg {
+      color: ${(props) => (props.$isActive ? "#fff" : "#64748b")};
+      transition: color 0.2s ease;
       font-size: 14px;
     }
   }
 
   &:hover > div:first-child svg {
-    color: #0085bd;
+    color: ${(props) => (props.$isActive ? "#fff" : "#0085bd")};
   }
 `;
 
@@ -1129,7 +1251,7 @@ export default function GestaoIndicadores({
   municipio,
   gestao,
 }: MunicipioProps) {
-  const { usuario, signOut } = useContext(AuthContext);
+  const { usuario, canEditCadastroGestao, signOut } = useContext(AuthContext);
   const [dadosMunicipio, setDadosMunicipio] = useState(null);
   const [dadosGestao, setGestao] = useState<IGestao | any>(gestao);
   const [representantes, setRepresentantes] = useState(null);
@@ -1499,7 +1621,10 @@ export default function GestaoIndicadores({
             if (p.id_arquivo) {
               try {
                 const fileResponse = await api.get("getFile", {
-                  params: { id: p.id_arquivo },
+                  params: {
+                    id: p.id_arquivo,
+                    id_municipio: usuario.id_municipio,
+                  },
                   responseType: "blob",
                 });
                 file = URL.createObjectURL(fileResponse.data);
@@ -1542,7 +1667,10 @@ export default function GestaoIndicadores({
             if (p.id_arquivo) {
               try {
                 const fileResponse = await api.get("getFile", {
-                  params: { id: p.id_arquivo },
+                  params: {
+                    id: p.id_arquivo,
+                    id_municipio: usuario.id_municipio,
+                  },
                   responseType: "blob",
                 });
                 file = URL.createObjectURL(fileResponse.data);
@@ -1572,7 +1700,10 @@ export default function GestaoIndicadores({
         planos.map(async (p) => {
           const file = await api
             .get("getFile", {
-              params: { id: p.id_arquivo },
+              params: {
+                id: p.id_arquivo,
+                id_municipio: usuario.id_municipio,
+              },
               responseType: "blob",
             })
             .then((response) => {
@@ -1601,7 +1732,10 @@ export default function GestaoIndicadores({
         participacoes.map(async (p) => {
           const file = await api
             .get("/getFile", {
-              params: { id: p.id_arquivo },
+              params: {
+                id: p.id_arquivo,
+                id_municipio: usuario.id_municipio,
+              },
               responseType: "blob",
             })
             .then((response) => {
@@ -3750,7 +3884,7 @@ export default function GestaoIndicadores({
     getPresidentesConselho();
   }
   async function handleAddGestaoAssociada(data) {
-    if (usuario?.id_permissao === 4) return;
+    if (!canEditCadastroGestao) return;
 
     const formData = new FormData();
     formData.append("id_municipio", usuario.id_municipio);
@@ -3820,7 +3954,7 @@ export default function GestaoIndicadores({
       });
   }
   async function handleAddPolitica(data) {
-    if (usuario?.id_permissao === 4) return;
+    if (!canEditCadastroGestao) return;
 
     const formData = new FormData();
     formData.append("id_municipio", usuario.id_municipio);
@@ -3903,7 +4037,7 @@ export default function GestaoIndicadores({
     getRepresentantes();
   }
   async function handleAddPlano(data) {
-    if (usuario?.id_permissao === 4) return;
+    if (!canEditCadastroGestao) return;
 
     const formData = new FormData();
     formData.append("id_municipio", usuario.id_municipio);
@@ -3931,7 +4065,7 @@ export default function GestaoIndicadores({
       });
   }
   async function handleAddParticipacao(data) {
-    if (usuario?.id_permissao === 4) return;
+    if (!canEditCadastroGestao) return;
 
     const formData = new FormData();
     formData.append("id_municipio", usuario.id_municipio);
@@ -3962,7 +4096,7 @@ export default function GestaoIndicadores({
       });
   }
   async function handleAddSaneamentoRural(data) {
-    if (usuario?.id_permissao === 4) return;
+    if (!canEditCadastroGestao) return;
 
     const formData = new FormData();
 
@@ -3987,7 +4121,7 @@ export default function GestaoIndicadores({
       });
   }
   async function handleAddComunidadesTradicionais(data) {
-    if (usuario?.id_permissao === 4) return;
+    if (!canEditCadastroGestao) return;
 
     const formData = new FormData();
 
@@ -4143,7 +4277,7 @@ export default function GestaoIndicadores({
     setContent(content);
   }
   async function handleCadastro(data) {
-    if (usuario?.id_permissao === 4) {
+    if (!canEditCadastroGestao) {
       return;
     }
 
@@ -4517,10 +4651,6 @@ export default function GestaoIndicadores({
     setValue("integrantes", presidente.integrantes);
   }
 
-  if (!usuario?.id_municipio) {
-    return null;
-  }
-
   async function handleEditarPlano(plano: IPlanos): Promise<void> {
     setUpdatePlano(plano);
     setShowModalPlano(true);
@@ -4587,6 +4717,11 @@ export default function GestaoIndicadores({
   // Formulário dinâmico: exibir quando um item do menu lateral (Política/Plano/Conselho) foi selecionado
   const isDynamicMenuItemActive = !!grupo;
 
+  // Evita hydration mismatch: AuthContext lê localStorage só no cliente
+  if (!isMounted || !usuario?.id_municipio) {
+    return null;
+  }
+
   return (
     <Container suppressHydrationWarning>
       <HeadIndicadores usuarios={[]}></HeadIndicadores>
@@ -4595,7 +4730,7 @@ export default function GestaoIndicadores({
       ></MenuHorizontal>
       <MenuIndicadores></MenuIndicadores>
 
-      <div suppressHydrationWarning>
+      <ContentLayout suppressHydrationWarning>
         {isCollapsed ? (
           <ExpandButton onClick={toggleSidebar}>
             <FaBars />
@@ -4760,7 +4895,6 @@ export default function GestaoIndicadores({
             </div>
           </Sidebar>
         )}
-      </div>
       <MainContent isCollapsed={isCollapsed} suppressHydrationWarning>
         <DivCenter suppressHydrationWarning>
           <BreadCrumbStyle $isCollapsed={isCollapsed}>
@@ -4820,7 +4954,7 @@ export default function GestaoIndicadores({
                       ></input>
                     </td>
                     <td style={{ textAlign: "right", width: "10%" }}>
-                      {usuario?.id_permissao !== 4 && (
+                      {canEditCadastroGestao && (
                         <button
                           type="submit"
                           style={{
@@ -5028,28 +5162,26 @@ export default function GestaoIndicadores({
                           }}
                         >
                           <Actions>
-                            <Image
+                            <BotaoEditar
+                              type="button"
                               title="Editar"
                               onClick={() =>
                                 handleEditarRepresentante(representante)
                               }
-                              src={Editar}
-                              alt="Editar"
-                              width={25}
-                              height={25}
-                            />
-
-                            <Image
+                            >
+                              <FaEdit />
+                            </BotaoEditar>
+                            <BotaoRemover
+                              type="button"
+                              title="Excluir"
                               onClick={() =>
                                 handleRemoverRepresentante({
                                   id: representante.id_representante_servicos_ga,
                                 })
                               }
-                              src={Excluir}
-                              alt="Excluir"
-                              width={25}
-                              height={25}
-                            />
+                            >
+                              <FaTrash />
+                            </BotaoRemover>
                           </Actions>
                         </td>
                       </tr>
@@ -5077,7 +5209,13 @@ export default function GestaoIndicadores({
             <DivTituloForm>
               Política Municipal de Saneamento Básico
             </DivTituloForm>
-            <div style={{ borderBottom: "1px solid #eee", marginLeft: "20px" }}>
+            <div
+              style={{
+                borderBottom: "1px solid #e2e8f0",
+                margin: "0 20px",
+                paddingTop: "8px",
+              }}
+            >
               <TabContainer>
                 <TabButton
                   $active={activeTabPolitica === "politicaMunicipal"}
@@ -5245,7 +5383,7 @@ export default function GestaoIndicadores({
 
                       </td>
                       <td style={{ width: "10%", textAlign: "right" }}>
-                        {usuario?.id_permissao !== 4 && (
+                        {canEditCadastroGestao && (
                           <button
                             type="submit"
                             disabled={politicaSituacao === "nao_tem"}
@@ -5381,29 +5519,31 @@ export default function GestaoIndicadores({
                             }}
                           >
                             <Actions>
-                              <Image
+                              <BotaoEditar
+                                type="button"
                                 title="Editar"
-                                onClick={() => handleEditarPolitica(politica)}
-                                src={Editar}
-                                alt="Editar"
-                                width={25}
-                                height={25}
+                                disabled={politicaSituacao === "nao_tem"}
+                                onClick={() => {
+                                  if (politicaSituacao !== "nao_tem") {
+                                    handleEditarPolitica(politica);
+                                  }
+                                }}
                                 style={{
+                                  opacity:
+                                    politicaSituacao === "nao_tem" ? 0.5 : 1,
                                   cursor:
                                     politicaSituacao === "nao_tem"
                                       ? "not-allowed"
                                       : "pointer",
-                                  opacity:
-                                    politicaSituacao === "nao_tem" ? 0.5 : 1,
                                 }}
-                                {...(politicaSituacao === "nao_tem"
-                                  ? { onClick: (e) => e.preventDefault() }
-                                  : {})}
-                              />
-                              <a
+                              >
+                                <FaEdit />
+                              </BotaoEditar>
+                              <BotaoPdf
                                 href={politica.file}
                                 rel="noreferrer"
                                 target="_blank"
+                                title="PDF"
                                 style={{
                                   pointerEvents:
                                     politicaSituacao === "nao_tem"
@@ -5413,13 +5553,12 @@ export default function GestaoIndicadores({
                                     politicaSituacao === "nao_tem" ? 0.5 : 1,
                                 }}
                               >
-                                <FaFilePdf></FaFilePdf>
-                              </a>
-                              <Image
-                                src={Excluir}
-                                alt="Excluir"
-                                width={25}
-                                height={25}
+                                <FaFilePdf />
+                              </BotaoPdf>
+                              <BotaoRemover
+                                type="button"
+                                title="Excluir"
+                                disabled={politicaSituacao === "nao_tem"}
                                 onClick={() => {
                                   if (politicaSituacao !== "nao_tem") {
                                     handleRemoverPolitica({
@@ -5429,14 +5568,16 @@ export default function GestaoIndicadores({
                                   }
                                 }}
                                 style={{
+                                  opacity:
+                                    politicaSituacao === "nao_tem" ? 0.5 : 1,
                                   cursor:
                                     politicaSituacao === "nao_tem"
                                       ? "not-allowed"
                                       : "pointer",
-                                  opacity:
-                                    politicaSituacao === "nao_tem" ? 0.5 : 1,
                                 }}
-                              />
+                              >
+                                <FaTrash />
+                              </BotaoRemover>
                             </Actions>
                           </td>
                         </tr>
@@ -5891,7 +6032,13 @@ export default function GestaoIndicadores({
             <DivTituloForm>
               Plano Municipal de Saneamento Básico
             </DivTituloForm>
-            <div style={{ borderBottom: "1px solid #eee", marginLeft: "20px" }}>
+            <div
+              style={{
+                borderBottom: "1px solid #e2e8f0",
+                margin: "0 20px",
+                paddingTop: "8px",
+              }}
+            >
               <TabContainer>
                 <TabButton
                   $active={activeTabPlano === "planoMunicipal"}
@@ -6054,7 +6201,7 @@ export default function GestaoIndicadores({
 
                       </td>
                       <td style={{ textAlign: "right", width: "10%" }}>
-                        {usuario?.id_permissao !== 4 && (
+                        {canEditCadastroGestao && (
                           <button
                             type="submit"
                             disabled={planoSituacao === "nao_tem"}
@@ -6188,41 +6335,42 @@ export default function GestaoIndicadores({
                             }}
                           >
                             <Actions>
-                              <Image
+                              <BotaoEditar
+                                type="button"
                                 title="Editar"
-                                onClick={() => handleEditarPlano(plano)}
-                                src={Editar}
-                                alt="Editar"
-                                width={25}
-                                height={25}
+                                disabled={planoSituacao === "nao_tem"}
+                                onClick={() => {
+                                  if (planoSituacao !== "nao_tem") {
+                                    handleEditarPlano(plano);
+                                  }
+                                }}
                                 style={{
+                                  opacity: planoSituacao === "nao_tem" ? 0.5 : 1,
                                   cursor:
                                     planoSituacao === "nao_tem"
                                       ? "not-allowed"
                                       : "pointer",
-                                  opacity: planoSituacao === "nao_tem" ? 0.5 : 1,
                                 }}
-                                {...(planoSituacao === "nao_tem"
-                                  ? { onClick: (e) => e.preventDefault() }
-                                  : {})}
-                              />
-                              <a
+                              >
+                                <FaEdit />
+                              </BotaoEditar>
+                              <BotaoPdf
                                 href={plano.file}
                                 rel="noreferrer"
                                 target="_blank"
+                                title="PDF"
                                 style={{
                                   pointerEvents:
                                     planoSituacao === "nao_tem" ? "none" : "auto",
                                   opacity: planoSituacao === "nao_tem" ? 0.5 : 1,
                                 }}
                               >
-                                <FaFilePdf></FaFilePdf>
-                              </a>
-                              <Image
-                                src={Excluir}
-                                alt="Excluir"
-                                width={25}
-                                height={25}
+                                <FaFilePdf />
+                              </BotaoPdf>
+                              <BotaoRemover
+                                type="button"
+                                title="Excluir"
+                                disabled={planoSituacao === "nao_tem"}
                                 onClick={() => {
                                   if (planoSituacao !== "nao_tem") {
                                     handleRemoverPlano({
@@ -6232,13 +6380,15 @@ export default function GestaoIndicadores({
                                   }
                                 }}
                                 style={{
+                                  opacity: planoSituacao === "nao_tem" ? 0.5 : 1,
                                   cursor:
                                     planoSituacao === "nao_tem"
                                       ? "not-allowed"
                                       : "pointer",
-                                  opacity: planoSituacao === "nao_tem" ? 0.5 : 1,
                                 }}
-                              />
+                              >
+                                <FaTrash />
+                              </BotaoRemover>
                             </Actions>
                           </td>
                         </tr>
@@ -6690,7 +6840,13 @@ export default function GestaoIndicadores({
             <DivTituloForm>
               Conselho Municipal de Saneamento Básico
             </DivTituloForm>
-            <div style={{ marginLeft: "20px" }}>
+            <div
+              style={{
+                borderBottom: "1px solid #e2e8f0",
+                margin: "0 20px",
+                paddingTop: "8px",
+              }}
+            >
               <TabContainer>
                 <TabButton
                   $active={activeTabConselho === "conselhoMunicipal"}
@@ -6846,7 +7002,7 @@ export default function GestaoIndicadores({
                         ></input>
                       </td>
                       <td style={{ textAlign: "right", width: "10%" }}>
-                        {usuario?.id_permissao !== 4 && (
+                        {canEditCadastroGestao && (
                           <button
                             type="submit"
                             disabled={conselhoSituacao === "nao_tem"}
@@ -6992,28 +7148,30 @@ export default function GestaoIndicadores({
                                 }}
                               >
                                 <Actions>
-                                  <Image
+                                  <BotaoEditar
+                                    type="button"
                                     title="Editar"
-                                    onClick={() =>
-                                      handleEditarPresidente(presidente)
-                                    }
-                                    src={Editar}
-                                    alt="Editar"
-                                    width={25}
-                                    height={25}
+                                    disabled={conselhoSituacao === "nao_tem"}
+                                    onClick={() => {
+                                      if (conselhoSituacao !== "nao_tem") {
+                                        handleEditarPresidente(presidente);
+                                      }
+                                    }}
                                     style={{
+                                      opacity:
+                                        conselhoSituacao === "nao_tem" ? 0.5 : 1,
                                       cursor:
                                         conselhoSituacao === "nao_tem"
                                           ? "not-allowed"
                                           : "pointer",
-                                      opacity:
-                                        conselhoSituacao === "nao_tem" ? 0.5 : 1,
                                     }}
-                                    {...(conselhoSituacao === "nao_tem"
-                                      ? { onClick: (e) => e.preventDefault() }
-                                      : {})}
-                                  />
-                                  <Image
+                                  >
+                                    <FaEdit />
+                                  </BotaoEditar>
+                                  <BotaoRemover
+                                    type="button"
+                                    title="Excluir"
+                                    disabled={conselhoSituacao === "nao_tem"}
                                     onClick={() => {
                                       if (conselhoSituacao !== "nao_tem") {
                                         handleRemoverPresidente({
@@ -7021,19 +7179,17 @@ export default function GestaoIndicadores({
                                         });
                                       }
                                     }}
-                                    src={Excluir}
-                                    alt="Excluir"
-                                    width={25}
-                                    height={25}
                                     style={{
+                                      opacity:
+                                        conselhoSituacao === "nao_tem" ? 0.5 : 1,
                                       cursor:
                                         conselhoSituacao === "nao_tem"
                                           ? "not-allowed"
                                           : "pointer",
-                                      opacity:
-                                        conselhoSituacao === "nao_tem" ? 0.5 : 1,
                                     }}
-                                  />
+                                  >
+                                    <FaTrash />
+                                  </BotaoRemover>
                                 </Actions>
                               </td>
                             </tr>
@@ -7145,25 +7301,26 @@ export default function GestaoIndicadores({
                               >
                                 <Actions>
                                   {conselho.file && (
-                                    <a
+                                    <BotaoPdf
                                       href={conselho.file}
                                       rel="noreferrer"
                                       target="_blank"
+                                      title="PDF"
                                     >
-                                      <FaFilePdf></FaFilePdf>
-                                    </a>
+                                      <FaFilePdf />
+                                    </BotaoPdf>
                                   )}
-                                  <Image
-                                    src={Excluir}
-                                    alt="Excluir"
-                                    width={25}
-                                    height={25}
+                                  <BotaoRemover
+                                    type="button"
+                                    title="Excluir"
                                     onClick={() => {
                                       handleRemoverConselho({
                                         id: conselho.id_conselho_municipal_saneamento_basico,
                                       });
                                     }}
-                                  />
+                                  >
+                                    <FaTrash />
+                                  </BotaoRemover>
                                 </Actions>
                               </td>
                             </tr>
@@ -7666,7 +7823,7 @@ export default function GestaoIndicadores({
 
                     </td>
                     <td style={{ textAlign: "right", width: "10%" }}>
-                      {usuario?.id_permissao !== 4 && (
+                      {canEditCadastroGestao && (
                         <button
                           type="submit"
                           style={{
@@ -7801,35 +7958,35 @@ export default function GestaoIndicadores({
                           }}
                         >
                           <Actions>
-                            <Image
+                            <BotaoEditar
+                              type="button"
                               title="Editar"
                               onClick={() =>
                                 handleEditarParticipacao(participacao)
                               }
-                              src={Editar}
-                              alt="Editar"
-                              width={25}
-                              height={25}
-                            />
-                            <a
+                            >
+                              <FaEdit />
+                            </BotaoEditar>
+                            <BotaoPdf
                               href={participacao.file}
                               rel="noreferrer"
                               target="_blank"
+                              title="PDF"
                             >
-                              <FaFilePdf></FaFilePdf>
-                            </a>
-                            <Image
-                              src={Excluir}
-                              alt="Excluir"
-                              width={25}
-                              height={25}
+                              <FaFilePdf />
+                            </BotaoPdf>
+                            <BotaoRemover
+                              type="button"
+                              title="Excluir"
                               onClick={() =>
                                 handleRemoverParticipacao({
                                   id: participacao.id_participacao_controle_social,
                                   id_arquivo: participacao.id_arquivo,
                                 })
                               }
-                            />
+                            >
+                              <FaTrash />
+                            </BotaoRemover>
                           </Actions>
                         </td>
                       </tr>
@@ -7906,7 +8063,7 @@ export default function GestaoIndicadores({
                   right: "-10px",
                 }}
               >
-                {usuario?.id_permissao !== 4 && (
+                {canEditCadastroGestao && (
                   <SubmitButton type="submit">Gravar</SubmitButton>
                 )}
               </SubmitButtonContainer>
@@ -7970,7 +8127,7 @@ export default function GestaoIndicadores({
                   right: "-10px",
                 }}
               >
-                {usuario?.id_permissao !== 4 && (
+                {canEditCadastroGestao && (
                   <SubmitButton type="submit">Gravar</SubmitButton>
                 )}
               </SubmitButtonContainer>
@@ -8407,7 +8564,7 @@ export default function GestaoIndicadores({
                     </div>
                   )}
 
-                {usuario?.id_permissao !== 4 &&
+                {canEditCadastroGestao &&
                   indicadores.length > 0 &&
                   anoSelected && (
                     <div
@@ -9247,6 +9404,10 @@ export default function GestaoIndicadores({
           )}
         </DivCenter>
       </MainContent>
-    </Container>
+      </ContentLayout>
+    
+      <Footer>&copy; Todos os direitos reservados</Footer>
+</Container>
   );
 }
+export const getServerSideProps = withSimisabAuth();

@@ -14,6 +14,7 @@ import {
 import { FaBars, FaList, FaCaretDown, FaLink } from "react-icons/fa";
 import {
   Container,
+  ContentLayout,
   Sidebar,
   SidebarItem,
   MainContent,
@@ -42,6 +43,7 @@ import {
 } from "../../styles/indicadores";
 import HeadIndicadores from "../../components/headIndicadores";
 import MenuIndicadores from "../../components/MenuIndicadoresCadastro";
+import { withSimisabAuth } from "../../utils/withSimisabAuth";
 
 import "suneditor/dist/css/suneditor.min.css";
 import { useAuth } from "../../contexts/AuthContext";
@@ -59,6 +61,7 @@ import { DivFormConteudo } from "../../styles/drenagem-indicadores";
 import { DivTitulo, DivTituloConteudo, DivFormEixo } from "../../styles/financeiro";
 import { DivForm, DivTituloForm as DivTituloFormIndicadores } from "../../styles/esgoto-indicadores";
 import { getAPIClient } from "../../services/axios";
+import { Footer } from "@/styles/dashboard-original";
 
 interface MunicipioProps {
   municipio: Municipio;
@@ -89,7 +92,7 @@ export default function Cadastro({ municipio }: MunicipioProps) {
   } = useForm<any>({});
 
   const [activeForm, setActiveForm] = useState("dadosMunicipio");
-  const { usuario, signOut } = useAuth();
+  const { usuario, signOut, canEditCadastroGestao } = useAuth();
   const [content, setContent] = useState("");
   const [responsaveisSimisab, setResponsaveisSimisab] = useState<any[]>([]);
   const [copiaParaEsgoto, setCopiaParaEsgoto] = useState(false);
@@ -237,10 +240,11 @@ export default function Cadastro({ municipio }: MunicipioProps) {
   ];
 
   useEffect(() => {
-    if (usuario) {
+    // MunicipioContext já carrega ao hidratar o usuário; só refetch se ainda não houver dados
+    if (usuario?.id_municipio && !dadosMunicipio) {
       loadMunicipio();
     }
-  }, [usuario]);
+  }, [usuario?.id_municipio, dadosMunicipio]);
 
   useEffect(() => {
     if (dadosMunicipio) {
@@ -340,7 +344,7 @@ export default function Cadastro({ municipio }: MunicipioProps) {
         }
 
         // Verificar permissão
-        if (usuario?.id_permissao === 4) {
+        if (!canEditCadastroGestao) {
           toast.warning("Você não tem permissão para salvar dados", {
             position: "top-right",
             autoClose: 3000,
@@ -685,7 +689,7 @@ export default function Cadastro({ municipio }: MunicipioProps) {
   const handleSaveSubmenu = async (submenuName: string) => {
     try {
       // Verificar permissão
-      if (usuario?.id_permissao === 4) {
+      if (!canEditCadastroGestao) {
         toast.warning("Você não tem permissão para salvar dados", {
           position: "top-right",
           autoClose: 3000,
@@ -786,7 +790,7 @@ export default function Cadastro({ municipio }: MunicipioProps) {
    */
   async function handleCadastro(data: any) {
     try {
-      if (usuario?.id_permissao === 4) {
+      if (!canEditCadastroGestao) {
         return;
       }
 
@@ -931,92 +935,116 @@ export default function Cadastro({ municipio }: MunicipioProps) {
 
   // Styled components para menu expansível
   const MenuHeader = styled.div.withConfig({
-    shouldForwardProp: (prop) => prop !== '$isOpen',
-  }) <{ $isOpen: boolean }>`
+    shouldForwardProp: (prop) => prop !== "$isOpen",
+  })<{ $isOpen: boolean }>`
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 10px 0;
-    font-weight: bold;
-    color: ${props => props.$isOpen ? "#0085bd" : "#000"};
-    transition: color 0.3s ease;
+    padding: 11px 12px;
+    margin: 2px 0;
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: ${(props) => (props.$isOpen ? "#fff" : "#053d68")};
+    background: ${(props) =>
+      props.$isOpen
+        ? "linear-gradient(135deg, #0085bd 0%, #1caecc 100%)"
+        : "transparent"};
+    border-radius: 10px;
+    transition: all 0.2s ease;
     user-select: none;
 
     &:hover {
-      color: #0085bd;
+      background: ${(props) =>
+        props.$isOpen
+          ? "linear-gradient(135deg, #0073a3 0%, #1899b5 100%)"
+          : "#e8f4fa"};
+      color: ${(props) => (props.$isOpen ? "#fff" : "#0085bd")};
     }
 
     > div:first-child {
       display: flex;
       align-items: center;
       gap: 8px;
-      
+
       svg {
-        color: ${props => props.$isOpen ? "#0085bd" : "#666"};
-        transition: color 0.3s ease;
+        color: ${(props) => (props.$isOpen ? "#fff" : "#64748b")};
+        transition: color 0.2s ease;
         font-size: 14px;
       }
     }
 
     > svg:last-child {
-      transition: transform 0.3s ease;
-      transform: ${props => props.$isOpen ? "rotate(180deg)" : "rotate(0deg)"};
+      transition: transform 0.25s ease;
+      transform: ${(props) =>
+        props.$isOpen ? "rotate(180deg)" : "rotate(0deg)"};
       font-size: 14px;
-      color: ${props => props.$isOpen ? "#0085bd" : "#666"};
+      color: ${(props) => (props.$isOpen ? "#fff" : "#64748b")};
     }
 
     &:hover > svg:last-child,
     &:hover > div:first-child svg {
-      color: #0085bd;
+      color: ${(props) => (props.$isOpen ? "#fff" : "#0085bd")};
     }
   `;
 
   const MenuItemsContainer = styled.div.withConfig({
-    shouldForwardProp: (prop) => prop !== '$isOpen',
-  }) <{ $isOpen: boolean }>`
-    max-height: ${props => props.$isOpen ? "1000px" : "0"};
+    shouldForwardProp: (prop) => prop !== "$isOpen",
+  })<{ $isOpen: boolean }>`
+    max-height: ${(props) => (props.$isOpen ? "1200px" : "0")};
     overflow: hidden;
-    transition: max-height 0.3s ease-in-out;
-    opacity: ${props => props.$isOpen ? "1" : "0"};
+    opacity: ${(props) => (props.$isOpen ? "1" : "0")};
     transition: max-height 0.3s ease-in-out, opacity 0.2s ease-in-out;
-    padding-left: 16px;
-    padding-top: 4px;
-    margin-top: 0;
-    margin-bottom: 0;
+    padding-left: 8px;
+    padding-top: ${(props) => (props.$isOpen ? "4px" : "0")};
+    margin-bottom: ${(props) => (props.$isOpen ? "6px" : "0")};
   `;
 
   const StaticMenuHeader = styled.div.withConfig({
-    shouldForwardProp: (prop) => prop !== '$isActive',
-  }) <{ $isActive?: boolean }>`
+    shouldForwardProp: (prop) => prop !== "$isActive",
+  })<{ $isActive?: boolean }>`
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 10px 0;
-    font-weight: bold;
-    color: ${props => props.$isActive ? "#0085bd" : "#000"};
-    transition: color 0.3s ease;
+    padding: 11px 12px;
+    margin: 2px 0;
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: ${(props) => (props.$isActive ? "#fff" : "#053d68")};
+    background: ${(props) =>
+      props.$isActive
+        ? "linear-gradient(135deg, #0085bd 0%, #1caecc 100%)"
+        : "transparent"};
+    border-radius: 10px;
+    transition: all 0.2s ease;
     user-select: none;
+    border-left: 3px solid
+      ${(props) => (props.$isActive ? "#053d68" : "transparent")};
 
     &:hover {
-      color: #0085bd;
+      background: ${(props) =>
+        props.$isActive
+          ? "linear-gradient(135deg, #0073a3 0%, #1899b5 100%)"
+          : "#e8f4fa"};
+      color: ${(props) => (props.$isActive ? "#fff" : "#0085bd")};
+      border-left-color: #0085bd;
     }
 
     > div:first-child {
       display: flex;
       align-items: center;
       gap: 8px;
-      
+
       svg {
-        color: ${props => props.$isActive ? "#0085bd" : "#666"};
-        transition: color 0.3s ease;
+        color: ${(props) => (props.$isActive ? "#fff" : "#64748b")};
+        transition: color 0.2s ease;
         font-size: 14px;
       }
     }
 
     &:hover > div:first-child svg {
-      color: #0085bd;
+      color: ${(props) => (props.$isActive ? "#fff" : "#0085bd")};
     }
   `;
 
@@ -1180,7 +1208,7 @@ export default function Cadastro({ municipio }: MunicipioProps) {
 
   async function handleCadastroIndicadores(data: any) {
     try {
-      if (usuario?.id_permissao === 4) {
+      if (!canEditCadastroGestao) {
         toast.error("Você não tem permissão para editar!", {
           position: "top-right",
           autoClose: 5000,
@@ -1319,6 +1347,7 @@ export default function Cadastro({ municipio }: MunicipioProps) {
       ></MenuHorizontal>
       <MenuIndicadores></MenuIndicadores>
 
+      <ContentLayout>
       {isCollapsed ? (
         <ExpandButton onClick={toggleSidebar}>
           <FaBars />
@@ -1761,7 +1790,7 @@ export default function Cadastro({ municipio }: MunicipioProps) {
               </table>
 
               <SubmitButtonContainer>
-                {usuario?.id_permissao !== 4 && (
+                {canEditCadastroGestao && (
                   <SubmitButton
                     type="button"
                     onClick={() => handleSaveSubmenu("dadosMunicipio")}
@@ -1993,7 +2022,7 @@ export default function Cadastro({ municipio }: MunicipioProps) {
                 </tbody>
               </table>
               <SubmitButtonContainer>
-                {usuario?.id_permissao !== 4 && (
+                {canEditCadastroGestao && (
                   <SubmitButton
                     type="button"
                     onClick={() => handleSaveSubmenu("titularServicos")}
@@ -3427,7 +3456,7 @@ export default function Cadastro({ municipio }: MunicipioProps) {
                     <StepperButton
                       type="button"
                       onClick={handleNext}
-                      disabled={usuario?.id_permissao === 4}
+                      disabled={!canEditCadastroGestao}
                     >
                       {activeStep === steps.length - 1
                         ? "Salvar e Finalizar"
@@ -3688,7 +3717,7 @@ export default function Cadastro({ municipio }: MunicipioProps) {
               </table>
               <div style={{ color: "#fff" }}>;</div>
               <SubmitButtonContainer>
-                {usuario?.id_permissao !== 4 && (
+                {canEditCadastroGestao && (
                   <SubmitButton
                     type="button"
                     onClick={() => handleSaveSubmenu("reguladorFiscalizador")}
@@ -3810,7 +3839,7 @@ export default function Cadastro({ municipio }: MunicipioProps) {
                   </InputG>
 
                   <SubmitButtonContainer>
-                    {usuario?.id_permissao !== 4 && (
+                    {canEditCadastroGestao && (
                       <SubmitButton
                         type="button"
                         onClick={(e) => {
@@ -3926,7 +3955,7 @@ export default function Cadastro({ municipio }: MunicipioProps) {
                   </InputG>
 
                   <SubmitButtonContainer>
-                    {usuario?.id_permissao !== 4 && (
+                    {canEditCadastroGestao && (
                       <SubmitButton
                         type="button"
                         onClick={() => handleSaveSubmenu("responsavelSimisab")}
@@ -4031,7 +4060,7 @@ export default function Cadastro({ municipio }: MunicipioProps) {
                   )}
 
                   <SubmitButtonContainer>
-                    {usuario?.id_permissao !== 4 && (
+                    {canEditCadastroGestao && (
                       <SubmitButton
                         type="button"
                         onClick={(e) => {
@@ -4660,7 +4689,7 @@ export default function Cadastro({ municipio }: MunicipioProps) {
               </TableContainer>
 
               <SubmitButtonContainer>
-                {usuario?.id_permissao !== 4 && (
+                {canEditCadastroGestao && (
                   <SubmitButton
                     type="button"
                     onClick={() => handleSaveSubmenu("dadosGeograficos")}
@@ -5095,7 +5124,7 @@ export default function Cadastro({ municipio }: MunicipioProps) {
               </TableContainer>
 
               <SubmitButtonContainer>
-                {usuario?.id_permissao !== 4 && (
+                {canEditCadastroGestao && (
                   <SubmitButton
                     type="button"
                     onClick={() => handleSaveSubmenu("dadosDemograficos")}
@@ -5570,7 +5599,7 @@ export default function Cadastro({ municipio }: MunicipioProps) {
                       </div>
                     )}
                   </DivFormConteudo>
-                  {usuario?.id_permissao !== 4 &&
+                  {canEditCadastroGestao &&
                     indicadores.length > 0 &&
                     anoSelected && (
                       <div
@@ -5621,6 +5650,10 @@ export default function Cadastro({ municipio }: MunicipioProps) {
           )}
         </DivCenter>
       </MainContent>
-    </Container>
+      </ContentLayout>
+    
+      <Footer>&copy; Todos os direitos reservados</Footer>
+</Container>
   );
 }
+export const getServerSideProps = withSimisabAuth();

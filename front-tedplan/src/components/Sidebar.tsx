@@ -217,8 +217,11 @@ const Sidebar = () => {
     const safePermission = permission || {
     adminGeral: false,
     adminTedPlan: false,
+    adminSimisab: false,
     editorTedPlan: false,
     editorSimisab: false,
+    isRevisor: false,
+    revisorComAno: false,
     revisorTedPlan: false,
     supervisorTedPlan: false,
   };

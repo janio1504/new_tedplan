@@ -18,6 +18,7 @@ import {
   DivTituloConteudo,
   DivFormEixo,
 } from "../../styles/financeiro";
+import { withSimisabAuth } from "../../utils/withSimisabAuth";
 
 import {
   Container,
@@ -67,7 +68,14 @@ import {
 import { anosSelect } from "../../util/util";
 import { bold } from "@uiw/react-md-editor/lib/commands";
 import Link from "next/link";
-import { BodyDashboard } from "@/styles/dashboard-original";
+import { BodyDashboard, Footer} from "@/styles/dashboard-original";
+import {
+  CONFIG_CONDICIONAL_AGUA,
+  CAMPOS_COM_OPCOES_VOLUME_TARIFA,
+  getOpcoesSelectPersonalizadasAgua,
+  isCampoHabilitadoAgua,
+  OPCOES_VOLUME_TARIFA_MINIMA,
+} from "../../utils/indicadoresCondicionaisAgua";
 
 interface IMunicipio {
   id_municipio: string;
@@ -247,33 +255,7 @@ const CampoIndicador = ({
     );
   }
 
-   // Configuração de somas automáticas
-  // Estrutura: { campoDestino: [camposOrigem] }
-  const configuracoesSoma: { [key: string]: string[] } = {
-    "GFI2008": ["GFI2001", "GFI2002", "GFI2003", "GFI2004", "GFI2005", "GFI2006", "GFI2007"],
-    "GFI2012": ["GFI2009", "GFI2010", "GFI2011"],
-    "GFI2016": ["GFI2013", "GFI2014", "GFI2015"],
-    "GFI2018": ["GFI2012", "GFI2016", "GFI2017"],
-    "GFI2020": ["GFI2008", "GFI2009", "GFI2010", "GFI2016", "GFI2017", "GFI2019"],
-    "GFI2024": ["GFI2021", "GFI2022", "GFI2023", "GFI2027","GFI2030", "GFI2031", "GFI2032"],
-    "GFI2027": ["GFI2025", "GFI2026"],
-    "GFI2030": ["GFI2028", "GFI2029"],
-    "GFI2036": ["GFI2033", "GFI2034", "GFI2035", "GFI2039", "GFI2042", "GFI2043", "GFI2044"],
-    "GFI2039": ["GFI2037", "GFI2038"],
-    "GFI2042": ["GFI2040", "GFI2041"],
-    "GFI2047": ["GFI2045", "GFI2046"],
-    "DFE0001": ["DFE0002", "DF00030"],
-    "GTA0019": ["GTA0001", "GTA0002"],
-    "TEDGTA001": ["GTA0003", "GTA0005"],
-    "GTA1014": ["GTA1001", "GTA1009"],
-    "GTA1207": ["GTA1204", "GTA1205", "GTA1206"],
-    "GTA1211": ["GTA1209", "GTA1210"],
-    "GTA1214": ["GTA1212", "GTA1213"],
-    "GTA1217": ["GTA1215", "GTA1216"],
-    "GTA1218": ["GTA1211", "GTA1203", "GTA1207","GTA1217"],
-    // Adicione mais configurações aqui conforme necessário
-  };
-  // Verificar se este campo precisa de soma automática
+  const configuracoesSoma = CONFIG_CONDICIONAL_AGUA.somas;
   const campoPrecisaSoma = configuracoesSoma[indicador.codigo_indicador];
   
   // Preparar nomes dos campos para observação
@@ -317,70 +299,28 @@ const CampoIndicador = ({
     }
   }, [campoPrecisaSoma, setValue, anoSelected, campoDestino, camposOrigem.join(',')]);
 
-  
-  // Configuração de campos dependentes (campo dependente: campo de controle)
-  // Campos que só são habilitados quando o campo de controle tem valor "Sim"
-  const camposDependentes: { [key: string]: string } = {
-    "GFI1109": "GFI1108",
-    "GFI1013": "GFI1012",
-    "GFI1013A": "GFI1013",
-    "GFI1016": "GFI1015",
-    "GFI1016A": "GFI1016",
-    "GFI1020A": "GFI1019",
-    "GFI1021A": "GFI1020",
-    "GFI1022": "GFI1019",
-    "GFI1023": "GFI1022",
-    "GFI1024": "GFI1023",
-    "GFI1025": "GFI1023",
-    "GFI1026": "GFI1019",
-    "GFI1027": "GFI1026",
-    "GFI1028": "GFI1019",
-    "GFI1029": "GFI1028",
-    "GFI1030": "GFI1019",
-    "GFI1031": "GFI1019",
-    "GFI1032": "GFI1019",
-    "GFI1033": "GFI1019",
-    "GFI1034": "GFI1019",
-    "GFI1035": "GFI1019",
-    "GFI1035A": "GFI1035",
-    "CAD2002A": "CAD2002",
-    "CAD2004A": "CAD2004",
-    "GFI1010": "GFI1009",
-    "GFI1010A": "GFI1010",
-    // Adicione mais campos dependentes aqui conforme necessário
-    // Exemplo: "GFI1110": "GFI1108",
-  };
+  const formValues = watch ? watch() : {};
+  const prestadorAgua =
+    prestadoresServicos && prestadoresServicos.length > 0
+      ? prestadoresServicos[0]
+      : null;
 
-  // Campos com condições personalizadas de habilitação
-  // Mapeia campo dependente para o valor que deve ter no campo de controle
-  const camposComCondicaoEspecial: { [key: string]: string } = {
-    "CAD2002A": "Outra situação (especificar).",
-    "CAD2004A": "Outro (especifique).",
-    "GFI1010A": "Outro (especifique)",
-    "GFI1013A": "Outro (especifique)",
-    "GFI1016A": "Outro (especifique)",
-  };
+  const campoHabilitado = isCampoHabilitadoAgua(
+    indicador.codigo_indicador,
+    formValues,
+    anoSelected,
+    tipoCampo.enable,
+    prestadorAgua
+  );
 
-  // Verificar se este campo é dependente de outro campo
-  const campoControle = camposDependentes[indicador.codigo_indicador];
-  const nomeCampoControle = campoControle && anoSelected ? `${campoControle}_${anoSelected}` : null;
-  
-  // Observar o valor do campo de controle se existir
-  const valorCampoControle = nomeCampoControle && watch ? watch(nomeCampoControle) : null;
-  
-  // Verificar se este campo tem uma condição especial de habilitação
-  const valorEsperadoEspecial = camposComCondicaoEspecial[indicador.codigo_indicador];
-  
-  // Determinar se o campo deve estar habilitado
-  // Se for um campo dependente, só habilita se o campo de controle tiver o valor esperado
-  // Campos com condição especial: verifica se valorCampoControle é igual ao valorEsperadoEspecial
-  // Campos normais: verifica se valorCampoControle é "Sim" ou "Outro"
-  // Caso contrário, usa a configuração padrão do tipoCampo.enable
-  const campoHabilitado = campoControle 
-    ? valorEsperadoEspecial
-      ? (valorCampoControle === valorEsperadoEspecial && tipoCampo.enable)
-      : ((valorCampoControle === "Sim" || valorCampoControle === "Outro") && tipoCampo.enable)
-    : tipoCampo.enable;
+  useEffect(() => {
+    if (!campoHabilitado && setValue && watch) {
+      const atual = watch(fieldName);
+      if (atual !== "" && atual !== null && atual !== undefined) {
+        setValue(fieldName, "", { shouldValidate: false, shouldDirty: false });
+      }
+    }
+  }, [campoHabilitado, fieldName, setValue, watch]);
 
 
   // Se o campo não está habilitado (seja por configuração ou por dependência)
@@ -445,7 +385,13 @@ const CampoIndicador = ({
     }
 
     // Se for um campo select dependente, renderizar como select desabilitado
-    if (campoControle && tipoCampo.type?.toLowerCase() === "select") {
+    const temRegraCondicional =
+      Boolean(CONFIG_CONDICIONAL_AGUA.dependencias[indicador.codigo_indicador]) ||
+      Boolean(
+        CONFIG_CONDICIONAL_AGUA.camposAtivosPorNatureza?.[indicador.codigo_indicador]
+      );
+
+    if (temRegraCondicional && tipoCampo.type?.toLowerCase() === "select") {
       const options = tipoCampo.selectOptions || [];
       return (
         <select
@@ -566,289 +512,19 @@ const CampoIndicador = ({
         />
       );
 
-    case "select":
-      let options = tipoCampo.selectOptions || [];
+    case "select": {
+      const options = tipoCampo.selectOptions || [];
+      const opcoesCondicionais =
+        getOpcoesSelectPersonalizadasAgua(
+          indicador.codigo_indicador,
+          prestadoresServicos
+        ) ||
+        (CAMPOS_COM_OPCOES_VOLUME_TARIFA.includes(indicador.codigo_indicador) &&
+        campoHabilitado
+          ? OPCOES_VOLUME_TARIFA_MINIMA
+          : null);
 
-      // Select personalizado para CAD2001
-      if (indicador.codigo_indicador === "CAD2001" && prestadoresServicos && prestadoresServicos.length > 0) {
-        const prestador = prestadoresServicos[0];
-        const psAbrangencia = prestador?.ps_abrangencia?.trim(); // TEDP001
-        const psNaturezaJuridica = prestador?.ps_natureza_juridica?.trim(); // OGM1003
-
-        console.log("CAD2001 - psAbrangencia:", psAbrangencia, "psNaturezaJuridica:", psNaturezaJuridica);
-
-        let opcoesPersonalizadas = null;
-
-        // Condição 1: TEDP001 = "Local" E OGM1003 = "Município", "Autarquia", "Empresa pública", "Sociedade de economia mista"
-        const condicao1_naturezaJuridicaValidas = [
-          "Município",
-          "Autarquia",
-          "Empresa pública",
-          "Sociedade de economia mista"
-        ];
-        const condicao1_atendida = psAbrangencia === "Local" && condicao1_naturezaJuridicaValidas.includes(psNaturezaJuridica);
-        console.log("CAD2001 - Condição 1 atendida:", condicao1_atendida);
-        if (condicao1_atendida) {
-          opcoesPersonalizadas = [
-            { value: "Sem Atendimento", descricao: "Sem Atendimento" },
-            { value: "Sede e Localidades", descricao: "Sede e Localidades" },
-            { value: "Somente Sede", descricao: "Somente Sede" },
-            { value: "Somente Localidades", descricao: "Somente Localidades" }
-          ];
-          console.log("CAD2001 - Opções personalizadas definidas:", opcoesPersonalizadas);
-        }
-
-        // Condição 2: TEDP001 = "Regional" E OGM1003 = "Autarquia", "Empresa pública", "Sociedade de economia mista", "Empresa privada"
-        const condicao2_naturezaJuridicaValidas = [
-          "Autarquia",
-          "Empresa pública",
-          "Sociedade de economia mista",
-          "Empresa privada"
-        ];
-        if (!opcoesPersonalizadas && psAbrangencia === "Regional" && condicao2_naturezaJuridicaValidas.includes(psNaturezaJuridica)) {
-          opcoesPersonalizadas = [
-            { value: "Sem delegação atendendo Sede e Localidades - SDSL", descricao: "Sem delegação atendendo Sede e Localidades - SDSL" },
-            { value: "Sem delegação atendendo Sede - SDS", descricao: "Sem delegação atendendo Sede - SDS" },
-            { value: "Sem delegação atendendo Localidades - SDL", descricao: "Sem delegação atendendo Localidades - SDL" },
-            { value: "Com delegação sem atendimento - DSA", descricao: "Com delegação sem atendimento - DSA" },
-            { value: "Com delegação atendendo Sede e Localidades - DSL", descricao: "Com delegação atendendo Sede e Localidades - DSL" },
-            { value: "Com Delegação atendendo apenas Sede - DS", descricao: "Com Delegação atendendo apenas Sede - DS" },
-            { value: "Com Delegação atendendo apenas localidades - DL", descricao: "Com Delegação atendendo apenas localidades - DL" }
-          ];
-        }
-
-        // Condição 3: TEDP001 = "Local" OU "Regional" E OGM1003 = "Associação privada"
-        if (!opcoesPersonalizadas && (psAbrangencia === "Local" || psAbrangencia === "Regional") && psNaturezaJuridica === "Associação privada") {
-          opcoesPersonalizadas = [
-            { value: "Sem Atendimento", descricao: "Sem Atendimento" },
-            { value: "Sede e Localidades", descricao: "Sede e Localidades" },
-            { value: "Somente Sede", descricao: "Somente Sede" },
-            { value: "Somente Localidades", descricao: "Somente Localidades" }
-          ];
-        }
-
-        // Se alguma condição foi atendida, renderizar select com opções personalizadas
-        console.log("CAD2001 - opcoesPersonalizadas:", opcoesPersonalizadas);
-        if (opcoesPersonalizadas) {
-          console.log("CAD2001 - Renderizando select personalizado");
-          return (
-            <select
-              {...baseProps}
-              style={{ ...baseProps.style }}
-              onFocus={(e) => {
-                e.target.style.borderColor = "#1e88e5";
-                e.target.style.boxShadow = "0 0 0 2px rgba(30,136,229,0.1)";
-              }}
-              onBlur={(e) => {
-                e.target.style.borderColor = "#ddd";
-                e.target.style.boxShadow = "none";
-              }}
-            >
-              <option value="">Selecione...</option>
-              {opcoesPersonalizadas.map((option, index) => (
-                <option
-                  key={index}
-                  value={option.value}
-                >
-                  {option.descricao}
-                </option>
-              ))}
-            </select>
-          );
-        } else {
-          console.log("CAD2001 - Usando select padrão");
-        }
-      }
-
-      // Select personalizado para CAD2002
-      if (indicador.codigo_indicador === "CAD2002" && prestadoresServicos && prestadoresServicos.length > 0) {
-        const prestador = prestadoresServicos[0];
-        const psAbrangencia = prestador?.ps_abrangencia?.trim(); // TEDP001
-        const psNaturezaJuridica = prestador?.ps_natureza_juridica?.trim(); // OGM1003
-
-        let opcoesPersonalizadas = null;
-
-        // Condição 1: TEDP001 = "Local" E OGM1003 = "Município"
-        if (psAbrangencia === "Local" && psNaturezaJuridica === "Município") {
-          opcoesPersonalizadas = [
-            { value: "Prestação direta por órgão da administração pública direta.", descricao: "Prestação direta por órgão da administração pública direta." }
-          ];
-        }
-
-        // Condição 2: TEDP001 = "Local" E OGM1003 = "Autarquia", "Empresa pública", "Sociedade de economia mista"
-        if (!opcoesPersonalizadas && psAbrangencia === "Local") {
-          const condicao2_naturezaJuridicaValidas = [
-            "Autarquia",
-            "Empresa pública",
-            "Sociedade de economia mista"
-          ];
-          if (condicao2_naturezaJuridicaValidas.includes(psNaturezaJuridica)) {
-            opcoesPersonalizadas = [
-              { value: "Prestação direta por entidade da administração pública indireta.", descricao: "Prestação direta por entidade da administração pública indireta." }
-            ];
-          }
-        }
-
-        // Condição 3: TEDP001 = "Regional" E OGM1003 = "Autarquia", "Empresa pública", "Sociedade de economia mista"
-        if (!opcoesPersonalizadas && psAbrangencia === "Regional") {
-          const condicao3_naturezaJuridicaValidas = [
-            "Autarquia",
-            "Empresa pública",
-            "Sociedade de economia mista"
-          ];
-          if (condicao3_naturezaJuridicaValidas.includes(psNaturezaJuridica)) {
-            opcoesPersonalizadas = [
-              { value: "Prestação indireta delegada mediante concessão para empresa privada ou estatal", descricao: "Prestação indireta delegada mediante concessão para empresa privada ou estatal" },
-              { value: "Prestação indireta delegada mediante contrato de programa", descricao: "Prestação indireta delegada mediante contrato de programa" },
-              { value: "Outra situação (especificar)", descricao: "Outra situação (especificar)" }
-            ];
-          }
-        }
-
-        // Condição 4: TEDP001 = "Local" OU "Regional" E OGM1003 = "Empresa privada"
-        if (!opcoesPersonalizadas && (psAbrangencia === "Local" || psAbrangencia === "Regional") && psNaturezaJuridica === "Empresa privada") {
-          opcoesPersonalizadas = [
-            { value: "Prestação indireta delegada mediante concessão para empresa privada", descricao: "Prestação indireta delegada mediante concessão para empresa privada" },
-            { value: "Prestação indireta delegada mediante concessão para empresa estatal", descricao: "Prestação indireta delegada mediante concessão para empresa estatal" },
-            { value: "Outra situação (especificar)", descricao: "Outra situação (especificar)" }
-          ];
-        }
-
-        // Condição 5: TEDP001 = "Local" OU "Regional" E OGM1003 = "Associação privada"
-        if (!opcoesPersonalizadas && (psAbrangencia === "Local" || psAbrangencia === "Regional") && psNaturezaJuridica === "Associação privada") {
-          opcoesPersonalizadas = [
-            { value: "Prestação indireta delegada para associação civil", descricao: "Prestação indireta delegada para associação civil" },
-            { value: "Prestação indireta delegada para associação comunitária", descricao: "Prestação indireta delegada para associação comunitária" },
-            { value: "Outra situação (especificar)", descricao: "Outra situação (especificar)" }
-          ];
-        }
-
-        // Se alguma condição foi atendida, renderizar select com opções personalizadas
-        if (opcoesPersonalizadas) {
-          return (
-            <select
-              {...baseProps}
-              style={{ ...baseProps.style }}
-              onFocus={(e) => {
-                e.target.style.borderColor = "#1e88e5";
-                e.target.style.boxShadow = "0 0 0 2px rgba(30,136,229,0.1)";
-              }}
-              onBlur={(e) => {
-                e.target.style.borderColor = "#ddd";
-                e.target.style.boxShadow = "none";
-              }}
-            >
-              <option value="">Selecione...</option>
-              {opcoesPersonalizadas.map((option, index) => (
-                <option
-                  key={index}
-                  value={option.value}
-                >
-                  {option.descricao}
-                </option>
-              ))}
-            </select>
-          );
-        }
-      }
-
-      // Select personalizado para CAD2004
-      if (indicador.codigo_indicador === "CAD2004" && prestadoresServicos && prestadoresServicos.length > 0) {
-        const prestador = prestadoresServicos[0];
-        const psAbrangencia = prestador?.ps_abrangencia?.trim(); // TEDP001
-        const psNaturezaJuridica = prestador?.ps_natureza_juridica?.trim(); // OGM1003
-
-        let opcoesPersonalizadas = null;
-
-        // Condição 1: TEDP001 = "Local" E OGM1003 = "Município", "Autarquia", "Empresa pública", "Sociedade de economia mista"
-        if (psAbrangencia === "Local") {
-          const condicao1_naturezaJuridicaValidas = [
-            "Município",
-            "Autarquia",
-            "Empresa pública",
-            "Sociedade de economia mista"
-          ];
-          if (condicao1_naturezaJuridicaValidas.includes(psNaturezaJuridica)) {
-            opcoesPersonalizadas = [
-              { value: "Inexistente", descricao: "Inexistente" }
-            ];
-          }
-        }
-
-        // Condição 2: TEDP001 = "Regional" E OGM1003 = "Autarquia", "Empresa pública", "Sociedade de economia mista"
-        if (!opcoesPersonalizadas && psAbrangencia === "Regional") {
-          const condicao2_naturezaJuridicaValidas = [
-            "Autarquia",
-            "Empresa pública",
-            "Sociedade de economia mista"
-          ];
-          if (condicao2_naturezaJuridicaValidas.includes(psNaturezaJuridica)) {
-            opcoesPersonalizadas = [
-              { value: "Contrato de programa", descricao: "Contrato de programa" },
-              { value: "Contrato de concessão", descricao: "Contrato de concessão" },
-              { value: "Inexistente", descricao: "Inexistente" },
-              { value: "Outro (especifique).", descricao: "Outro (especifique)." }
-            ];
-          }
-        }
-
-        // Condição 3: TEDP001 = "Local" OU "Regional" E OGM1003 = "Empresa privada"
-        if (!opcoesPersonalizadas && (psAbrangencia === "Local" || psAbrangencia === "Regional") && psNaturezaJuridica === "Empresa privada") {
-          opcoesPersonalizadas = [
-            { value: "Contrato de concessão", descricao: "Contrato de concessão" },
-            { value: "Inexistente", descricao: "Inexistente" },
-            { value: "Outro (especifique).", descricao: "Outro (especifique)." }
-          ];
-        }
-
-        // Condição 4: TEDP001 = "Local" OU "Regional" E OGM1003 = "Associação privada"
-        if (!opcoesPersonalizadas && (psAbrangencia === "Local" || psAbrangencia === "Regional") && psNaturezaJuridica === "Associação privada") {
-          opcoesPersonalizadas = [
-            { value: "Convênio administrativo (para associações civis ou comunitárias)", descricao: "Convênio administrativo (para associações civis ou comunitárias)" },
-            { value: "Inexistente", descricao: "Inexistente" },
-            { value: "Outro (especifique).", descricao: "Outro (especifique)." }
-          ];
-        }
-
-        // Se alguma condição foi atendida, renderizar select com opções personalizadas
-        if (opcoesPersonalizadas) {
-          return (
-            <select
-              {...baseProps}
-              style={{ ...baseProps.style }}
-              onFocus={(e) => {
-                e.target.style.borderColor = "#1e88e5";
-                e.target.style.boxShadow = "0 0 0 2px rgba(30,136,229,0.1)";
-              }}
-              onBlur={(e) => {
-                e.target.style.borderColor = "#ddd";
-                e.target.style.boxShadow = "none";
-              }}
-            >
-              <option value="">Selecione...</option>
-              {opcoesPersonalizadas.map((option, index) => (
-                <option
-                  key={index}
-                  value={option.value}
-                >
-                  {option.descricao}
-                </option>
-              ))}
-            </select>
-          );
-        }
-      }
-
-      // Select personalizado para GFI1010, GFI1013 e GFI1016
-      const camposComOpcoesPadrao = ["GFI1010", "GFI1013", "GFI1016"];
-      if (camposComOpcoesPadrao.includes(indicador.codigo_indicador) && campoHabilitado) {
-        const opcoesPersonalizadas = [
-          { value: "Até 5m³", descricao: "Até 5m³" },
-          { value: "Até 10m³", descricao: "Até 10m³" },
-          { value: "Até 15m³", descricao: "Até 15m³" },
-          { value: "Outro (especifique)", descricao: "Outro (especifique)" }
-        ];
-
+      if (opcoesCondicionais?.length) {
         return (
           <select
             {...baseProps}
@@ -863,11 +539,8 @@ const CampoIndicador = ({
             }}
           >
             <option value="">Selecione...</option>
-            {opcoesPersonalizadas.map((option, index) => (
-              <option
-                key={index}
-                value={option.value}
-              >
+            {opcoesCondicionais.map((option, index) => (
+              <option key={index} value={option.value}>
                 {option.descricao}
               </option>
             ))}
@@ -902,6 +575,7 @@ const CampoIndicador = ({
             ))}
         </select>
       );
+    }
 
     case "textarea":
       return (
@@ -1087,11 +761,13 @@ const CampoIndicador = ({
 };
 
 export default function PrestacaoServicoAgua() {
-  const { usuario, signOut, anoEditorSimisab, permission, isEditor } =
+  const { usuario, signOut, anoEditorSimisab, permission, canEditPrestacao } =
     useContext(AuthContext);
   const [dadosMunicipio, setDadosMunicipio] = useState<IMunicipio>(null);
   const [menus, setMenus] = useState([]);
   const [anoSelected, setAnoSelected] = useState(null);
+  const canEditNow = canEditPrestacao(anoSelected);
+  const isEditor = canEditNow; // compat local
   const [campoEnabled, setCampoEnabled] = useState(true);
   const {
     register,
@@ -1280,8 +956,13 @@ export default function PrestacaoServicoAgua() {
 
   useEffect(() => {
     getMenus();
-    if (anoEditorSimisab) {
-      setAnoSelected(anoEditorSimisab);
+  }, []);
+
+  useEffect(() => {
+    if (!anoEditorSimisab) return;
+    setAnoSelected(anoEditorSimisab);
+    if (usuario?.id_municipio && indicadores.length > 0) {
+      carregarDadosExistentes(String(anoEditorSimisab), indicadores);
     }
   }, [anoEditorSimisab]);
 
@@ -1311,6 +992,7 @@ export default function PrestacaoServicoAgua() {
 
   
   async function getPrestadoresServicos() {
+    if (!usuario?.id_municipio) return;
     const res = await api.get("/prestadores-servicos", {
       params: { id_municipio: usuario.id_municipio, eixo: "agua" },
     }).then((response) => {
@@ -1325,8 +1007,10 @@ export default function PrestacaoServicoAgua() {
   }
 
   useEffect(() => {
-    getPrestadoresServicos();
-  }, []);
+    if (usuario?.id_municipio) {
+      getPrestadoresServicos();
+    }
+  }, [usuario?.id_municipio]);
 
   async function loadUnidades() {
     setLoadingUnidades(true);
@@ -1481,7 +1165,7 @@ export default function PrestacaoServicoAgua() {
   }
 
   async function carregarDadosExistentesUnidade(idUnidade: number) {
-    if (!usuario?.id_municipio || !idUnidade) return;
+    if (!usuario?.id_municipio || !idUnidade || !anoSelected) return;
 
     setLoadingDados(true);
 
@@ -1490,7 +1174,7 @@ export default function PrestacaoServicoAgua() {
 
       // Carregar dados dos indicadores da unidade
       const response = await apiClient.get(
-        `/indicadores-municipio/municipio/${usuario.id_municipio}?ano=2025&id_unidade=${idUnidade}`
+        `/indicadores-municipio/municipio/${usuario.id_municipio}?ano=${anoSelected}&id_unidade=${idUnidade}`
       );
       const dados = response.data || [];
       setDadosCarregados(dados);
@@ -1636,6 +1320,14 @@ export default function PrestacaoServicoAgua() {
         return;
       }
 
+      if (!anoSelected) {
+        toast.error("Erro: Selecione o ano de referência!", {
+          position: "top-right",
+          autoClose: 5000,
+        });
+        return;
+      }
+
       // Processar os dados para salvar valores dos indicadores
       const valoresIndicadores = [];
       const checkBoxSelecionados = [];
@@ -1717,7 +1409,7 @@ export default function PrestacaoServicoAgua() {
 
             valoresIndicadores.push({
               codigo_indicador: codigoIndicador,
-              ano: 2025, // Ano fixo para indicadores de unidade
+              ano: Number(anoSelected),
               valor_indicador: valor,
               id_municipio: usuario.id_municipio,
               id_unidade: unidadeSelecionada.id_unidade, // Incluir id_unidade
@@ -1735,7 +1427,7 @@ export default function PrestacaoServicoAgua() {
         if (indicador) {
           valoresIndicadores.push({
             codigo_indicador: codigoIndicador,
-            ano: 2025,
+            ano: Number(anoSelected),
             valor_indicador: JSON.stringify(descricoes),
             id_municipio: usuario.id_municipio,
             id_unidade: unidadeSelecionada.id_unidade, // Incluir id_unidade
@@ -1757,7 +1449,7 @@ export default function PrestacaoServicoAgua() {
       try {
         // Buscar dados existentes para o município, ano e unidade
         const existingDataResponse = await apiClient.get(
-          `/indicadores-municipio/municipio/${usuario.id_municipio}?ano=2025&id_unidade=${unidadeSelecionada.id_unidade}`
+          `/indicadores-municipio/municipio/${usuario.id_municipio}?ano=${anoSelected}&id_unidade=${unidadeSelecionada.id_unidade}`
         );
 
         const existingData = existingDataResponse.data || [];
@@ -2123,7 +1815,7 @@ export default function PrestacaoServicoAgua() {
 
       // Se há um ano selecionado, carregar dados existentes
       if (anoSelected && usuario?.id_municipio) {
-        await carregarDadosExistentes(anoSelected);
+        await carregarDadosExistentes(anoSelected, indicadoresComTipos);
       }
     } catch (error) {
       let errorMessage = "Erro desconhecido";
@@ -2558,7 +2250,7 @@ export default function PrestacaoServicoAgua() {
     }
   }
 
-  async function carregarDadosExistentes(ano: string) {
+  async function carregarDadosExistentes(ano: string, indicadoresSnapshot?: any[]) {
     if (!usuario?.id_municipio || !ano) return;
 
     setLoadingDados(true);
@@ -2574,7 +2266,7 @@ export default function PrestacaoServicoAgua() {
       setDadosCarregados(dados);
 
       // Preencher o formulário com os dados carregados
-      preencherFormulario(dados);
+      preencherFormulario(dados, indicadoresSnapshot);
 
       if (dados.length > 0) {
         toast.info(`Carregados ${dados.length} registro(s) para o ano ${ano}`, {
@@ -2598,7 +2290,8 @@ export default function PrestacaoServicoAgua() {
     }
   }
 
-  function preencherFormulario(dados: any[]) {
+  function preencherFormulario(dados: any[], indicadoresSnapshot?: any[]) {
+    const indicadoresRef = indicadoresSnapshot ?? indicadores;
     // Criar objeto com os valores para preencher o formulário
     const valoresFormulario = {};
 
@@ -2618,7 +2311,7 @@ export default function PrestacaoServicoAgua() {
 
     // Processar cada grupo de dados de indicadores
     dadosAgrupados.forEach((valores, codigoIndicador) => {
-      const indicador = indicadores.find(
+      const indicador = indicadoresRef.find(
         (ind) => ind.codigo_indicador === codigoIndicador
       );
 
@@ -3278,6 +2971,12 @@ export default function PrestacaoServicoAgua() {
                       <span> / </span>
                     </li>
                     <li>
+                      <Link href="/indicadores/prestacao-servico-agua">
+                        Água
+                      </Link>
+                      <span> / </span>
+                    </li>
+                    <li>
                       <span>Unidades</span>
                     </li>
                   </ol>
@@ -3831,7 +3530,7 @@ export default function PrestacaoServicoAgua() {
                                           <CampoIndicador
                                             indicador={indicador}
                                             register={register}
-                                            anoSelected="2025"
+                                            anoSelected={String(anoSelected)}
                                             campoEnabled={campoEnabled}
                                             fieldStates={fieldStates}
                                             setFieldStates={setFieldStates}
@@ -3930,7 +3629,7 @@ export default function PrestacaoServicoAgua() {
                                       <CampoIndicador
                                         indicador={indicador}
                                         register={register}
-                                        anoSelected="2025"
+                                        anoSelected={String(anoSelected)}
                                         campoEnabled={campoEnabled}
                                         fieldStates={fieldStates}
                                         setFieldStates={setFieldStates}
@@ -4316,6 +4015,9 @@ export default function PrestacaoServicoAgua() {
           </Modal>
         </ContainerModal>
       )}
-    </Container>
+    
+      <Footer>&copy; Todos os direitos reservados</Footer>
+</Container>
   );
 }
+export const getServerSideProps = withSimisabAuth();

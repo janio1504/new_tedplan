@@ -182,7 +182,7 @@ export const getServerSideProps: GetServerSideProps<ManualProps> = async (
   if (!token) {
     return {
       redirect: {
-        destination: "/login_indicadores",
+        destination: "/",
         permanent: false,
       },
     };

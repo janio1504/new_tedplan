@@ -76,7 +76,7 @@ interface MunicipioProps {
 }
 
 export default function ResiduosColeta({ municipio }: MunicipioProps) {
-  const { usuario, isEditor, anoEditorSimisab } = useContext(AuthContext);
+  const { usuario, canEditPrestacao, canEditCadastroGestao, anoEditorSimisab } = useContext(AuthContext);
   const [isMunicipio, setMunicipio] = useState<IMunicipio | any>(municipio);
   const {
     register: registerExternal,
@@ -104,6 +104,8 @@ export default function ResiduosColeta({ municipio }: MunicipioProps) {
   const [modalRS031, setModalRS031] = useState(false);
   const [modalAssCatadores, setModalAssCatadores] = useState(false);
   const [anoSelected, setAnoSelected] = useState(null);
+  const isEditor = canEditPrestacao(anoSelected);
+
   const editor = useRef();
   const firstRender = useRef(true);
   const [currentStep, setCurrentStep] = useState(0);
@@ -193,7 +195,7 @@ export default function ResiduosColeta({ municipio }: MunicipioProps) {
   }
 
   async function handleCadastroCAC(data) {
-    if (usuario?.id_permissao === 4) {
+    if (!isEditor) {
       return;
     }
     try {
@@ -239,7 +241,7 @@ export default function ResiduosColeta({ municipio }: MunicipioProps) {
   }
 
   function handleCadastro(data) {
-    if (usuario?.id_permissao === 4) {
+    if (!isEditor) {
       return;
     }
     if (anoSelected === null || anoSelected === "Selecionar") {
@@ -500,7 +502,7 @@ export default function ResiduosColeta({ municipio }: MunicipioProps) {
   }
 
   async function handleCadastroUnidadeRsc(data) {
-    if (usuario?.id_permissao === 4) {
+    if (!isEditor) {
       return;
     }
     try {
@@ -555,7 +557,7 @@ export default function ResiduosColeta({ municipio }: MunicipioProps) {
   };
 
   async function handleCadastroUnidadeRss(data) {
-    if (usuario?.id_permissao === 4) {
+    if (!isEditor) {
       return;
     }
     try {

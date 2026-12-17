@@ -1,0 +1,15 @@
+flowchart TD
+  A[EIXOS<br/>1 Agua 2 Drenagem 3 Esgoto<br/>4 Residuos 5 Institucional] --> B[MENU<br/>menus/eixo/:id]
+  B --> C[MENU_ITEM<br/>itens do menu lateral]
+  C --> D[INDICADOR<br/>indicadores-novo/menu-item/:id]
+  D --> E[TIPO_CAMPO_INDICADOR<br/>tipos-campo/indicador/:id]
+  E --> F{type do campo}
+  F -->|select| G[SELECT_OPTIONS<br/>select-options/tipo-campo/:id]
+  F -->|checkbox| H[ITEM_CHECK_BOX<br/>item-check-box/indicador/:id]
+  F -->|text number date| I[Input simples no form]
+  D --> J[UNIDADES / TIPO_UNIDADE<br/>quando is_unidade]
+  G --> K[Formulario renderizado na tela]
+  H --> K
+  I --> K
+  J --> K
+  K --> L[INDICADOR_MUNICIPIO<br/>salva valor por municipio + ano + unidade]

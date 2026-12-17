@@ -37,7 +37,12 @@ const globalMiddleware = [
 */
 const namedMiddleware = {
   auth: 'Adonis/Middleware/Auth',
-  guest: 'Adonis/Middleware/AllowGuestOnly'
+  guest: 'Adonis/Middleware/AllowGuestOnly',
+  loadPermission: 'App/Middleware/LoadPermission',
+  canEditCadastroGestao: 'App/Middleware/CanEditCadastroGestao',
+  canEditPrestacao: 'App/Middleware/CanEditPrestacao',
+  canWriteIndicadoresMunicipio: 'App/Middleware/CanWriteIndicadoresMunicipio',
+  canManageUsers: 'App/Middleware/CanManageUsers'
 }
 
 /*

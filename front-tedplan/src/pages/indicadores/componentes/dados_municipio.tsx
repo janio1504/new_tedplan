@@ -2137,7 +2137,7 @@ export const getServerSideProps: GetServerSideProps<MunicipioProps> = async (
   if (!token) {
     return {
       redirect: {
-        destination: "/login_indicadores",
+        destination: "/",
         permanent: false,
       },
     };

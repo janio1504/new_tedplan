@@ -2,36 +2,155 @@
 
 const File = use("App/Models/File");
 const Imagem = use("App/Models/Imagem");
+const Usuario = use("App/Models/Usuario");
 const Helpers = use("Helpers");
 const CustomException = use("App/Exceptions/CustomException");
 const Fs = use("fs");
+const ArquivoAcessoService = use("App/Services/ArquivoAcessoService");
+
 class FileController {
-  async getPdf({ params, response }) {
+  constructor() {
+    this.arquivoAcessoService = new ArquivoAcessoService();
+  }
+
+  async _usuarioAutenticado(auth) {
+    const authUser = await auth.getUser();
+    const usuario = await Usuario.query()
+      .where("id_usuario", authUser.id_usuario)
+      .first();
+
+    return usuario || authUser;
+  }
+
+  async _baixarArquivoAutenticado({ params, request, response, auth }) {
     try {
-      const { id } = params;
-      if (id) {
-        const file = await File.findOrFail(id);
-        if (file.type === "application/pdf") {
-          return response.download(Helpers.tmpPath(`uploads/${file.file}`));
-        }
-        return response.status(400).send({
-          message: "O arquivo não é um PDF.",
+      const id = params.id || request.input("id");
+      const idMunicipioInformado = request.input("id_municipio");
+
+      if (!id) {
+        return response.status(400).json({
+          message: "ID do arquivo é obrigatório.",
         });
       }
+
+      const usuario = await this._usuarioAutenticado(auth);
+      const permitido = await this.arquivoAcessoService.usuarioPodeAcessarArquivo(
+        usuario,
+        id,
+        idMunicipioInformado
+      );
+
+      if (!permitido) {
+        return response.status(403).json({
+          message: "Acesso negado ao arquivo solicitado.",
+        });
+      }
+
+      const file = await File.findOrFail(id);
+      const caminho = Helpers.tmpPath(`uploads/${file.file}`);
+
+      if (!Fs.existsSync(caminho)) {
+        return response.status(404).json({
+          message: "Arquivo físico não encontrado.",
+        });
+      }
+
+      response.header(
+        "Content-Disposition",
+        `attachment; filename="${(file.name || file.file || "arquivo").replace(/"/g, "")}"`
+      );
+
+      return response.download(caminho);
     } catch (error) {
       console.log(error);
       return new CustomException().handle(error, { response });
     }
   }
-  
-  async showFile({ request, response }) {
-    try {
-      const { id } = request.all();
-      if (id) {
-        const file = await File.findOrFail(id);
 
-        return response.download(Helpers.tmpPath(`uploads/${file.file}`));
+  async getPdf(ctx) {
+    try {
+      const { params, response, auth, request } = ctx;
+      const id = params.id || request.input("id");
+
+      if (!id) {
+        return response.status(400).json({
+          message: "ID do arquivo é obrigatório.",
+        });
       }
+
+      const usuario = await this._usuarioAutenticado(auth);
+      const permitido = await this.arquivoAcessoService.usuarioPodeAcessarArquivo(
+        usuario,
+        id,
+        request.input("id_municipio")
+      );
+
+      if (!permitido) {
+        return response.status(403).json({
+          message: "Acesso negado ao arquivo solicitado.",
+        });
+      }
+
+      const file = await File.findOrFail(id);
+      if (file.type !== "application/pdf" && file.subtype !== "pdf") {
+        return response.status(400).json({
+          message: "O arquivo não é um PDF.",
+        });
+      }
+
+      const caminho = Helpers.tmpPath(`uploads/${file.file}`);
+      if (!Fs.existsSync(caminho)) {
+        return response.status(404).json({
+          message: "Arquivo físico não encontrado.",
+        });
+      }
+
+      response.header(
+        "Content-Disposition",
+        `attachment; filename="${(file.name || file.file || "arquivo.pdf").replace(/"/g, "")}"`
+      );
+      return response.download(caminho);
+    } catch (error) {
+      console.log(error);
+      return new CustomException().handle(error, { response });
+    }
+  }
+
+  async showFile(ctx) {
+    return this._baixarArquivoAutenticado(ctx);
+  }
+
+  async download(ctx) {
+    return this._baixarArquivoAutenticado(ctx);
+  }
+
+  async meta({ params, request, response, auth }) {
+    try {
+      const id = params.id || request.input("id");
+      if (!id) {
+        return response.status(400).json({ message: "ID do arquivo é obrigatório." });
+      }
+
+      const usuario = await this._usuarioAutenticado(auth);
+      const permitido = await this.arquivoAcessoService.usuarioPodeAcessarArquivo(
+        usuario,
+        id,
+        request.input("id_municipio")
+      );
+
+      if (!permitido) {
+        return response.status(403).json({
+          message: "Acesso negado ao arquivo solicitado.",
+        });
+      }
+
+      const file = await File.findOrFail(id);
+      return response.status(200).json({
+        id: file.id,
+        name: file.name,
+        type: file.type,
+        subtype: file.subtype,
+      });
     } catch (error) {
       console.log(error);
       return new CustomException().handle(error, { response });
@@ -52,7 +171,7 @@ class FileController {
   }
 
   async show({ request, response }) {
-    const { id, id_galeria } = request.all();
+    const { id_galeria } = request.all();
 
     try {
       if (id_galeria) {
@@ -60,11 +179,6 @@ class FileController {
           .from("tedplan.imagens")
           .where("id_galeria", id_galeria)
           .fetch();
-        /*
-        const imagem = imagens.toJSON().map((value) => {
-          return response.download(Helpers.tmpPath(`uploads/${value.file}`));
-        });
-        */
         return imagens.toJSON();
       }
     } catch (error) {
@@ -72,7 +186,7 @@ class FileController {
     }
   }
 
-  async store({ request, response, auth }) {
+  async store({ request, response }) {
     try {
       const { id_usuario } = request.all();
       if (!request.file("file")) return;
@@ -86,8 +200,6 @@ class FileController {
       if (!upload.moved()) {
         throw upload.error;
       }
-
-      //this.destroy({ id_usuario })
 
       const file = await File.create({
         id_usuario: id_usuario,
@@ -103,7 +215,7 @@ class FileController {
     }
   }
 
-  async destroy({ request, response }) {
+  async destroy({ request }) {
     try {
       const { id_arquivo } = request.all();
 
@@ -113,11 +225,11 @@ class FileController {
         file.delete();
       }
     } catch (error) {
-      return new CustomException().handle(error, { response });
+      console.log(error);
     }
   }
 
-  async destroyImagem({ request, response }) {
+  async destroyImagem({ request }) {
     try {
       const { id_imagem } = request.all();
 
@@ -127,11 +239,11 @@ class FileController {
         file.delete();
       }
     } catch (error) {
-      return new CustomException().handle(error, { response });
+      console.log(error);
     }
   }
 
-  async updateImagem({ request, response }) {}
+  async updateImagem() {}
 }
 
 module.exports = FileController;

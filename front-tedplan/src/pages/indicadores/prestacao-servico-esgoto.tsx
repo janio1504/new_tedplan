@@ -23,6 +23,7 @@ import {
   InputSNIS,
   DivFormEixo,
 } from "../../styles/financeiro";
+import { withSimisabAuth } from "../../utils/withSimisabAuth";
 
 import {
   Container,
@@ -72,7 +73,9 @@ import {
 import { anosSelect } from "../../util/util";
 import { bold } from "@uiw/react-md-editor/lib/commands";
 import Link from "next/link";
-import { BodyDashboard } from "@/styles/dashboard-original";
+import { BodyDashboard, Footer} from "@/styles/dashboard-original";
+import { CONFIG_CONDICIONAL_ESGOTO } from "../../utils/indicadoresCondicionaisEsgoto";
+import { useIndicadorCampoCondicional } from "../../utils/indicadorCampoCondicional";
 import {
   ContainerModal,
   Modal,
@@ -247,99 +250,21 @@ const CampoIndicador = ({
     );
   }
 
-  // Configuração de somas automáticas
-  // Estrutura: { campoDestino: [camposOrigem] }
-  const configuracoesSoma: { [key: string]: string[] } = {
-    "GFI1103": ["GFI1101", "GFI1102"],
-    "GFI1105": ["GFI1101", "GFI1102", "GFI1104"],
-    "GFI2108": ["GFI2101", "GFI2102", "GFI2103", "GFI2104", "GFI2105", "GFI2106", "GFI2107"],
-    "GFI2112": ["GFI2109", "GFI2110", "GFI2111"],
-    "GFI2118": ["GFI2112", "GFI2116", "GFI2117"],
-    "GFI2120": ["GFI2108", "GFI2109", "GFI2110", "GFI2116", "GFI2117", "GFI2119"],
-    "GFI2124": ["GFI2121", "GFI2122", "GFI2123", "GFI2127", "GFI2131", "GFI2132"],
-    "GFI2127": ["GFI2125", "GFI2126"],
-    "GFI2130": ["GFI2128", "GFI2129"],
-    "GFI2136": ["GFI2133", "GFI2134", "GFI2135", "GFI2139", "GFI2142", "GFI2143", "GFI2144"],
-    "GFI2139": ["GFI2137", "GFI2138"],
-    "GFI2142": ["GFI2140", "GFI2141"],
-    "GFI2147": ["GFI2145", "GFI2146"],
-    "GTE0023": ["GTE0001", "GTE0002"],
-    "TEDGTA001": ["GTA0003", "GTA0005"],
-    // Adicione mais configurações aqui conforme necessário
-  };
-  // Verificar se este campo precisa de soma automática
-  const campoPrecisaSoma = configuracoesSoma[indicador.codigo_indicador];
-  
-  // Preparar nomes dos campos para observação
-  const camposOrigem = React.useMemo(() => {
-    if (!campoPrecisaSoma || !anoSelected) return [];
-    return campoPrecisaSoma.map(codigo => `${codigo}_${anoSelected}`);
-  }, [campoPrecisaSoma, anoSelected]);
-  
-  const campoDestino = React.useMemo(() => {
-    return anoSelected ? `${indicador.codigo_indicador}_${anoSelected}` : null;
-  }, [indicador.codigo_indicador, anoSelected]);
-
-  // Observar cada campo individualmente (watch precisa ser chamado durante render para criar subscriptions)
-  // Mas não usar os valores diretamente nas dependências do useEffect
-  const valoresObservados = campoPrecisaSoma && watch && camposOrigem.length > 0
-    ? camposOrigem.map(campo => watch(campo))
-    : null;
-
-  // Usar ref para rastrear o último valor calculado e evitar loops
-  const ultimoValorRef = React.useRef<string>("");
-
-  // Calcular e atualizar soma automática
-  // Usar apenas os nomes dos campos como dependência, não os valores
-  useEffect(() => {
-    if (!campoPrecisaSoma || !setValue || !anoSelected || !campoDestino || !valoresObservados || camposOrigem.length === 0) {
-      return;
-    }
-
-    // Calcular a soma de todos os valores observados
-    const soma = valoresObservados.reduce((total: number, valor: any) => {
-      return total + (parseFloat(String(valor)) || 0);
-    }, 0);
-
-    const novoValor = soma > 0 ? soma.toString() : "";
-
-    // Só atualizar se o valor calculado for diferente do último valor calculado
-    // Isso evita loops infinitos
-    if (ultimoValorRef.current !== novoValor) {
-      ultimoValorRef.current = novoValor;
-      setValue(campoDestino, novoValor, { shouldValidate: false, shouldDirty: false });
-    }
-  }, [campoPrecisaSoma, setValue, anoSelected, campoDestino, camposOrigem.join(',')]);
-  
-
-  
-  // Configuração de campos dependentes (campo dependente: campo de controle)
-  // Campos que só são habilitados quando o campo de controle tem valor "Sim"
-  const camposDependentes: { [key: string]: string } = {
-    "GFI1109": "GFI1108",
-    // Adicione mais campos dependentes aqui conforme necessário
-    // Exemplo: "GFI1110": "GFI1108",
-  };
-
-  // Verificar se este campo é dependente de outro campo
-  const campoControle = camposDependentes[indicador.codigo_indicador];
-  const nomeCampoControle = campoControle && anoSelected ? `${campoControle}_${anoSelected}` : null;
-  
-  // Observar o valor do campo de controle se existir
-  const valorCampoControle = nomeCampoControle && watch ? watch(nomeCampoControle) : null;
-  
-  // Determinar se o campo deve estar habilitado
-  // Se for um campo dependente, só habilita se o campo de controle for "Sim"
-  // Caso contrário, usa a configuração padrão do tipoCampo.enable
-  const campoHabilitado = campoControle 
-    ? valorCampoControle === "Sim" && tipoCampo.enable
-    : tipoCampo.enable;
+  const { campoHabilitado, temRegraCondicional } = useIndicadorCampoCondicional({
+    codigoIndicador: indicador.codigo_indicador,
+    fieldName,
+    anoSelected,
+    tipoCampoEnable: tipoCampo.enable,
+    config: CONFIG_CONDICIONAL_ESGOTO,
+    watch,
+    setValue,
+  });
 
 
   // Se o campo não está habilitado (seja por configuração ou por dependência)
   if (!campoHabilitado) {
     // Se for um campo select dependente, renderizar como select desabilitado
-    if (campoControle && tipoCampo.type?.toLowerCase() === "select") {
+    if (temRegraCondicional && tipoCampo.type?.toLowerCase() === "select") {
       const options = tipoCampo.selectOptions || [];
       return (
         <select
@@ -604,11 +529,13 @@ const CampoIndicador = ({
 };
 
 export default function PrestacaoServicoEsgoto() {
-  const { usuario, signOut, anoEditorSimisab, permission, isEditor } =
+  const { usuario, signOut, anoEditorSimisab, permission, canEditPrestacao } =
     useContext(AuthContext);
   const [dadosMunicipio, setDadosMunicipio] = useState<IMunicipio>(null);
   const [menus, setMenus] = useState([]);
   const [anoSelected, setAnoSelected] = useState(null);
+  const canEditNow = canEditPrestacao(anoSelected);
+  const isEditor = canEditNow; // compat local
   const [campoEnabled, setCampoEnabled] = useState(true);
   const {
     register,
@@ -725,9 +652,19 @@ export default function PrestacaoServicoEsgoto() {
 
   useEffect(() => {
     getMenus();
-    getMunicipio();
-    if (anoEditorSimisab) {
-      setAnoSelected(anoEditorSimisab);
+  }, []);
+
+  useEffect(() => {
+    if (usuario?.id_municipio) {
+      getMunicipio();
+    }
+  }, [usuario?.id_municipio]);
+
+  useEffect(() => {
+    if (!anoEditorSimisab) return;
+    setAnoSelected(anoEditorSimisab);
+    if (usuario?.id_municipio && indicadores.length > 0) {
+      carregarDadosExistentes(String(anoEditorSimisab), indicadores);
     }
   }, [anoEditorSimisab]);
 
@@ -1028,7 +965,7 @@ export default function PrestacaoServicoEsgoto() {
   }
 
   async function carregarDadosExistentesUnidade(idUnidade: number) {
-    if (!usuario?.id_municipio || !idUnidade) return;
+    if (!usuario?.id_municipio || !idUnidade || !anoSelected) return;
 
     setLoadingDados(true);
 
@@ -1036,7 +973,7 @@ export default function PrestacaoServicoEsgoto() {
       const apiClient = getAPIClient();
 
       const response = await apiClient.get(
-        `/indicadores-municipio/municipio/${usuario.id_municipio}?ano=2025&id_unidade=${idUnidade}`
+        `/indicadores-municipio/municipio/${usuario.id_municipio}?ano=${anoSelected}&id_unidade=${idUnidade}`
       );
       const dados = response.data || [];
       setDadosCarregados(dados);
@@ -1172,6 +1109,14 @@ export default function PrestacaoServicoEsgoto() {
         return;
       }
 
+      if (!anoSelected) {
+        toast.error("Erro: Selecione o ano de referência!", {
+          position: "top-right",
+          autoClose: 5000,
+        });
+        return;
+      }
+
       const valoresIndicadores = [];
       const checkBoxSelecionados = [];
       const checkBoxAgrupados = new Map();
@@ -1246,7 +1191,7 @@ export default function PrestacaoServicoEsgoto() {
 
             valoresIndicadores.push({
               codigo_indicador: codigoIndicador,
-              ano: 2025,
+              ano: Number(anoSelected),
               valor_indicador: valor,
               id_municipio: usuario.id_municipio,
               id_unidade: unidadeSelecionada.id_unidade,
@@ -1263,7 +1208,7 @@ export default function PrestacaoServicoEsgoto() {
         if (indicador) {
           valoresIndicadores.push({
             codigo_indicador: codigoIndicador,
-            ano: 2025,
+            ano: Number(anoSelected),
             valor_indicador: JSON.stringify(descricoes),
             id_municipio: usuario.id_municipio,
             id_unidade: unidadeSelecionada.id_unidade,
@@ -1284,7 +1229,7 @@ export default function PrestacaoServicoEsgoto() {
 
       try {
         const existingDataResponse = await apiClient.get(
-          `/indicadores-municipio/municipio/${usuario.id_municipio}?ano=2025&id_unidade=${unidadeSelecionada.id_unidade}`
+          `/indicadores-municipio/municipio/${usuario.id_municipio}?ano=${anoSelected}&id_unidade=${unidadeSelecionada.id_unidade}`
         );
 
         const existingData = existingDataResponse.data || [];
@@ -1514,7 +1459,7 @@ export default function PrestacaoServicoEsgoto() {
 
       // Se há um ano selecionado, carregar dados existentes
       if (anoSelected && usuario?.id_municipio) {
-        await carregarDadosExistentes(anoSelected);
+        await carregarDadosExistentes(anoSelected, indicadoresComTipos);
       }
     } catch (error) {
       let errorMessage = "Erro desconhecido";
@@ -1950,7 +1895,7 @@ export default function PrestacaoServicoEsgoto() {
     }
   }
 
-  async function carregarDadosExistentes(ano: string) {
+  async function carregarDadosExistentes(ano: string, indicadoresSnapshot?: any[]) {
     if (!usuario?.id_municipio || !ano) return;
 
     setLoadingDados(true);
@@ -1966,7 +1911,7 @@ export default function PrestacaoServicoEsgoto() {
       setDadosCarregados(dados);
 
       // Preencher o formulário com os dados carregados
-      preencherFormulario(dados);
+      preencherFormulario(dados, indicadoresSnapshot);
 
       if (dados.length > 0) {
         toast.info(`Carregados ${dados.length} registro(s) para o ano ${ano}`, {
@@ -1990,7 +1935,8 @@ export default function PrestacaoServicoEsgoto() {
     }
   }
 
-  function preencherFormulario(dados: any[]) {
+  function preencherFormulario(dados: any[], indicadoresSnapshot?: any[]) {
+    const indicadoresRef = indicadoresSnapshot ?? indicadores;
     // Criar objeto com os valores para preencher o formulário
     const valoresFormulario = {};
 
@@ -2010,7 +1956,7 @@ export default function PrestacaoServicoEsgoto() {
 
     // Processar cada grupo de dados de indicadores
     dadosAgrupados.forEach((valores, codigoIndicador) => {
-      const indicador = indicadores.find(
+      const indicador = indicadoresRef.find(
         (ind) => ind.codigo_indicador === codigoIndicador
       );
 
@@ -2664,6 +2610,12 @@ export default function PrestacaoServicoEsgoto() {
                       <span> / </span>
                     </li>
                     <li>
+                      <Link href="/indicadores/prestacao-servico-esgoto">
+                        Esgoto
+                      </Link>
+                      <span> / </span>
+                    </li>
+                    <li>
                       <span>Unidades</span>
                     </li>
                   </ol>
@@ -3201,7 +3153,7 @@ export default function PrestacaoServicoEsgoto() {
                                           <CampoIndicador
                                             indicador={indicador}
                                             register={register}
-                                            anoSelected="2025"
+                                            anoSelected={String(anoSelected)}
                                             campoEnabled={campoEnabled}
                                             fieldStates={fieldStates}
                                             setFieldStates={setFieldStates}
@@ -3292,7 +3244,7 @@ export default function PrestacaoServicoEsgoto() {
                                       <CampoIndicador
                                         indicador={indicador}
                                         register={register}
-                                        anoSelected="2025"
+                                        anoSelected={String(anoSelected)}
                                         campoEnabled={campoEnabled}
                                         fieldStates={fieldStates}
                                         setFieldStates={setFieldStates}
@@ -3610,6 +3562,9 @@ export default function PrestacaoServicoEsgoto() {
           </Modal>
         </ContainerModal>
       )}
-    </Container>
+    
+      <Footer>&copy; Todos os direitos reservados</Footer>
+</Container>
   );
 }
+export const getServerSideProps = withSimisabAuth();

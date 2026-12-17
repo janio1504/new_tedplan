@@ -24,6 +24,7 @@ import {
   FaChartArea,
   FaChartBar,
   FaChartLine,
+  FaDatabase,
   FaEllipsisV,
   FaFileCsv,
   FaFileExcel,
@@ -34,14 +35,16 @@ import { parse } from "path";
 import { TabsInfoIndicador } from "./TabsInfoIndicador";
 import {
   getFormulaResiduos,
-  isCodigoCalculadoResiduos,
   CODIGOS_CALCULADOS_RESIDUOS,
+  getLabelResiduos,
 } from "../utils/formulasResiduosSolidos";
 import {
   extrairCodigosFormula,
   indicadoresParaMapa,
   calcularFormula,
+  normalizarListaIndicadores,
 } from "../utils/formulaCalculadora";
+import { getChartOptions } from "../utils/chartOptionsEstatisticas";
 
 interface IMunicipio {
   id_municipio: string;
@@ -74,11 +77,10 @@ export default function ResiduosSolidos({ municipio }: MunicipioProps) {
   const [data, setData] = useState(null);
   const [visibleInfo, setVisibleInfo] = useState(false);
   const [descricaoIndicador, setDescricaoIndicador] = useState(null);
-  var options = {
-    title: title,
-    curveType: "default",
-    legend: { position: "rigth" },
-  };
+  const options = useMemo(
+    () => getChartOptions(tituloIndicador || title, typeChart),
+    [tituloIndicador, title, typeChart]
+  );
 
   useEffect(() => {
     let data = {
@@ -168,7 +170,7 @@ export default function ResiduosSolidos({ municipio }: MunicipioProps) {
         body.ano = params.ano;
       }
       const res = await api.post("get-por-codigos/", body);
-      return res?.data ?? [];
+      return normalizarListaIndicadores(res?.data);
     } catch (error) {
       console.log(error);
       return [];
@@ -187,7 +189,9 @@ export default function ResiduosSolidos({ municipio }: MunicipioProps) {
     const indicadores = await getDadosCodigos(codigos, { id_municipio, id_eixo: 4 });
     const anosUnicos = Array.from(
       new Set(
-        (indicadores as { ano?: number }[]).map((i) => i.ano).filter((a): a is number => a != null)
+        indicadores
+          .map((i) => (i.ano != null ? Number(i.ano) : null))
+          .filter((a): a is number => a != null && !Number.isNaN(a))
       )
     ).sort((a, b) => b - a);
 
@@ -211,7 +215,9 @@ export default function ResiduosSolidos({ municipio }: MunicipioProps) {
       return;
     }
     setActiveTab("graficos");
-    setTituloIndicador(`${codigo} - Indicador calculado`);
+    setActiveButtonGrafico(true);
+    setActiveButtonDados(false);
+    setTituloIndicador(getLabelResiduos(codigo));
     setIndicador(rsFilter);
     setData([["Ano", "Dados", { role: "annotation" }], ...rsFilter]);
   }
@@ -2522,9 +2528,9 @@ export default function ResiduosSolidos({ municipio }: MunicipioProps) {
     setData(dados);
   }
 
-  const [activeTab, setActiveTab] = useState("dados");
-  const [activeButtonDados, setActiveButtonDados] = useState(true);
-  const [activeButtonGrafico, setActiveButtonGrafico] = useState(false);
+  const [activeTab, setActiveTab] = useState("graficos");
+  const [activeButtonDados, setActiveButtonDados] = useState(false);
+  const [activeButtonGrafico, setActiveButtonGrafico] = useState(true);
 
   const [visibleMenuChart, setVisibleMenuChart] = useState(false);
   const [visibleMenuReports, setVisibleMenuReports] = useState(false);
@@ -2562,18 +2568,18 @@ export default function ResiduosSolidos({ municipio }: MunicipioProps) {
   return (
     <>
       <TabsList>
-        <TabButtonDados
-          $activeButtonDados={activeButtonDados}
-          onClick={() => handleActiveTab({ value: "dados" })}
-        >
-          Dados
-        </TabButtonDados>
         <TabButtonGrafico
           $activeButtonGrafico={activeButtonGrafico}
           onClick={() => handleActiveTab({ value: "graficos" })}
         >
-          Gráficos
+          <FaChartLine /> Gráficos
         </TabButtonGrafico>
+        <TabButtonDados
+          $activeButtonDados={activeButtonDados}
+          onClick={() => handleActiveTab({ value: "dados" })}
+        >
+          <FaDatabase /> Dados
+        </TabButtonDados>
       </TabsList>
       <Tabs>
         <TabsForm>
@@ -2622,10 +2628,8 @@ export default function ResiduosSolidos({ municipio }: MunicipioProps) {
 
           <form
             onSubmit={handleSubmit((data: { indicador?: string; id_municipio?: number }) => {
-              if (data.indicador && isCodigoCalculadoResiduos(data.indicador)) {
+              if (data.indicador) {
                 handleIndicadorFormula({ ...data, indicador: data.indicador });
-              } else {
-                handleIndicador(data);
               }
             })}
           >
@@ -2642,7 +2646,7 @@ export default function ResiduosSolidos({ municipio }: MunicipioProps) {
                       <option>Município</option>
                       {municipios?.map((municipio, key) => (
                         <option key={key} value={municipio.id_municipio}>
-                          {municipio.nome}
+                          {municipio.municipio_nome}
                         </option>
                       ))}
                     </select>
@@ -2653,201 +2657,10 @@ export default function ResiduosSolidos({ municipio }: MunicipioProps) {
                       <optgroup label="Resíduos Sólidos (fórmula SINISA)">
                         {CODIGOS_CALCULADOS_RESIDUOS.map((cod) => (
                           <option key={cod} value={cod}>
-                            {cod}
+                            {getLabelResiduos(cod)}
                           </option>
                         ))}
                       </optgroup>
-                      <option value="IN001">
-                        IN001 - Taxa de empregados em relação à população urbana
-                      </option>
-                      <option value="IN002">
-                        IN002 - Despesa média por empregado alocado nos serviços
-                        do manejo de rsu
-                      </option>
-                      <option value="IN003">
-                        IN003 - Incidência das despesas com o manejo de rsu nas
-                        despesas correntes da prefeitura
-                      </option>
-                      <option value="IN004">
-                        IN004 - Incidência das despesas com empresas contratadas
-                        para execução de serviços de manejo rsu nas despesas com
-                        manejo de rsu
-                      </option>
-                      <option value="IN005">
-                        IN005 - Auto-suficiência financeira da prefeitura com o
-                        manejo de rsu
-                      </option>
-                      <option value="IN006">
-                        IN006 - Despesa per capita com manejo de rsu em relação
-                        à população urbana
-                      </option>
-                      <option value="IN007">
-                        IN007 - Incidência de empregados próprios no total de
-                        empregados no manejo de rsu
-                      </option>
-                      <option value="IN008">
-                        IN008 - Incidência de empregados de empresas contratadas
-                        no total de empregados no manejo de rsu
-                      </option>
-                      <option value="IN010">
-                        IN010 - Incidência de empregados gerenciais e
-                        administrativos no total de empregados no manejo de rsu
-                      </option>
-                      <option value="IN011">
-                        IN011 - Receita arrecadada per capita com taxas ou
-                        outras formas de cobrança pela prestação de serviços de
-                        manejo rsu
-                      </option>
-                      <option value="IN014">
-                        IN014 - Taxa de cobertura do serviço de coleta
-                        domiciliar direta (porta-a-porta) da população urbana do
-                        município.
-                      </option>
-                      <option value="IN015">
-                        IN015 - Taxa de cobertura regular do serviço de coleta
-                        de rdo em relação à população total do município
-                      </option>
-                      <option value="IN016">
-                        IN016 - Taxa de cobertura regular do serviço de coleta
-                        de rdo em relação à população urbana
-                      </option>
-                      <option value="IN017">
-                        IN017 - Taxa de terceirização do serviço de coleta de
-                        (rdo + rpu) em relação à quantidade coletada
-                      </option>
-                      <option value="IN018">
-                        IN018 - Produtividade média dos empregados na coleta
-                        (coletadores + motoristas) na coleta (rdo + rpu) em
-                        relação à massa coletada
-                      </option>
-                      <option value="IN019">
-                        IN019 - Taxa de empregados (coletadores + motoristas) na
-                        coleta (rdo + rpu) em relação à população urbana
-                      </option>
-                      <option value="IN021">
-                        IN021 - Massa coletada (rdo + rpu) per capita em relação
-                        à população urbana
-                      </option>
-                      <option value="IN022">
-                        IN022 - Massa (rdo) coletada per capita em relação à
-                        população atendida com serviço de coleta
-                      </option>
-                      <option value="IN023">
-                        IN023 - Custo unitário médio do serviço de coleta (rdo +
-                        rpu)
-                      </option>
-                      <option value="IN024">
-                        IN024 - Incidência do custo do serviço de coleta (rdo +
-                        rpu) no custo total do manejo de rsu
-                      </option>
-                      <option value="IN025">
-                        IN025 - Incidência de (coletadores + motoristas) na
-                        quantidade total de empregados no manejo de rsu
-                      </option>
-                      <option value="IN027">
-                        IN027 - Taxa da quantidade total coletada de resíduos
-                        públicos (rpu) em relação à quantidade total coletada de
-                        resíduos sólidos domésticos (rdo)
-                      </option>
-                      <option value="IN028">
-                        IN028 - Massa de resíduos domiciliares e públicos
-                        (rdo+rpu) coletada per capita em relação à população
-                        total atendida pelo serviço de coleta
-                      </option>
-                      <option value="IN030">
-                        IN030 - Taxa de cobertura do serviço de coleta seletiva
-                        porta-a-porta em relação à população urbana do
-                        município.
-                      </option>
-                      <option value="IN031">
-                        IN031 - Taxa de recuperação de materiais recicláveis
-                        (exceto matéria orgânica e rejeitos) em relação à
-                        quantidade total (rdo + rpu) coletada
-                      </option>
-                      <option value="IN032">
-                        IN032 - Massa recuperada per capita de materiais
-                        recicláveis (exceto matéria orgânica e rejeitos) em
-                        relação à população urbana
-                      </option>
-                      <option value="IN034">
-                        IN034 - Incidência de papel e papelão no total de
-                        material recuperado
-                      </option>
-                      <option value="IN035">
-                        IN035 - Incidência de plásticos no total de material
-                        recuperado
-                      </option>
-                      <option value="IN038">
-                        IN038 - Incidência de metais no total de material
-                        recuperado
-                      </option>
-                      <option value="IN039">
-                        IN039 - Incidência de vidros no total de material
-                        recuperado
-                      </option>
-                      <option value="IN040">
-                        IN040 - Incidência de outros materiais (exceto papel,
-                        plástico, metais e vidros) no total de material
-                        recuperado
-                      </option>
-                      <option value="IN053">
-                        IN053 - Taxa de material recolhido pela coleta seletiva
-                        (exceto mat. orgânica) em relação à quantidade total
-                        coletada de resíduos sól. domésticos
-                      </option>
-                      <option value="IN054">
-                        IN054 - Massa per capita de materiais recicláveis
-                        recolhidos via coleta seletiva
-                      </option>
-                      <option value="IN036">
-                        IN036 - Massa de rss coletada per capita em relação à
-                        população urbana
-                      </option>
-                      <option value="IN037">
-                        IN037 - Taxa de rss coletada em relação à quantidade
-                        total coletada
-                      </option>
-                      <option value="IN041">
-                        IN041 - Taxa de terceirização dos varredores
-                      </option>
-                      <option value="IN042">
-                        IN042 - Taxa de terceirização da extensão varrida
-                      </option>
-                      <option value="IN044">
-                        IN044 - Produtividade média dos varredores (prefeitura +
-                        empresas contratadas)
-                      </option>
-                      <option value="IN045">
-                        IN045 - Taxa de varredores em relação à população urbana
-                      </option>
-                      <option value="IN046">
-                        IN046 - Incidência do custo do serviço de varrição no
-                        custo total com manejo de rsu
-                      </option>
-                      <option value="IN047">
-                        IN047 - Incidência de varredores no total de empregados
-                        no manejo de rsu
-                      </option>
-                      <option value="IN048">
-                        IN048 - Extensão total anual varrida per capita
-                      </option>
-                      <option value="IN051">
-                        IN051 - Taxa de capinadores em relação à população
-                        urbana
-                      </option>
-                      <option value="IN052">
-                        IN052 - Incidência de capinadores no total empregados no
-                        manejo de rsu
-                      </option>
-                      <option value="IN026">
-                        IN026 - Taxa de resíduos sólidos da construção civil
-                        (rcc) coletada pela prefeitura em relação à quantidade
-                        total coletada
-                      </option>
-                      <option value="IN029">
-                        IN029 - Massa de rcc per capita em relação à população
-                        urbana
-                      </option>
                     </select>
                   </td>
                   <td>
@@ -2878,7 +2691,9 @@ export default function ResiduosSolidos({ municipio }: MunicipioProps) {
             </TabsTable>
           </TabsContent>
         )}
-        {activeTab === "graficos" && (
+        {activeTab === "graficos" &&
+          Array.isArray(data) &&
+          data.length > 0 && (
           <TabsContent ref={printRef}>
             <TabsTitleIndicador>{tituloIndicador}</TabsTitleIndicador>
             <Chart
@@ -2889,6 +2704,13 @@ export default function ResiduosSolidos({ municipio }: MunicipioProps) {
               height={"500px"}
             />
           </TabsContent>
+        )}
+        {activeTab === "graficos" &&
+          (!Array.isArray(data) || data.length === 0) && (
+          <TabsInstructons>
+            Selecione o município e o indicador e clique em Buscar para gerar o
+            gráfico.
+          </TabsInstructons>
         )}
         {activeTab === "error" && (
           <TabsError>
