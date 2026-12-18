@@ -21,9 +21,12 @@ class IndicadorMunicipioRepository {
     }
 
     async getIndicadorMunicipioByCodigoIndicador(codigos, ano = null, id_municipio = null) {
-        console.log(codigos, ano, id_municipio);
+        const lista = (Array.isArray(codigos) ? codigos : [codigos])
+            .map((c) => (c == null ? "" : String(c).trim()))
+            .filter(Boolean);
+
         let query = IndicadorMunicipio.query()
-            .whereIn('codigo_indicador', codigos)
+            .whereIn('codigo_indicador', lista)
 
         if (ano) {
             query = query.where('ano', ano);
@@ -33,10 +36,12 @@ class IndicadorMunicipioRepository {
             query = query.where('id_municipio', id_municipio);
         }
 
-
         const indicadores = await query.fetch();
-        console.log(indicadores.toJSON());
-        return indicadores;
+        const json = indicadores.toJSON ? indicadores.toJSON() : indicadores;
+        // Adonis Serializer => { data: [...] }; garantir array puro para o front
+        if (Array.isArray(json)) return json;
+        if (json && Array.isArray(json.data)) return json.data;
+        return [];
     }
 
     async getIndicadoresByMunicipio(id_municipio, ano = null, id_unidade = null) {
@@ -86,8 +91,9 @@ class IndicadorMunicipioRepository {
     }
 
     async getIndicadorByCodigoMunicipioAno(codigo_indicador, id_municipio, ano) {
+        const codigo = String(codigo_indicador || "").trim();
         const indicador = await IndicadorMunicipio.query()
-            .where('codigo_indicador', codigo_indicador)
+            .where('codigo_indicador', codigo)
             .where('id_municipio', id_municipio)
             .where('ano', ano)
             .with('indicador')
@@ -96,14 +102,24 @@ class IndicadorMunicipioRepository {
         return indicador;
     }
 
+    _normalizarPayloadIndicador(data = {}) {
+        const payload = { ...data };
+        if (payload.codigo_indicador != null) {
+            payload.codigo_indicador = String(payload.codigo_indicador).trim();
+        }
+        return payload;
+    }
+
     async addIndicadorMunicipio(data) {
-        const indicador = await IndicadorMunicipio.create(data);
+        const indicador = await IndicadorMunicipio.create(
+            this._normalizarPayloadIndicador(data)
+        );
         return indicador;
     }
 
     async updateIndicadorMunicipio(id, data) {
         const indicador = await IndicadorMunicipio.findOrFail(id);
-        indicador.merge(data);
+        indicador.merge(this._normalizarPayloadIndicador(data));
         await indicador.save();
         return indicador;
     }

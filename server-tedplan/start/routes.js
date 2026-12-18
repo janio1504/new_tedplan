@@ -20,14 +20,9 @@ Route.get("getEixos", "EixoController.index");
 Route.get("getCategorias", "CategoriaController.index");
 Route.get("getMunicipios", "MunicipioController.index");
 Route.get("getMunicipio", "MunicipioController.getMunicipio");
-Route.post("addMunicipio", "MunicipioController.store");
+// moved to auth group: Route.post("addMunicipio", "MunicipioController.store");
 Route.get("getEscalas", "EscalaController.index");
 
-Route.get("pdf/:id", "FileController.getPdf");
-
-
-
-Route.get("getFile", "FileController.showFile");
 Route.get("getImagem", "FileController.showImagem");
 Route.get("getImagens", "FileController.show");
 Route.delete("deleteImagem", "FileController.destroyImagem");
@@ -44,14 +39,7 @@ Route.delete("deleteManual", "ManualController.destroy");
 Route.post("updateManual", "ManualController.update");
 Route.post("updateImagemManual", "ManualController.updateImagem");
 
-Route.post(
-  "addRepresentanteServicos",
-  "GestaoIndicadoresController.addRepresentanteServicos"
-);
-Route.put(
-  "updateRepresentanteServicos",
-  "GestaoIndicadoresController.addRepresentanteServicos"
-);
+// moved to canEditCadastroGestao: add/update RepresentanteServicos
 Route.get(
   "getRepresentantesServicos",
   "GestaoIndicadoresController.getRepresentantesServicos"
@@ -61,18 +49,7 @@ Route.get(
   "get-all-presidencia-conselho-municipal/:id",
   "GestaoIndicadoresController.getAllPresidenciaConselhoMunicipal"
 );
-Route.post(
-  "create-presidencia-conselho-municipal",
-  "GestaoIndicadoresController.addPresidenciaConselhoMunicipal"
-);
-Route.put(
-  "update-presidencia-conselho-municipal",
-  "GestaoIndicadoresController.updatePresidenciaConselhoMunicipal"
-);
-Route.delete(
-  "delete-presidencia-conselho-municipal/:id",
-  "GestaoIndicadoresController.destroyPresidenciaConselhoMunicipal"
-);
+// moved to canEditCadastroGestao: presidencia conselho municipal writes
 Route.get(
   "get-presidencia-conselho-municipal/:id",
   "GestaoIndicadoresController.getPresidenciaConselhoMunicipal"
@@ -82,87 +59,84 @@ Route.get(
   "get-conselhos-municipais/:id",
   "GestaoIndicadoresController.getConselhosMunicipais"
 );
-Route.post(
-  "create-conselho-municipal",
-  "GestaoIndicadoresController.addConselhoMunicipal"
-);
-Route.put(
-  "update-conselho-municipal",
-  "GestaoIndicadoresController.updateConselhoMunicipal"
-);
-Route.delete(
-  "delete-conselho-municipal/:id",
-  "GestaoIndicadoresController.destroyConselhoMunicipal"
-);
+// moved to canEditCadastroGestao: conselho municipal writes
 Route.get(
   "get-conselho-municipal/:id",
   "GestaoIndicadoresController.getConselhoMunicipal"
 );
 
-Route.delete(
-  "remover-representante",
-  "GestaoIndicadoresController.destroyRepresentante"
-);
-Route.delete("remover-politica", "GestaoIndicadoresController.destroyPolitica");
-Route.delete("remover-plano", "GestaoIndicadoresController.destroyPlano");
-Route.delete(
-  "remover-participacao",
-  "GestaoIndicadoresController.destroyParticipacao"
-);
-Route.post("addGestaoIndicadores", "GestaoIndicadoresController.store");
+// moved to auth group
+// Route.delete(
+//   "remover-representante",
+//   "GestaoIndicadoresController.destroyRepresentante"
+// );
+// moved to auth group: Route.delete("remover-politica", "GestaoIndicadoresController.destroyPolitica");
+// moved to auth group: Route.delete("remover-plano", "GestaoIndicadoresController.destroyPlano");
+// moved to auth group
+// Route.delete(
+//   "remover-participacao",
+//   "GestaoIndicadoresController.destroyParticipacao"
+// );
+// moved to auth group: Route.post("addGestaoIndicadores", "GestaoIndicadoresController.store");
 Route.get("getGestao", "GestaoIndicadoresController.getGestaoAssociada");
 Route.get("getPlanos", "GestaoIndicadoresController.getPlanos");
 Route.get("getPoliticas", "GestaoIndicadoresController.getPoliticas");
-Route.put("updatePoliticaMunicipal", "GestaoIndicadoresController.store");
+// moved to auth group: Route.put("updatePoliticaMunicipal", "GestaoIndicadoresController.store");
 Route.get(
   "getParticipacaoControleSocial",
   "GestaoIndicadoresController.getParticipacaoCS"
 );
-Route.post("addFinanceiro", "FinanceiroController.store");
-Route.post("addDadosFinanceiros", "FinanceiroController.store");
+// moved to auth group: Route.post("addFinanceiro", "FinanceiroController.store");
+// moved to auth group: Route.post("addDadosFinanceiros", "FinanceiroController.store");
 
-Route.post("addPsResiduosColeta", "PsResiduosColetaController.store");
+// moved to auth group: Route.post("addPsResiduosColeta", "PsResiduosColetaController.store");
 Route.post("get-ps-residuos-coleta", "PsResiduosColetaController.getRsc");
 Route.post(
   "get-ps-residuos-coleta-por-ano",
   "PsResiduosColetaController.getRscPorAno"
 );
 
-Route.post("create-unidade-rsc", "PsResiduosColetaController.createUnidadeRsc");
+// moved to auth group: Route.post("create-unidade-rsc", "PsResiduosColetaController.createUnidadeRsc");
 Route.post("list-unidades-rsc", "PsResiduosColetaController.getUnidadesRsc");
-Route.delete(
-  "remover-unidade-rsc",
-  "PsResiduosColetaController.removerUnidadeRsc"
-);
+// moved to auth group
+// Route.delete(
+//   "remover-unidade-rsc",
+//   "PsResiduosColetaController.removerUnidadeRsc"
+// );
 
-Route.post("create-unidade-rss", "PsResiduosColetaController.createUnidadeRss");
+// moved to auth group: Route.post("create-unidade-rss", "PsResiduosColetaController.createUnidadeRss");
 Route.post("list-unidades-rss", "PsResiduosColetaController.getUnidadesRss");
-Route.delete(
-  "remover-unidade-rss",
-  "PsResiduosColetaController.removerUnidadeRss"
-);
+// moved to auth group
+// Route.delete(
+//   "remover-unidade-rss",
+//   "PsResiduosColetaController.removerUnidadeRss"
+// );
 
-Route.post(
-  "create-cooperativa-catadores",
-  "PsResiduosColetaController.createCooperativaCatadores"
-);
+// moved to auth group
+// Route.post(
+//   "create-cooperativa-catadores",
+//   "PsResiduosColetaController.createCooperativaCatadores"
+// );
 Route.post(
   "list-cooperativas-catadores",
   "PsResiduosColetaController.getCooperativasCatadores"
 );
-Route.delete(
-  "delete-cooperativa-catadores",
-  "PsResiduosColetaController.destroyCAC"
-);
+// moved to auth group
+// Route.delete(
+//   "delete-cooperativa-catadores",
+//   "PsResiduosColetaController.destroyCAC"
+// );
 
-Route.post(
-  "create-unidade-processamento",
-  "PsResiduosUnidadeController.createUnidadeProcessamento"
-);
-Route.post(
-  "create-dados-unidade-processamento",
-  "PsResiduosUnidadeController.createDadosUnidadeProcessamento"
-);
+// moved to auth group
+// Route.post(
+//   "create-unidade-processamento",
+//   "PsResiduosUnidadeController.createUnidadeProcessamento"
+// );
+// moved to auth group
+// Route.post(
+//   "create-dados-unidade-processamento",
+//   "PsResiduosUnidadeController.createDadosUnidadeProcessamento"
+// );
 Route.post(
   "list-unidades-processamento",
   "PsResiduosUnidadeController.getUnidadesProcessamento"
@@ -183,35 +157,36 @@ Route.post(
   "get-residuos-unidades-processamento",
   "PsResiduosUnidadeController.getResiduosUnidadesProcessamento"
 );
-Route.delete(
-  "detete-unidade-processamento/:id",
-  "PsResiduosUnidadeController.destroy"
-);
+// moved to auth group
+// Route.delete(
+//   "detete-unidade-processamento/:id",
+//   "PsResiduosUnidadeController.destroy"
+// );
 
-Route.post("create-geral", "GeralController.store");
+// moved to auth group: Route.post("create-geral", "GeralController.store");
 Route.post("get-geral", "GeralController.getDadosGerais");
 Route.post("get-geral-por-ano", "GeralController.getDadosGeraisAno");
 
-Route.post("create-agua", "AguaController.createAgua");
+// moved to auth group: Route.post("create-agua", "AguaController.createAgua");
 Route.post("get-agua", "AguaController.getAgua");
 Route.post("get-agua-por-ano", "AguaController.getAguaAno");
 
-Route.post("create-balanco", "BalancoController.createBalanco");
+// moved to auth group: Route.post("create-balanco", "BalancoController.createBalanco");
 Route.post("get-balanco", "BalancoController.getBalanco");
 Route.post("get-balanco-por-ano", "BalancoController.getBalancoPorAno");
 
-Route.post("create-drenagem", "DrenagemController.createDrenagem");
+// moved to auth group: Route.post("create-drenagem", "DrenagemController.createDrenagem");
 Route.post("get-drenagem", "DrenagemController.getDrenagem");
 Route.post("get-drenagem-por-ano", "DrenagemController.getDrenagemPorAno");
 
-Route.post("create-qualidade", "QualidadeController.createQualidade");
+// moved to auth group: Route.post("create-qualidade", "QualidadeController.createQualidade");
 Route.post("get-qualidade", "QualidadeController.getQualidade");
 
-Route.post("create-esgoto", "EsgotoController.createEsgoto");
+// moved to auth group: Route.post("create-esgoto", "EsgotoController.createEsgoto");
 Route.post("get-esgoto", "EsgotoController.getEsgoto");
 Route.post("get-esgoto-por-ano", "EsgotoController.getEsgotoPorAno");
 
-Route.post("create-tarifa", "TarifaController.createTarifa");
+// moved to auth group: Route.post("create-tarifa", "TarifaController.createTarifa");
 Route.post("get-tarifa", "TarifaController.getTarifa");
 
 Route.get(
@@ -222,18 +197,19 @@ Route.post(
   "get-concessionarias",
   "ConcessionariaController.getConcessionarias"
 );
-Route.post("create-concessionaria", "ConcessionariaController.store");
+// moved to auth group: Route.post("create-concessionaria", "ConcessionariaController.store");
 
-Route.post(
-  "create-residuos-recebidos",
-  "PsQuantResiduosRecebidoController.createResiduosRecebidos"
-);
+// moved to auth group
+// Route.post(
+//   "create-residuos-recebidos",
+//   "PsQuantResiduosRecebidoController.createResiduosRecebidos"
+// );
 Route.post(
   "list-residuos-recebidos",
   "PsQuantResiduosRecebidoController.getResiduosRecebidos"
 );
 
-Route.post("addPsFinanceiro", "PsFinanceiroController.store");
+// moved to auth group: Route.post("addPsFinanceiro", "PsFinanceiroController.store");
 Route.post("get-ps-financeiro", "PsFinanceiroController.getDadosFinanceiros");
 Route.post(
   "get-ps-financeiro-por-ano",
@@ -246,10 +222,11 @@ Route.get(
   "UsuariosController.getEditorSimisabPorAno"
 );
 
-Route.post(
-  "create-editor-simisab-por-ano",
-  "UsuariosController.createEditorSimisabPorAno"
-);
+// moved to auth group
+// Route.post(
+//   "create-editor-simisab-por-ano",
+//   "UsuariosController.createEditorSimisabPorAno"
+// );
 
 Route.post(
   "create-descricao-indicador",
@@ -295,12 +272,12 @@ Route.group(() => {
   Route.get("getPost", "PostsController.show");
   Route.delete("deletePost", "PostsController.destroy");
 
-  Route.post("addUsuario", "UsuariosController.store");
-  Route.delete("removerUsuario", "UsuariosController.destroyUsuario");
-  Route.get("getUsuarios", "UsuariosController.index");
+  Route.post("addUsuario", "UsuariosController.store").middleware(["loadPermission", "canManageUsers"]);
+  Route.delete("removerUsuario", "UsuariosController.destroyUsuario").middleware(["loadPermission", "canManageUsers"]);
+  Route.get("getUsuarios", "UsuariosController.index").middleware(["loadPermission", "canManageUsers"]);
   Route.get("getTipoUsuario", "UsuariosController.getTipoUsuario");
   Route.get("getSistemas", "UsuariosController.getSistemas");
-  Route.post("updatePermissoes", "UsuariosController.updatePermissoesUsuario");
+  Route.post("updatePermissoes", "UsuariosController.updatePermissoesUsuario").middleware(["loadPermission", "canManageUsers"]);
   Route.get("listGalerias", "GaleriaController.index");
 
   Route.get("get-permissoes", "UsuariosController.getPermissoes");
@@ -391,15 +368,11 @@ Route.group(() => {
   // Rotas para IndicadorMunicipio
   Route.get("indicadores-municipio", "IndicadorMunicipioController.index");
   Route.get("indicadores-municipio/:id", "IndicadorMunicipioController.show");
-  Route.post("indicadores-municipio", "IndicadorMunicipioController.store");
-  Route.put("indicadores-municipio/:id", "IndicadorMunicipioController.update");
-  Route.delete("indicadores-municipio/:id", "IndicadorMunicipioController.destroy");
+  // writes de indicadores-municipio: grupo canEditPrestacao
   Route.get("indicadores-municipio/municipio/:id_municipio", "IndicadorMunicipioController.getIndicadoresByMunicipio");
   Route.get("indicadores-municipio/indicador/:id_indicador", "IndicadorMunicipioController.getIndicadoresByIndicador");
   Route.get("indicadores-municipio/ano/:ano", "IndicadorMunicipioController.getIndicadoresByAno");
   Route.get("indicadores-municipio/buscar", "IndicadorMunicipioController.getIndicadorByCodigoMunicipioAno");
-  Route.post("indicadores-municipio/bulk-insert", "IndicadorMunicipioController.bulkInsert");
-  Route.put("indicadores-municipio/bulk-update", "IndicadorMunicipioController.bulkUpdate");
   Route.get("menus", "MenuController.index");
   Route.get("menus/:id", "MenuController.show");
   Route.post("menus", "MenuController.store");
@@ -412,9 +385,7 @@ Route.group(() => {
   // Rotas para Unidades
   Route.get("unidades", "UnidadeController.index");
   Route.get("unidades/:id", "UnidadeController.show");
-  Route.post("unidades", "UnidadeController.store");
-  Route.put("unidades/:id", "UnidadeController.update");
-  Route.delete("unidades/:id", "UnidadeController.destroy");
+  // writes de unidades: grupo canEditPrestacao
   Route.get("unidades/tipo/:id_tipo_unidade", "UnidadeController.getUnidadesByTipo");
   Route.get("unidades/eixo/:id_eixo", "UnidadeController.getUnidadesByEixo");
   Route.get("unidades/municipio/:id_municipio", "UnidadeController.getUnidadesByMunicipio");
@@ -429,4 +400,78 @@ Route.group(() => {
   Route.get("tipo-unidade/search", "TipoUnidadeController.search");
   Route.get("tipo-unidade/eixo/:id_eixo", "TipoUnidadeController.getTiposUnidadeByEixo");
 
+  Route.get("relatorio/prestacao-servicos", "RelatorioPrestacaoController.show");
+  Route.get("relatorio/gestao", "RelatorioGestaoController.show");
+  Route.get("relatorio/cadastro", "RelatorioCadastroController.show");
+
+  // Download de arquivos protegido: exige autenticação e vínculo com o município
+  Route.get("pdf/:id", "FileController.getPdf");
+  Route.get("getFile", "FileController.showFile");
+  Route.get("arquivos/:id/download", "FileController.download");
+  Route.get("arquivos/:id/meta", "FileController.meta");
+
 }).middleware(["auth"]);
+
+
+// --- SIMISAB writes: cadastro / gestão / financeiro ---
+Route.group(() => {
+  Route.post("addMunicipio", "MunicipioController.store");
+  Route.post("addGestaoIndicadores", "GestaoIndicadoresController.store");
+  Route.put("updatePoliticaMunicipal", "GestaoIndicadoresController.store");
+  Route.delete("remover-representante", "GestaoIndicadoresController.destroyRepresentante");
+  Route.delete("remover-politica", "GestaoIndicadoresController.destroyPolitica");
+  Route.delete("remover-plano", "GestaoIndicadoresController.destroyPlano");
+  Route.delete("remover-participacao", "GestaoIndicadoresController.destroyParticipacao");
+  Route.post("addRepresentanteServicos", "GestaoIndicadoresController.addRepresentanteServicos");
+  Route.put("updateRepresentanteServicos", "GestaoIndicadoresController.addRepresentanteServicos");
+  Route.post("create-presidencia-conselho-municipal", "GestaoIndicadoresController.addPresidenciaConselhoMunicipal");
+  Route.put("update-presidencia-conselho-municipal", "GestaoIndicadoresController.updatePresidenciaConselhoMunicipal");
+  Route.delete("delete-presidencia-conselho-municipal/:id", "GestaoIndicadoresController.destroyPresidenciaConselhoMunicipal");
+  Route.post("create-conselho-municipal", "GestaoIndicadoresController.addConselhoMunicipal");
+  Route.put("update-conselho-municipal", "GestaoIndicadoresController.updateConselhoMunicipal");
+  Route.delete("delete-conselho-municipal/:id", "GestaoIndicadoresController.destroyConselhoMunicipal");
+  Route.post("addFinanceiro", "FinanceiroController.store");
+  Route.post("addDadosFinanceiros", "FinanceiroController.store");
+  Route.post("create-concessionaria", "ConcessionariaController.store");
+}).middleware(["auth", "loadPermission", "canEditCadastroGestao"]);
+
+// --- SIMISAB writes: prestação de serviços / indicadores por eixo ---
+Route.group(() => {
+  Route.post("create-geral", "GeralController.store");
+  Route.post("create-agua", "AguaController.createAgua");
+  Route.post("create-balanco", "BalancoController.createBalanco");
+  Route.post("create-drenagem", "DrenagemController.createDrenagem");
+  Route.post("create-qualidade", "QualidadeController.createQualidade");
+  Route.post("create-esgoto", "EsgotoController.createEsgoto");
+  Route.post("create-tarifa", "TarifaController.createTarifa");
+  Route.post("addPsResiduosColeta", "PsResiduosColetaController.store");
+  Route.post("create-unidade-rsc", "PsResiduosColetaController.createUnidadeRsc");
+  Route.delete("remover-unidade-rsc", "PsResiduosColetaController.removerUnidadeRsc");
+  Route.post("create-unidade-rss", "PsResiduosColetaController.createUnidadeRss");
+  Route.delete("remover-unidade-rss", "PsResiduosColetaController.removerUnidadeRss");
+  Route.post("create-cooperativa-catadores", "PsResiduosColetaController.createCooperativaCatadores");
+  Route.delete("delete-cooperativa-catadores", "PsResiduosColetaController.destroyCAC");
+  Route.post("create-unidade-processamento", "PsResiduosUnidadeController.createUnidadeProcessamento");
+  Route.post("create-dados-unidade-processamento", "PsResiduosUnidadeController.createDadosUnidadeProcessamento");
+  Route.delete("detete-unidade-processamento/:id", "PsResiduosUnidadeController.destroy");
+  Route.post("create-residuos-recebidos", "PsQuantResiduosRecebidoController.createResiduosRecebidos");
+  Route.post("addPsFinanceiro", "PsFinanceiroController.store");
+  Route.post("unidades", "UnidadeController.store");
+  Route.put("unidades/:id", "UnidadeController.update");
+  Route.delete("unidades/:id", "UnidadeController.destroy");
+}).middleware(["auth", "loadPermission", "canEditPrestacao"]);
+
+// indicadores-municipio: Cadastro OU Prestação (revisor só no ano liberado)
+Route.group(() => {
+  Route.post("indicadores-municipio", "IndicadorMunicipioController.store");
+  Route.put("indicadores-municipio/:id", "IndicadorMunicipioController.update");
+  Route.delete("indicadores-municipio/:id", "IndicadorMunicipioController.destroy");
+  Route.post("indicadores-municipio/bulk-insert", "IndicadorMunicipioController.bulkInsert");
+  Route.put("indicadores-municipio/bulk-update", "IndicadorMunicipioController.bulkUpdate");
+}).middleware(["auth", "loadPermission", "canWriteIndicadoresMunicipio"]);
+
+// --- liberação anual de revisor / gestão de editor_simisab_por_ano ---
+Route.group(() => {
+  Route.post("create-editor-simisab-por-ano", "UsuariosController.createEditorSimisabPorAno");
+}).middleware(["auth", "loadPermission", "canManageUsers"]);
+

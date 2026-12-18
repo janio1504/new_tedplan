@@ -1,0 +1,868 @@
+                    SECRETARIA NACIONAL DE SANEAMENTO AMBIENTAL/ MINISTÉRIO DAS CIDADES
+                    SISTEMA NACIONAL DE INFORMAÇÕES EM SANEAMENTO BÁSICO - SINISA
+                    INDICADORES DO MÓDULO ESGOTO
+                    24/02/2025
+OBSERVAÇÃO: os indicadores poderão ser calculados em diferentes níveis de agregação, sendo que em alguns deles poderão ser necessários ajustes nas fórmulas de cálculo acordo com a agregação adotada:
+i) no nível individual de cada município, segundo cada prestador de serviços que opera no município;
+ii) no nível agregado de cada município, segundo a soma dos prestadores de serviços que operam no município;
+iii) no nível agregado de cada prestador de serviços, segundo a soma dos municípios por ele operados;
+iv) no nível agregado de cada prestador de serviços, segundo a soma água e esgotos dos municípios por ele operados;
+v) no nível agregado de Estado, Macrorregião e País.
+
+                   GRUPO DO                                                      PALAVRA-                                                                                                                              INDICADOR CORRESPONDENTE                    ANO DE
+ FÓRMULÁRIO                          NOME DO INDICADOR               CÓDIGO                        UNIDADE           FÓRMULA DE CÁLCULO                                    INFORMAÇÕES
+                  INDICADOR                                                       CHAVE                                                                                                                                     OU SIMILAR NO SNIS                 IMPLEMENTAÇÃO
+
+                                                                                                                                                    - População urbana atendida com rede de esgotamento sanitário
+                                                                                                                                                    (GTE0001)                                                          IN056 - Índice de atendimento total de
+Gestão Técnica                 Atendimento da população total com                                               [(GTE0001 + GTE0002) / DFE0001] x
+                 Atendimento                                        IES0001    População       Percentual                                           - População rural atendida com rede de esgotamento sanitário       esgoto referido aos municípios         Ano 01
+de Esgoto                      rede coletora de esgoto                                                          100
+                                                                                                                                                    (GTE0002)                                                          atendidos com água
+                                                                                                                                                    - População total residente (DFE0001)
+                                                                                                                                                                                                                       IN047 - índice de atendimento urbano
+                                                                                                                                                                                                                       de esgoto referido aos municípios
+                                                                                                                                                    - População urbana atendida com rede de esgotamento sanitário      atendidos com esgoto
+Gestão Técnica                 Atendimento da população urbana
+                 Atendimento                                        IES0002    População       Percentual       (GTE0001 / DFE0002) x 100           (GTE0001)                                                                                                 Ano 01
+de Esgoto                      com rede coletora de esgoto
+                                                                                                                                                    - População urbana residente (DFE0002)                             IN024 - Índice de atendimento de
+                                                                                                                                                                                                                       esgoto referido aos municípios
+                                                                                                                                                                                                                       atendidos com água
+                                                                                                                                                    - População rural atendida com rede de esgotamento sanitário
+Gestão Técnica                 Atendimento da população rural com
+                 Atendimento                                        IES0003    População       Percentual       (GTE0002 / DFE0003) x 100           (GTE0002)                                                          Não há correspondência no SNIS.        Ano 01
+de Esgoto                      rede coletora de esgoto
+                                                                                                                                                    - População Rural Residente (DFE0003)
+                                                                                                                                                    - Quantidade de economias urbanas residenciais ativas de esgoto
+                                                                                                                                                    (GTE0008)
+                                                                                                                                                    - Quantidade de economias rurais residenciais ativas de esgoto
+                                                                                                                                                    (GTE0018)
+                                                                                                                                                    - Quantidade de economias urbanas residenciais inativas de
+                                                                               Economias
+Gestão Técnica                 Atendimento dos domicílios totais com                                            [(GTE0008 + GTE0018 + GTE0012 +     esgoto (GTE0012)
+                 Atendimento                                         IES0004   residenciais,   Percentual                                                                                                              Não há correspondência no SNIS.        Ano 01
+de Esgoto                      rede coletora de esgoto                                                          GTE0020) / OGM4006] x 100           - Quantidade de economias rurais residenciais inativas de esgoto
+                                                                               rede coletora
+                                                                                                                                                    (GTE0020)
+                                                                                                                                                    -Quantidade de domicílios totais existente no município
+                                                                                                                                                    (OGM4006)
+                                                                                                                                                    Observação: para o SINISA as economias residenciais
+                                                                                                                                                    correspondem aos domicílios atendidos.
+                                                                                                                                                    - Quantidade de economias urbanas residenciais ativas de esgoto
+                                                                                                                                                    (GTE0008)
+                                                                                                                                                    - Quantidade de economias urbanas residenciais inativas de
+                                                                               Economias
+Gestão Técnica                 Atendimento dos domicílios urbanos                                               [(GTE0008 + GTE0012) / OGM4004] x   esgoto (GTE0012)
+                 Atendimento                                        IES0005    residenciais,   Percentual                                                                                                              Não há correspondência no SNIS.        Ano 01
+de Esgoto                      com rede coletora de esgoto                                                      100                                 - Quantidade de domicílios urbanos existente no município
+                                                                               rede coletora
+                                                                                                                                                    (OGM4004)
+                                                                                                                                                    Observação: para o SINISA as economias residenciais
+                                                                                                                                                    correspondem aos domicílios atendidos.
+                                                                                                                                                    - Quantidade de economias rurais residenciais ativas de esgoto
+                                                                                                                                                    (GTE0018)
+                                                                                                                                                    - Quantidade de economias rurais residenciais inativas de esgoto
+                                                                               Economias                        [(GTE0018 + GTE0020) / OGM4005] x
+Gestão Técnica                 Atendimento dos domicílios rurais com                                                                                (GTE0020)
+                 Atendimento                                         IES0006   residenciais,   Percentual       100                                                                                                    Não há correspondência no SNIS.        Ano 01
+de Esgoto                      rede coletora de esgoto                                                                                              - Quantidade de domicílios rurais existente no município
+                                                                               rede coletora
+                                                                                                                                                    (OGM4005)
+                                                                                                                                                    Observação: para o SINISA as economias residenciais
+                                                                                                                                                    correspondem aos domicílios atendidos.
+                    SECRETARIA NACIONAL DE SANEAMENTO AMBIENTAL/ MINISTÉRIO DAS CIDADES
+                    SISTEMA NACIONAL DE INFORMAÇÕES EM SANEAMENTO BÁSICO - SINISA
+                    INDICADORES DO MÓDULO ESGOTO
+                    24/02/2025
+OBSERVAÇÃO: os indicadores poderão ser calculados em diferentes níveis de agregação, sendo que em alguns deles poderão ser necessários ajustes nas fórmulas de cálculo acordo com a agregação adotada:
+i) no nível individual de cada município, segundo cada prestador de serviços que opera no município;
+ii) no nível agregado de cada município, segundo a soma dos prestadores de serviços que operam no município;
+iii) no nível agregado de cada prestador de serviços, segundo a soma dos municípios por ele operados;
+iv) no nível agregado de cada prestador de serviços, segundo a soma água e esgotos dos municípios por ele operados;
+v) no nível agregado de Estado, Macrorregião e País.
+
+                   GRUPO DO                                                      PALAVRA-                                                                                                                              INDICADOR CORRESPONDENTE               ANO DE
+ FÓRMULÁRIO                          NOME DO INDICADOR               CÓDIGO                        UNIDADE           FÓRMULA DE CÁLCULO                                     INFORMAÇÕES
+                  INDICADOR                                                       CHAVE                                                                                                                                     OU SIMILAR NO SNIS            IMPLEMENTAÇÃO
+                                                                                                                                                    - Quantidade de economias urbanas residenciais ativas com
+                                                                                                                                                    tratamento de esgoto (GTE0009)
+                                                                                                                                                    - Quantidade de economias rurais residenciais ativas com
+                                                                                                                                                    tratamento de esgoto (GTE0019)
+                                                                               Economias                                                            - Quantidade de economias urbanas residenciais inativas com
+Gestão Técnica                 Atendimento dos domicílios totais com           residenciais,                    [(GTE0009 + GTE0019 + GTE0013 +     tratamento de esgoto (GTE0013)
+                 Atendimento                                         IES0007                   Percentual                                                                                                              Não há correspondência no SNIS.   Ano 01
+de Esgoto                      coleta e tratamento de esgoto                   coleta e                         GTE0021) / OGM4006] x 100           - Quantidade de economias rurais residenciais inativas com
+                                                                               tratamento                                                           tratamento de esgoto (GTE0021)
+                                                                                                                                                    - Quantidade de domicílios totais existente no município
+                                                                                                                                                    (OGM4006)
+                                                                                                                                                    Observação: para o SINISA as economias residenciais
+                                                                                                                                                    correspondem aos domicílios atendidos.
+                                                                                                                                                    - Quantidade de economias urbanas residenciais ativas com
+                                                                                                                                                    tratamento de esgoto (GTE0009)
+                                                                               Economias                                                            - Quantidade de economias urbanas residenciais inativas com
+                               Atendimento dos domicílios urbanos
+Gestão Técnica                                                                 residenciais,                    [(GTE0009 + GTE0013) / OGM4004] x   tratamento de esgoto (GTE0013)
+                 Atendimento   com coleta e tratamento de esgoto    IES0008                    Percentual                                                                                                              Não há correspondência no SNIS.   Ano 01
+de Esgoto                                                                      coleta e                         100                                 - Quantidade de domicílios residenciais urbanos existente no
+                                                                               tratamento                                                           município (OGM4004)
+                                                                                                                                                    Observação: para o SINISA as economias residenciais
+                                                                                                                                                    correspondem aos domicílios atendidos.
+                                                                                                                                                    - Quantidade de economias rurais residenciais ativas com
+                                                                                                                                                    tratamento de esgoto (GTE0019)
+                                                                               Economias                                                            - Quantidade de economias rurais residenciais inativas com
+Gestão Técnica                 Atendimento dos domicílios rurais com           residenciais,                    [(GTE0019 + GTE0021) / OGM4005] x   tratamento de esgoto (GTE0021)
+                 Atendimento                                         IES0009                   Percentual                                                                                                              Não há correspondência no SNIS.   Ano 01
+de Esgoto                      coleta e tratamento de esgoto                   coleta e                         100                                 - Quantidade de domicílios rurais existente no município
+                                                                               tratamento                                                           (OGM4005)
+                                                                                                                                                    Observação: para o SINISA as economias residenciais
+                                                                                                                                                    correspondem aos domicílios atendidos.
+                                                                                                                                                    - Quantidade de economias urbanas residenciais ativas com
+                                                                                                                                                    tratamento de esgoto (GTE0009)
+                                                                                                                                                    - Quantidade de economias rurais residenciais ativas com
+                                                                                                                                                    tratamento de esgoto (GTE0019)
+                                                                                                                                                    - Quantidade de economias urbanas residenciais inativas com
+                                                                                                                                                    tratamento de esgoto (GTE0013)
+                                                                               Coleta,                                                              - Quantidade de economias rurais residenciais inativas com
+                               Atendimento dos domicílios totais com                                            [(GTE0009 + GTE0019 + GTE0013 +
+Gestão Técnica                                                                 tratamento,                                                          tratamento de esgoto (GTE0021)
+                 Atendimento   coleta e tratamento de esgoto e       IES0010                   Percentual       GTE0021 + OGM5107 + OGM5124) /                                                                         Não há correspondência no SNIS.   Indicador futuro
+de Esgoto                                                                      soluções                                                             ' Domicílios atendidos com solução alternativa por fossa séptica
+                               soluções alternativas                                                            OGM4006] x 100
+                                                                               alternativas                                                         na área urbana (OGM5107)
+                                                                                                                                                    ' Domicílios atendidos com solução alternativa por fossa séptica
+                                                                                                                                                    na área rural (OGM5124)
+                                                                                                                                                    - Quantidade de domicílios residenciais totais existente no
+                                                                                                                                                    município (OGM4006)
+                                                                                                                                                    Observação: para o SINISA as economias residenciais
+                                                                                                                                                    correspondem aos domicílios atendidos.
+                    SECRETARIA NACIONAL DE SANEAMENTO AMBIENTAL/ MINISTÉRIO DAS CIDADES
+                    SISTEMA NACIONAL DE INFORMAÇÕES EM SANEAMENTO BÁSICO - SINISA
+                    INDICADORES DO MÓDULO ESGOTO
+                    24/02/2025
+OBSERVAÇÃO: os indicadores poderão ser calculados em diferentes níveis de agregação, sendo que em alguns deles poderão ser necessários ajustes nas fórmulas de cálculo acordo com a agregação adotada:
+i) no nível individual de cada município, segundo cada prestador de serviços que opera no município;
+ii) no nível agregado de cada município, segundo a soma dos prestadores de serviços que operam no município;
+iii) no nível agregado de cada prestador de serviços, segundo a soma dos municípios por ele operados;
+iv) no nível agregado de cada prestador de serviços, segundo a soma água e esgotos dos municípios por ele operados;
+v) no nível agregado de Estado, Macrorregião e País.
+
+                   GRUPO DO                                                      PALAVRA-                                                                                                                             INDICADOR CORRESPONDENTE               ANO DE
+ FÓRMULÁRIO                          NOME DO INDICADOR                CÓDIGO                      UNIDADE            FÓRMULA DE CÁLCULO                                    INFORMAÇÕES
+                  INDICADOR                                                       CHAVE                                                                                                                                    OU SIMILAR NO SNIS            IMPLEMENTAÇÃO
+                                                                                                                                                   - Quantidade de economias urbanas residenciais ativas com
+                                                                                                                                                   tratamento de esgoto (GTE0009)
+                                                                                                                                                   - Quantidade de economias urbanas residenciais inativas com
+                                                                               Coleta,                                                             tratamento de esgoto (GTE0013)
+                               Atendimento dos domicílios urbanos
+Gestão Técnica                                                                 tratamento,                      [(GTE0009 + GTE0013 + OGM5107) /   - Domicílios atendidos com solução alternativa por fossa séptica
+                 Atendimento   com coleta e tratamento de esgoto e   IES0011                  Percentual                                                                                                              Não há correspondência no SNIS.   Indicador futuro
+de Esgoto                                                                      soluções                         OGM4004] x 100                     na área urbana (OGM5107)
+                               soluções alternativas
+                                                                               alternativas                                                        - Quantidade de domicílios residenciais urbanos existente no
+                                                                                                                                                   município (OGM4004)
+                                                                                                                                                   Observação: para o SINISA as economias residenciais
+                                                                                                                                                   correspondem aos domicílios atendidos.
+                                                                                                                                                   - Quantidade de economias rurais residenciais ativas com
+                                                                                                                                                   tratamento de esgoto (GTE0019)
+                                                                                                                                                   - Quantidade de economias rurais residenciais inativas com
+                                                                               Coleta,                                                             tratamento de esgoto (GTE0021)
+                               Atendimento dos domicílios rurais com
+Gestão Técnica                                                                 tratamento,                      [(GTE0019 + GTE0021 + OGM5124) /   - Domicílios atendidos com solução alternativa por fossa séptica
+                 Atendimento   coleta e tratamento de esgoto e       IES0012                  Percentual                                                                                                              Não há correspondência no SNIS.   Indicador futuro
+de Esgoto                                                                      soluções                         OGM4005] x 100                     na área rural (OGM5124)
+                               soluções alternativas
+                                                                               alternativas                                                        - Quantidade de domicílios residenciais rurais existente no
+                                                                                                                                                   município (OGM4005)
+                                                                                                                                                   Observação: para o SINISA as economias residenciais
+                                                                                                                                                   correspondem aos domicílios atendidos.
+                    SECRETARIA NACIONAL DE SANEAMENTO AMBIENTAL/ MINISTÉRIO DAS CIDADES
+                    SISTEMA NACIONAL DE INFORMAÇÕES EM SANEAMENTO BÁSICO - SINISA
+                    INDICADORES DO MÓDULO ESGOTO
+                    24/02/2025
+OBSERVAÇÃO: os indicadores poderão ser calculados em diferentes níveis de agregação, sendo que em alguns deles poderão ser necessários ajustes nas fórmulas de cálculo acordo com a agregação adotada:
+i) no nível individual de cada município, segundo cada prestador de serviços que opera no município;
+ii) no nível agregado de cada município, segundo a soma dos prestadores de serviços que operam no município;
+iii) no nível agregado de cada prestador de serviços, segundo a soma dos municípios por ele operados;
+iv) no nível agregado de cada prestador de serviços, segundo a soma água e esgotos dos municípios por ele operados;
+v) no nível agregado de Estado, Macrorregião e País.
+
+                   GRUPO DO                                                     PALAVRA-                                                                                                                          INDICADOR CORRESPONDENTE                ANO DE
+ FÓRMULÁRIO                          NOME DO INDICADOR             CÓDIGO                        UNIDADE             FÓRMULA DE CÁLCULO                                  INFORMAÇÕES
+                  INDICADOR                                                      CHAVE                                                                                                                                 OU SIMILAR NO SNIS             IMPLEMENTAÇÃO
+                                                                                                                                                  - Quantidade de economias urbanas ativas com tratamento de
+                                                                                                                                                  esgoto (GTE0007)
+                                                                                                                                                  '- Quantidade de economias rurais ativas com tratamento de
+                                                                                                                                                  esgoto (GTE0017)
+                                                                                                                                                  - Quantidade de economias urbanas inativas com tratamento de
+                                                                                                                                                  esgoto (GTE0024)
+                                                                                                                                                  - Quantidade de economias rurais inativas com tratamento de
+                                                                                                                                                  esgoto (GTE0026)
+                                                                                                                                                  - Quantidade de economias urbanas factíveis com tratamento de
+                                                                                                                                                  esgoto (GTE0028)
+                                                                                                                                                  - Quantidade de economias rurais factíveis com tratamento de
+                                                                                                                                                  esgoto (GTE0030)
+                                                                                                                [(GTE0007 + GTE0017 + GTE0024 +
+                                                                                                                                                  - Domicílios atendidos com solução alternativa por fossa séptica
+                                                                                                                GTE0026 + GTE0028 + GTE0030 +
+Gestão Técnica                 Cobertura total com esgotamento                                                                                    na área urbana (OGM5107)
+                 Cobertura                                        IES0013    Cobertura       Percentual         OGM5107 + OGM5124 + OGM-Z +                                                                        Não há correspondência no SNIS.   Indicador futuro
+de Esgoto                      sanitário                                                                                                          - Domicílios atendidos com solução alternativa por fossa séptica
+                                                                                                                OGM-W) / (OGM4006 + OGM4003)] x
+                                                                                                                                                  na área rural (OGM5124)
+                                                                                                                100
+                                                                                                                                                  - Quantidade de estabelecimentos atendidos com soluções
+                                                                                                                                                  alternativas por fossa séptica na área urbana (OGM-Z)
+                                                                                                                                                  - Quantidade de estabelecimentos atendidos com soluções
+                                                                                                                                                  alternativas por fossa séptica na área rural (OGM-W)
+                                                                                                                                                  - Quantidade de domicílios totais existente no município
+                                                                                                                                                  (OGM4006)
+                                                                                                                                                  - Quantidade de estabelecimentos totais existente no município
+                                                                                                                                                  (OGM4003)
+                                                                                                                                                  Observações: i) para o SINISA as economias residenciais
+                                                                                                                                                  correspondem aos domicílios atendidos; ii) GTE0024, GTE0026,
+                                                                                                                                                  GTE0028, GTE0030, OGM-Z e OGM-W são informações que ainda
+                                                                                                                                                  serão criadas pelo SINISA.
+                    SECRETARIA NACIONAL DE SANEAMENTO AMBIENTAL/ MINISTÉRIO DAS CIDADES
+                    SISTEMA NACIONAL DE INFORMAÇÕES EM SANEAMENTO BÁSICO - SINISA
+                    INDICADORES DO MÓDULO ESGOTO
+                    24/02/2025
+OBSERVAÇÃO: os indicadores poderão ser calculados em diferentes níveis de agregação, sendo que em alguns deles poderão ser necessários ajustes nas fórmulas de cálculo acordo com a agregação adotada:
+i) no nível individual de cada município, segundo cada prestador de serviços que opera no município;
+ii) no nível agregado de cada município, segundo a soma dos prestadores de serviços que operam no município;
+iii) no nível agregado de cada prestador de serviços, segundo a soma dos municípios por ele operados;
+iv) no nível agregado de cada prestador de serviços, segundo a soma água e esgotos dos municípios por ele operados;
+v) no nível agregado de Estado, Macrorregião e País.
+
+                   GRUPO DO                                                     PALAVRA-                                                                                                                          INDICADOR CORRESPONDENTE                ANO DE
+ FÓRMULÁRIO                          NOME DO INDICADOR             CÓDIGO                        UNIDADE             FÓRMULA DE CÁLCULO                                  INFORMAÇÕES
+                  INDICADOR                                                      CHAVE                                                                                                                                 OU SIMILAR NO SNIS             IMPLEMENTAÇÃO
+                                                                                                                                                  - Quantidade de economias urbanas ativas com tratamento de
+                                                                                                                                                  esgoto (GTE0007)
+                                                                                                                                                  - Quantidade de economias urbanas inativas com tratamento de
+                                                                                                                                                  esgoto (GTE0024)
+                                                                                                                                                  - Quantidade de economias urbanas factíveis com tratamento de
+                                                                                                                                                  esgoto (GTE0028)
+                                                                                                                                                  - Domicílios atendidos com solução alternativa por fossa séptica
+                                                                                                                                                  na área urbana (OGM5107)
+                                                                                                                [(GTE0007 + GTE0024 + GTE0028 +
+Gestão Técnica                 Cobertura urbana com esgotamento                                                                                   - Quantidade de estabelecimentos atendidos com soluções
+                 Cobertura                                        IES0014    Cobertura       Percentual         OGM5107 + OGM-Z) / (OGM4004 +                                                                      Não há correspondência no SNIS.   Indicador futuro
+de Esgoto                      sanitário                                                                                                          alternativas por fossa séptica na área urbana (OGM-Z)
+                                                                                                                OGM4001)] x 100
+                                                                                                                                                  - Quantidade de domicílios urbanos existente no município
+                                                                                                                                                  (OGM4004)
+                                                                                                                                                  - Quantidade de estabelecimentos urbanos existente no município
+                                                                                                                                                  (OGM4001)
+                                                                                                                                                  Observações: i) para o SINISA as economias residenciais
+                                                                                                                                                  correspondem aos domicílios atendidos; ii) GTE0024, GTE0026,
+                                                                                                                                                  GTE0028, GTE0030, OGM-Z e OGM-W são informações que ainda
+                                                                                                                                                  serão criadas pelo SINISA.
+                                                                                                                                                  - Quantidade de economias rurais ativas com tratamento de
+                                                                                                                                                  esgoto (GTE0017)
+                                                                                                                                                  - Quantidade de economias rurais inativas com tratamento de
+                                                                                                                                                  esgoto (GTE0026)
+                                                                                                                                                  - Quantidade de economias rurais factíveis com tratamento de
+                                                                                                                                                  esgoto (GTE0030)
+                                                                                                                                                  - Domicílios atendidos com solução alternativa por fossa séptica
+                                                                                                                                                  na área rural (OGM5124)
+                                                                                                                [(GTE0017 + GTE0026 + GTE0030 +
+Gestão Técnica                 Cobertura rural com esgotamento                                                                                    - Quantidade de estabelecimentos atendidos com soluções
+                 Cobertura                                        IES0015    Cobertura       Percentual         OGM5124 + OGM-W) / (OGM4005 +                                                                      Não há correspondência no SNIS.   Indicador futuro
+de Esgoto                      sanitário                                                                                                          alternativas por fossa séptica na área rural (OGM-W)
+                                                                                                                OGM4002)] x 100
+                                                                                                                                                  - Quantidade de domicílios rurais existente no município
+                                                                                                                                                  (OGM4005)
+                                                                                                                                                  - Quantidade de estabelecimentos rurais existente no município
+                                                                                                                                                  (OGM4002)
+                                                                                                                                                  Observações: i) para o SINISA as economias residenciais
+                                                                                                                                                  correspondem aos domicílios atendidos; ii) GTE0024, GTE0026,
+                                                                                                                                                  GTE0028, GTE0030, OGM-Z e OGM-W são informações que ainda
+                                                                                                                                                  serão criadas pelo SINISA.
+                    SECRETARIA NACIONAL DE SANEAMENTO AMBIENTAL/ MINISTÉRIO DAS CIDADES
+                    SISTEMA NACIONAL DE INFORMAÇÕES EM SANEAMENTO BÁSICO - SINISA
+                    INDICADORES DO MÓDULO ESGOTO
+                    24/02/2025
+OBSERVAÇÃO: os indicadores poderão ser calculados em diferentes níveis de agregação, sendo que em alguns deles poderão ser necessários ajustes nas fórmulas de cálculo acordo com a agregação adotada:
+i) no nível individual de cada município, segundo cada prestador de serviços que opera no município;
+ii) no nível agregado de cada município, segundo a soma dos prestadores de serviços que operam no município;
+iii) no nível agregado de cada prestador de serviços, segundo a soma dos municípios por ele operados;
+iv) no nível agregado de cada prestador de serviços, segundo a soma água e esgotos dos municípios por ele operados;
+v) no nível agregado de Estado, Macrorregião e País.
+
+                   GRUPO DO                                                        PALAVRA-                                                                                                                          INDICADOR CORRESPONDENTE               ANO DE
+ FÓRMULÁRIO                          NOME DO INDICADOR                 CÓDIGO                     UNIDADE            FÓRMULA DE CÁLCULO                                   INFORMAÇÕES
+                  INDICADOR                                                         CHAVE                                                                                                                                 OU SIMILAR NO SNIS            IMPLEMENTAÇÃO
+
+                                                                                                                                                  - Quantidade de economias urbanas residenciais ativas com
+                                                                                                                                                  tratamento de esgoto (GTE0009)
+                                                                                                                                                  '- Quantidade de economias rurais residenciais ativas com
+                                                                                                                                                  tratamento de esgoto (GTE0019)
+                                                                                                                                                  - Quantidade de economias urbanas residenciais inativas com
+                                                                                                                                                  tratamento de esgoto (GTE0013)
+                                                                                                                                                  - Quantidade de economias rurais residenciais inativas com
+                                                                                                                                                  tratamento de esgoto (GTE0021)
+                                                                                                                                                  - Quantidade de economias urbanas residenciais factíveis com
+                                                                                                                [(GTE0009 + GTE0019 + GTE0013 +
+                                                                                                                                                  tratamento de esgoto (GTE0029)
+Gestão Técnica                 Cobertura domiciliar total com coleta e                                          GTE0021 + GTE0029 + GTE0031 +
+                 Cobertura                                             IES0016   Cobertura    Percentual                                          - Quantidade de economias rurais residenciais factíveis com        Não há correspondência no SNIS.   Indicador futuro
+de Esgoto                      tratamento de esgoto                                                             OGM5107 + OGM5124) / OGM4006] x
+                                                                                                                                                  tratamento de esgoto (GTE0031)
+                                                                                                                100
+                                                                                                                                                  - Domicílios atendidos com solução alternativa por fossa séptica
+                                                                                                                                                  na área urbana (OGM5107)
+                                                                                                                                                  - Domicílios atendidos com solução alternativa por fossa séptica
+                                                                                                                                                  na área rural (OGM5124)
+                                                                                                                                                  - Quantidade de domicílios totais existente no município
+                                                                                                                                                  (OGM4006)
+                                                                                                                                                  Observações: i) para o SINISA as economias residenciais
+                                                                                                                                                  correspondem aos domicílios atendidos; ii) GTE0029 e GTE0031
+                                                                                                                                                  são informações que ainda serão criadas pelo SINISA.
+                                                                                                                                                  - Quantidade de economias urbanas residenciais ativas com
+                                                                                                                                                  tratamento de esgoto (GTE0009)
+                                                                                                                                                  - Quantidade de economias urbanas residenciais inativas com
+                                                                                                                                                  tratamento de esgoto (GTE0013)
+                                                                                                                                                  - Quantidade de economias urbanas residenciais factíveis com
+                               Cobertura domiciliar urbana com                                                                                    tratamento de esgoto (GTE0029)
+Gestão Técnica                                                                                                  [(GTE0009 + GTE0013 + GTE0029 +
+                 Cobertura     coleta e tratamento de esgoto         IES0017     Cobertura    Percentual                                          - Domicílios atendidos com solução alternativa por fossa séptica Não há correspondência no SNIS.     Indicador futuro
+de Esgoto                                                                                                       OGM5107) / OGM4004] x 100
+                                                                                                                                                  na área urbana (OGM5107)
+                                                                                                                                                  - Quantidade de domicílios urbanos existente no município
+                                                                                                                                                  (OGM4004)
+                                                                                                                                                  Observações: i) para o SINISA as economias residenciais
+                                                                                                                                                  correspondem aos domicílios atendidos; ii) GTE0029 é informação
+                                                                                                                                                  que ainda será criada pelo SINISA.
+                    SECRETARIA NACIONAL DE SANEAMENTO AMBIENTAL/ MINISTÉRIO DAS CIDADES
+                    SISTEMA NACIONAL DE INFORMAÇÕES EM SANEAMENTO BÁSICO - SINISA
+                    INDICADORES DO MÓDULO ESGOTO
+                    24/02/2025
+OBSERVAÇÃO: os indicadores poderão ser calculados em diferentes níveis de agregação, sendo que em alguns deles poderão ser necessários ajustes nas fórmulas de cálculo acordo com a agregação adotada:
+i) no nível individual de cada município, segundo cada prestador de serviços que opera no município;
+ii) no nível agregado de cada município, segundo a soma dos prestadores de serviços que operam no município;
+iii) no nível agregado de cada prestador de serviços, segundo a soma dos municípios por ele operados;
+iv) no nível agregado de cada prestador de serviços, segundo a soma água e esgotos dos municípios por ele operados;
+v) no nível agregado de Estado, Macrorregião e País.
+
+                   GRUPO DO                                                          PALAVRA-                                                                                                                             INDICADOR CORRESPONDENTE                 ANO DE
+ FÓRMULÁRIO                            NOME DO INDICADOR                 CÓDIGO                     UNIDADE               FÓRMULA DE CÁLCULO                                    INFORMAÇÕES
+                  INDICADOR                                                           CHAVE                                                                                                                                    OU SIMILAR NO SNIS              IMPLEMENTAÇÃO
+                                                                                                                                                         - Quantidade de economias rurais residenciais ativas com
+                                                                                                                                                         tratamento de esgoto (GTE0019)
+                                                                                                                                                         - Quantidade de economias rurais residenciais inativas com
+                                                                                                                                                         tratamento de esgoto (GTE0021)
+                                                                                                                                                         - Quantidade de economias rurais residenciais factíveis com
+                                 Cobertura domiciliar rural com coleta e                        Não há                                                   tratamento de esgoto (GTE0031)
+Gestão Técnica                                                                                                       [(GTE0019 + GTE0021 + GTE0031 +
+                 Cobertura       tratamento de esgoto                    IES0018   Cobertura    correspondência no                                       - Domicílios atendidos com solução alternativa por fossa séptica Não há correspondência no SNIS.     Indicador futuro
+de Esgoto                                                                                                            OGM5124) / OGM4005] x 100
+                                                                                                SNIS.                                                    na área rural (OGM5124)
+                                                                                                                                                         - Quantidade de domicílios rurais existente no município
+                                                                                                                                                         (OGM4005)
+                                                                                                                                                         Observações: i) para o SINISA as economias residenciais
+                                                                                                                                                         correspondem aos domicílios atendidos; ii) GTE0031 é informação
+                                                                                                                                                         que ainda será criada pelo SINISA.
+                                                                                                                                                         - Extensão da rede pública de esgotamento sanitário (GTE1001)
+                                                                                                                                                         - Extensão da rede pública de esgotamento sanitário no ano
+                                                                                                                                                         anterior (GTE1001_A)
+                                                                                                                     {[(GTE1001 + GTE1001_A) / 2] /      - Quantidade de ligações ativas de esgoto (GTE0003)
+Gestão Técnica   Estruturais e                                                                                                                                                                                           IN021 - Extensão da Rede de Esgoto
+                                 Extensão de rede de esgoto por ligação IES1001    Ligação      m/ligação            [(GTE0003 + GTE0003_A + GTA0004 +   - Quantidade de ligações ativas de esgoto no ano anterior                                            Ano 01
+de Esgoto        operacionais                                                                                                                                                                                            por Ligação
+                                                                                                                     GTA0004_A) / 2]} x 1.000            (GTE0003_A)
+                                                                                                                                                         - Quantidade de ligações inativas de esgoto (GTE0004)
+                                                                                                                                                         - Quantidade de ligações inativas de esgoto no ano anterior
+                                                                                                                                                         (GTE0004_A)
+
+
+                                                                                                                                                         - Quantidade de economias urbanas ativas de esgoto (GTE0006)
+                                                                                                                                                         - Quantidade de economias urbanas ativas de esgoto no ano
+                                                                                                                                                         anterior (GTE0006_A)
+                                                                                                                     [(GTE0006 + GTE0006_A +GTE0016 +    - Quantidade de economias rurais ativas de esgoto (GTE0016)
+Gestão Técnica   Estruturais e   Densidade de economias de esgoto
+                                                                       IES1002     Ligação      econ./ligação        GTE0016_A) / 2] / [(GTE0003 +       - Quantidade de economias rurais ativas de esgoto no ano anterior Não há correspondência no SNIS.    Ano 01
+de Esgoto        operacionais    por ligação
+                                                                                                                     GTE0003_A) / 2]                     (GTE0016_A)
+                                                                                                                                                         Quantidade de ligações ativas de esgoto (GTE0003)
+                                                                                                                                                         - Quantidade de ligações ativas de esgoto no ano anterior
+                                                                                                                                                         (GTE0003_A)
+                    SECRETARIA NACIONAL DE SANEAMENTO AMBIENTAL/ MINISTÉRIO DAS CIDADES
+                    SISTEMA NACIONAL DE INFORMAÇÕES EM SANEAMENTO BÁSICO - SINISA
+                    INDICADORES DO MÓDULO ESGOTO
+                    24/02/2025
+OBSERVAÇÃO: os indicadores poderão ser calculados em diferentes níveis de agregação, sendo que em alguns deles poderão ser necessários ajustes nas fórmulas de cálculo acordo com a agregação adotada:
+i) no nível individual de cada município, segundo cada prestador de serviços que opera no município;
+ii) no nível agregado de cada município, segundo a soma dos prestadores de serviços que operam no município;
+iii) no nível agregado de cada prestador de serviços, segundo a soma dos municípios por ele operados;
+iv) no nível agregado de cada prestador de serviços, segundo a soma água e esgotos dos municípios por ele operados;
+v) no nível agregado de Estado, Macrorregião e País.
+
+                   GRUPO DO                                                        PALAVRA-                                                                                                                          INDICADOR CORRESPONDENTE                  ANO DE
+ FÓRMULÁRIO                            NOME DO INDICADOR               CÓDIGO                     UNIDADE            FÓRMULA DE CÁLCULO                                      INFORMAÇÕES
+                  INDICADOR                                                         CHAVE                                                                                                                                 OU SIMILAR NO SNIS               IMPLEMENTAÇÃO
+
+
+                                                                                                                                                   - Quantidade de economias urbanas residenciais ativas de esgoto
+                                                                                                                                                   (GTE0008)
+                                                                                                                                                   - Quantidade de economias urbanas residenciais ativas de esgoto
+                                                                                                                                                   no ano anterior (GTE0008_A)
+                                                                                                                                                   - Quantidade de economias rurais residenciais ativas de esgoto
+                                                                                                                {[(GTE0008 + GTE0008_A + GTA0018 + (GTA0018)
+Gestão Técnica   Estruturais e   Incidência das economias residenciais                                          GTA0018_A) / 2] / [(GTE0006 +      - Quantidade de economias rurais residenciais ativas de esgoto no
+                                                                       IES1003   Economias    Percentual                                                                                                             Não há correspondência no SNIS.      Indicador futuro
+de Esgoto        operacionais    ativas com coleta de esgoto                                                    GTE0006_A + GTA0016 + GTA0016_A) / ano anterior (GTA0018_A)
+                                                                                                                2]} x 100                          - Quantidade de economias urbanas ativas de esgoto (GTE0006)
+                                                                                                                                                   - Quantidade de economias urbanas ativas de esgoto no ano
+                                                                                                                                                   anterior (GTE0006_A)
+                                                                                                                                                   - Quantidade de economias rurais ativas de esgoto (GTA0016)
+                                                                                                                                                   - Quantidade de economias rurais ativas de esgoto no ano anterior
+                                                                                                                                                   (GTA0016_A)
+
+                                                                                                                                                   - Quantidade de economias urbanas residenciais ativas com
+                                                                                                                                                   tratamento de esgoto (GTE0009)
+                                                                                                                                                   - Quantidade de economias urbanas residenciais ativas com
+                                                                                                                                                   tratamento de esgoto no ano anterior (GTE0009_A)
+                                                                                                                                                   - Quantidade de economias rurais residenciais ativas com
+                                                                                                                                                   tratamento de esgoto (GTA0019)
+                                                                                                                {[(GTE0009 + GTE0009_A + GTA0019 + - Quantidade de economias rurais residenciais ativas com
+Gestão Técnica   Estruturais e   Incidência das economias residenciais                                          GTA0019_A) / 2] / [(GTE0007 +      tratamento de esgoto no ano anterior (GTA0019_A)
+                                                                       IES1004   Economias    Percentual                                                                                                            Não há correspondência no SNIS.       Indicador futuro
+de Esgoto        operacionais    ativas com tratamento de esgoto                                                GTE0007_A + GTA0017 + GTA0017_A) / - Quantidade de economias urbanas ativas com tratamento de
+                                                                                                                2]} x 100                          esgoto (GTE0007)
+                                                                                                                                                   - Quantidade de economias urbanas ativas com tratamento de
+                                                                                                                                                   esgoto no ano anterior (GTE0007_A)
+                                                                                                                                                   - Quantidade de economias rurais ativascom tratamento de
+                                                                                                                                                   esgoto (GTA0017)
+                                                                                                                                                   - Quantidade de economias rurais ativas com tratamento de
+                                                                                                                                                   esgoto no ano anterior (GTA0017_A)
+Gestão Técnica   Estruturais e   Utilização da capacidade potencial              Capacidade                     [(∑GTE2119 x 1000 x 1000) /            - Volume de esgoto tratado na ETE (GTE2119)
+                                                                      IES1005                 Percentual                                                                                                            Não há correspondência no SNIS.       Indicador futuro
+de Esgoto        operacionais    das unidades de tratamento de esgoto            potencial                      (∑GTE2112 x 365 x 24 x 60 x 60)] x 100 - Capacidade potencial da ETE (GTE2112)
+
+                                                                                                                                                      - Volume de esgoto coletado originado em economias
+                                                                                                                                                      micromedidas de água (GTE1004)
+Gestão Técnica   Estruturais e   Incidência da coleta de esgoto em
+                                                                      IES2001    Coleta       Percentual        (GTE1004 / GTE1002) x 100             - Volume total de esgoto coletado (GTE1002)                   Não há correspondência no SNIS.       Indicador futuro
+de Esgoto        operacionais    economias micromedidas de água
+                                                                                                                                                      Observação: GTE1004 é informação que ainda será criada pelo
+                                                                                                                                                      SINISA.
+Gestão Técnica   Estruturais e   Esgoto coletado referido à água                                                                                      - Volume total de esgoto coletado (GTE1002)
+                                                                      IES2002    Coleta       Percentual        (GTE1002 / GTA1211) x 100                                                                           IN015 - Índicie de Coleta de Esgoto   Ano 01
+de Esgoto        operacionais    consumida                                                                                                            - Volume de água consumido (GTA1211)
+                    SECRETARIA NACIONAL DE SANEAMENTO AMBIENTAL/ MINISTÉRIO DAS CIDADES
+                    SISTEMA NACIONAL DE INFORMAÇÕES EM SANEAMENTO BÁSICO - SINISA
+                    INDICADORES DO MÓDULO ESGOTO
+                    24/02/2025
+OBSERVAÇÃO: os indicadores poderão ser calculados em diferentes níveis de agregação, sendo que em alguns deles poderão ser necessários ajustes nas fórmulas de cálculo acordo com a agregação adotada:
+i) no nível individual de cada município, segundo cada prestador de serviços que opera no município;
+ii) no nível agregado de cada município, segundo a soma dos prestadores de serviços que operam no município;
+iii) no nível agregado de cada prestador de serviços, segundo a soma dos municípios por ele operados;
+iv) no nível agregado de cada prestador de serviços, segundo a soma água e esgotos dos municípios por ele operados;
+v) no nível agregado de Estado, Macrorregião e País.
+
+                   GRUPO DO                                                        PALAVRA-                                                                                                                                INDICADOR CORRESPONDENTE                   ANO DE
+ FÓRMULÁRIO                             NOME DO INDICADOR              CÓDIGO                           UNIDADE             FÓRMULA DE CÁLCULO                                    INFORMAÇÕES
+                  INDICADOR                                                         CHAVE                                                                                                                                       OU SIMILAR NO SNIS                IMPLEMENTAÇÃO
+                                                                                                                                                           - Volume total de esgoto tratado (GTE1014)
+                                                                                                                                                           - Volume total de esgoto bruto exportado para tratamento
+Gestão Técnica   Estruturais e    Esgoto tratado referido à água                                                       [(GTE1014 + GTE1013) / GTA1211] x   (GTE1013)                                                       IN046 - Índice de Esgoto Tratado
+                                                                      IES2003    Tratamento         Percentual                                                                                                                                                   Ano 01
+de Esgoto        operacionais     consumida                                                                            100                                 - Volume de água consumido (GTA1211)                            Refereido à Água Consumida
+
+
+                                                                                                                                                           - Volume total de esgoto tratado (GTE1014)
+                                                                                                                                                           - Volume total de esgoto bruto importado para tratamento
+                                                                                                                                                           (GTE1015)
+Gestão Técnica   Estruturais e    Esgoto tratado referido ao esgoto                                                    [(GTE1014 + GTE1015 + GTE1013) /
+                                                                      IES2004    Tratamento         Percentual                                             - Volume total de esgoto bruto exportado para tratamento        IN016 - Índice de Tratamento de Esgoto Ano 01
+de Esgoto        operacionais     coletado                                                                             (GTE1002 + GTE1009)] x 100
+                                                                                                                                                           (GTE1013)
+                                                                                                                                                           - Volume total de esgoto coletado (GTE1002)
+                                                                                                                                                           - Volume total de esgoto bruto importado (GTE1009)
+                                                                                                                                                           - Consumo total de energia elétrica no serviço de esgotamento   IN059 - Índice de Consumo de Energia
+Gestão Técnica   Estruturais e    Consumo médio de energia elétrica no
+                                                                       IES2005   Energia elétrica   KWh/m³             GTE1016 / GTE1002                   sanitário (GTE1016)                                             Elétrica em Sistemas de Esgotamento Ano 01
+de Esgoto        operacionais     serviço de esgotamento sanitário
+                                                                                                                                                           - Volume total de esgoto coletado (GTE1002)                     Sanitário
+                                                                                                                                                           - DQO média afluente da ETE (GTE2113)
+Gestão Técnica                                                                                                         [(GTE2113 - GTE2114) / GTE2113] x
+                 Infraestrutura   Remoção média de DQO na ETE         IES2101    ETE                Percentual                                             - DQO média efluente da ETE (GTE2114)                           Não há correspondência no SNIS.       Indicador futuro
+de Esgoto                                                                                                              100
+                                                                                                                                                           Observação: indicador aplicável à cada ETE individualmente.
+                                                                                                                                                           - DBO média afluente da ETE (GTE2115)
+Gestão Técnica                                                                                                         [(GTE2115 - GTE2116) / GTE2115] x
+                 Infraestrutura   Remoção média de DBO na ETE         IES2102    ETE                Percentual                                             - DBO média efluente da ETE (GTE2116)                           Não há correspondência no SNIS.       Indicador futuro
+de Esgoto                                                                                                              100
+                                                                                                                                                           Observação: indicador aplicável à cada ETE individualmente.
+                                                                                 Coliformes                                                                - CT médio afluente da ETE (GTE2117)
+Gestão Técnica                    Remoção média de coliformes                                                          [(GTE2117 - GTE2118) / GTE2117] x
+                 Qualidade                                            IES2103    termotolerantes Percentual                                                - CT médio efluente da ETE (GTE2118)                            Não há correspondência no SNIS.       Indicador futuro
+de Esgoto                         termotolerantes (CT) na ETE                                                          100
+                                                                                 (CT)                                                                      Observação: indicador aplicável à cada ETE individualmente.
+
+Gestão Técnica                    Extravasamentos de esgoto reparados                                                                                      - Quantidade de extravasamentos de esgoto reparados (GTE3002) IN082 - Extravasamentos de Esgotos
+                 Qualidade                                            IES3001    Extravasamento extravasamentos/km GTE3002 / GTE1001                                                                                                                             Ano 01
+de Esgoto                         por extensão de rede                                                                                                     - Extensão da rede pública de esgotamento sanitário (GTE1001) por Extensão de Rede
+
+
+
+Gestão Técnica                    Tempo médio para reparo de                                                                                               - Tempo total de reparos de extravasamentos de esgoto (GTE3004) IN077 - Duração Média dos Reparos de
+                 Qualidade                                            IES3002    Extravasamento horas/reparo           GTE3004 / GTE3002                                                                                                                        Ano 01
+de Esgoto                         extravasamentos de esgoto                                                                                                - Quantidade de extravasamentos de esgoto reparados (GTE3002) Extravasamentos de Esgotos
+
+
+                                                                                                                                                           - Quantidade de extravasamentos de esgoto reparados (GTE3002)
+Gestão Técnica                    Extravasamentos de esgoto reparados                               extravasamentos/rec
+                 Qualidade                                            IES3003    Extravasamento                         GTE3002 / GTE3001                  - Quantidade de reclamações de extravasamentos de esgoto      Não há correspondência no SNIS.         Ano 01
+de Esgoto                         por reclamação                                                    lamação
+                                                                                                                                                           (GTE3001)
+
+                                                                                                                                                           - Quantidade de amostras analisadas para aferição da DQO com
+                                  Incidência de análises de DQO com
+Gestão Técnica                                                                                                                                             resultado fora do padrão nas ETEs (GTE3103)
+                 Qualidade        resultado fora do padrão no         IES3004    DQO                Percentual         (GTE3103) / GTE3102) x 100                                                                          Não há correspondência no SNIS.       Indicador futuro
+de Esgoto                                                                                                                                                  - Quantidade de amostras analisadas para aferição da DQO
+                                  tratamento de esgoto
+                                                                                                                                                           remanescente nas ETEs (GTE3102)
+                                                                                                                                                           - Quantidade de amostras analisadas para aferição da DBO com
+                                  Incidência de análises de DBO com
+Gestão Técnica                                                                                                                                             resultado fora do padrão nas ETEs (GTE3105)
+                 Qualidade        resultado fora do padrão no         IES3005    DBO                Percentual         (GTE3105 / GTE3104) x 100                                                                           Não há correspondência no SNIS.       Indicador futuro
+de Esgoto                                                                                                                                                  - Quantidade de amostras analisadas para aferição da DBO
+                                  tratamento de esgoto
+                                                                                                                                                           remanescente nas ETEs (GTE3104)
+                    SECRETARIA NACIONAL DE SANEAMENTO AMBIENTAL/ MINISTÉRIO DAS CIDADES
+                    SISTEMA NACIONAL DE INFORMAÇÕES EM SANEAMENTO BÁSICO - SINISA
+                    INDICADORES DO MÓDULO ESGOTO
+                    24/02/2025
+OBSERVAÇÃO: os indicadores poderão ser calculados em diferentes níveis de agregação, sendo que em alguns deles poderão ser necessários ajustes nas fórmulas de cálculo acordo com a agregação adotada:
+i) no nível individual de cada município, segundo cada prestador de serviços que opera no município;
+ii) no nível agregado de cada município, segundo a soma dos prestadores de serviços que operam no município;
+iii) no nível agregado de cada prestador de serviços, segundo a soma dos municípios por ele operados;
+iv) no nível agregado de cada prestador de serviços, segundo a soma água e esgotos dos municípios por ele operados;
+v) no nível agregado de Estado, Macrorregião e País.
+
+                     GRUPO DO                                                            PALAVRA-                                                                                                                                         INDICADOR CORRESPONDENTE                    ANO DE
+ FÓRMULÁRIO                                NOME DO INDICADOR                 CÓDIGO                           UNIDADE            FÓRMULA DE CÁLCULO                                          INFORMAÇÕES
+                    INDICADOR                                                             CHAVE                                                                                                                                                OU SIMILAR NO SNIS                 IMPLEMENTAÇÃO
+                                    Incidência de análises de coliformes                                                                                            - Quantidade de amostras analisadas para aferição de CT com
+                                                                                       Coliformes
+Gestão Técnica                      termotolerantes (CT) com resultado                                                                                              resultado fora do padrão nas ETEs (GTE3107)
+                   Qualidade                                               IES3006     termotolerantes Percentual           (GTE3107 / GTE3106) x 100                                                                                     Não há correspondência no SNIS.        Indicador futuro
+de Esgoto                           fora do padrão no tratamento de                                                                                                 - Quantidade de amostras analisadas para aferição de CT
+                                                                                       (CT)
+                                    esgoto                                                                                                                          remanescentes nas ETEs (GTE3106)
+                                                                                                                                                                    - Quantidade de ligações ativas de esgoto (GTE0003)
+                                                                                                                                                                    - Quantidade de ligações ativas de esgoto no ano anterior
+Gestão                              Produtividade do pessoal total no                                                                                               (GTE0003_A)
+                   Administrativo e                                                                                         [(GTE0003 + GTE0003_A) / 2] /                                                                                 IN102 - Índice de Produtividade de
+Administrativa e                    serviço de esgotamento sanitário       IFE0001     Pessoal         ligações/empregado                                           - Quantidade total de pessoal do serviço de esgotamento sanitário                                            Ano 01
+                   Financeiro                                                                                               [(GFI2147 +GFI2147_A) / 2]                                                                                    Pessoal Total
+Financeira                                                                                                                                                          (GFI2147)
+                                                                                                                                                                    - Quantidade total de pessoal do serviço de esgotamento sanitário
+                                                                                                                                                                    no ano anterior (GFI2147_A)
+                                                                                                                                                                    - Quantidade de pessoal próprio do serviço de esgotamento
+                                                                                                                                                                    sanitário (GFI2145)
+                                                                                                                                                                    - Quantidade de pessoal próprio do serviço de esgotamento
+Gestão
+                   Administrativo e Participação do pessoal próprio no                                                      {[(GFI2145 + GFI2145_A)/2] /            sanitário no ano anterior (GFI2145_A)
+Administrativa e                                                           IFE0002     Pessoal         percentual                                                                                                                         Não há correspondência no SNIS.        Ano 01
+                   Financeiro       serviço de esgotamento sanitário                                                        [(GFI2147 + GFI2147_A)/2]} X 100        - Quantidade total de pessoal do serviço de esgotamento sanitário
+Financeira
+                                                                                                                                                                    (GFI2147)
+                                                                                                                                                                    - Quantidade total de pessoal do serviço de esgotamento sanitário
+                                                                                                                                                                    no ano anterior (GFI2147_A)
+Gestão                                                                                                                                                              - Receita operacional direta de usuários de esgoto (GFI1101)
+                   Administrativo e Receita operacional direta média de                                                     GFI1101 / [(GTE1006 - GTE1009) x
+Administrativa e                                                           IFE1001     Receita média   R$/m³                                                        - Volume total de esgoto faturado (GTE1006)                           IN0005 - Tarifa média de água          Ano 01
+                   Financeiro       usuários de esgoto                                                                      1.000]
+Financeira                                                                                                                                                          - Volume total de esgoto bruto importado (GTE1009)
+                                                                                                                                                                    ANO 01:
+                                                                                                                                                                    - Receita operacional direta total de esgoto (GFI1105)
+                                                                                                                                                                    - Volume total de esgoto faturado (GTE1006)
+                                                                                                                            ANO 01:
+                                                                                                                             GFI1105 / (GTE1006 x 1000)
+Gestão                                                                                                                                                              ANO 02:
+                   Administrativo e Receita operacional direta total média
+Administrativa e                                                           IFE1002     Receita média   R$/m³                                                        - Receita operacional direta total de esgoto (GFI1105)                IN0006 - Tarifa média de esgoto        Ano 01
+                   Financeiro       de esgoto                                                                               ANO 02:
+Financeira                                                                                                                                                          - Volume total de esgoto faturado (GTE1006)
+                                                                                                                            GFI1105 / [(GTE1006 - GTE1020) x
+                                                                                                                                                                    - Volume total de esgoto bruto importado isento de faturamento
+                                                                                                                            1000]
+                                                                                                                                                                    (GTE1020)
+                                                                                                                                                                    Observação: GTE1020 é informação que ainda será criada pelo
+                                                                                                                                                                    SINISA.
+Gestão                              Participação da receita operacional                                                                                                                                                                   IN042 - Participação da Receita
+                   Administrativo e                                                                                                                                 - Receita operacional indireta de esgoto (GFI1104)
+Administrativa e                    indireta na receita operacional total de IFE1003   Receita         Percentual           (GFI1104 / GFI1105) x 100                                                                                     Operacional Indireta na Receita        Ano 01
+                   Financeiro                                                                                                                                       - Receita operacional total (direta + indireta) de esgoto (GFI1105)
+Financeira                          esgoto                                                                                                                                                                                                Operacional Total
+Gestão
+                   Administrativo e Evasão de receitas do serviço de                   Receita,                                                                     - Receita operacional total (direta + indireta) de esgoto (GFI1105)
+Administrativa e                                                           IFE1004                     Percentual           [(GFI1105 - GFI1106) / GFI1105] x 100                                                                         IN029 - Índice de Evasão de Receitas   Ano 01
+                   Financeiro       esgoto                                             Arrecadação                                                                  - Arrecadação de receitas total de esgoto (GFI1106)
+Financeira
+Gestão                                                                                                                                                                                                                                    IN054 - Dias de Faturamento
+                   Administrativo e Dias de faturamento comprometidos                  Receita, Contas                                                              - Contas a receber total de esgoto (GFI1107)
+Administrativa e                                                           IFE1005                     dias                 (GFI1107 / GFI1105) x 360                                                                                     Comprometidos com Contas a             Ano 01
+                   Financeiro       com contas a receber de esgoto                     a receber                                                                    - Receita operacional total (direta + indireta) de esgoto (GFI1105)
+Financeira                                                                                                                                                                                                                                Receber
+                    SECRETARIA NACIONAL DE SANEAMENTO AMBIENTAL/ MINISTÉRIO DAS CIDADES
+                    SISTEMA NACIONAL DE INFORMAÇÕES EM SANEAMENTO BÁSICO - SINISA
+                    INDICADORES DO MÓDULO ESGOTO
+                    24/02/2025
+OBSERVAÇÃO: os indicadores poderão ser calculados em diferentes níveis de agregação, sendo que em alguns deles poderão ser necessários ajustes nas fórmulas de cálculo acordo com a agregação adotada:
+i) no nível individual de cada município, segundo cada prestador de serviços que opera no município;
+ii) no nível agregado de cada município, segundo a soma dos prestadores de serviços que operam no município;
+iii) no nível agregado de cada prestador de serviços, segundo a soma dos municípios por ele operados;
+iv) no nível agregado de cada prestador de serviços, segundo a soma água e esgotos dos municípios por ele operados;
+v) no nível agregado de Estado, Macrorregião e País.
+
+                     GRUPO DO                                                          PALAVRA-                                                                                                                                     INDICADOR CORRESPONDENTE                   ANO DE
+ FÓRMULÁRIO                               NOME DO INDICADOR                 CÓDIGO                       UNIDADE             FÓRMULA DE CÁLCULO                                        INFORMAÇÕES
+                    INDICADOR                                                           CHAVE                                                                                                                                            OU SIMILAR NO SNIS                IMPLEMENTAÇÃO
+
+Gestão                                                                                                                                                        - Receita operacional total (direta + indireta) de esgoto (GFI1105)
+                   Administrativo e Desempenho financeiro do serviço de              Receita,                                                                                                                                       IN012 - Indicador de desempenho
+Administrativa e                                                           IFE2001                   Percentual         (GFI1105 / GFI2120]x 100              - Despesas totais com o serviço (DTS) de esgotamento sanitário                                              Ano 01
+                   Financeiro       esgotamento sanitário                            Despesas Totais                                                                                                                                financeiro
+Financeira                                                                                                                                                    (GFI2120)
+
+Gestão                                                                                                                                                        - Despesas totais com o serviço (DTS) de esgotamento sanitário
+                   Administrativo e Despesa total média de esgoto                                                                                                                                                                   IN003 - Despesa total com os serviços
+Administrativa e                                                           IFE2002   Despesa média   R$/m³              GFI2120 / (GTE1006 x 1000)            (GFI2120)                                                                                                   Ano 01
+                   Financeiro       incluindo tributos                                                                                                                                                                              por m3 faturado
+Financeira                                                                                                                                                    - Volume total de esgoto faturado (GTE1006)
+                                                                                                                                                              - Despesas totais com o serviço (DTS) de esgotamento sanitário
+                                                                                                                                                              (GFI2120)
+Gestão                                                                                                                                                        - Despesas fiscais ou tributárias computadas na DEX do serviço
+                   Administrativo e Despesa total média de esgoto não                                                   (GFI2120 - GFI2106 - GFI2117) /
+Administrativa e                                                           IFE2003   Despesa média   R$/m³                                                    de esgotamento sanitário (GFI2106)                                    Não há correspondência no SNIS.       Ano 01
+                   Financeiro       incluindo tributos                                                                  (GTE1006 x 1000)
+Financeira                                                                                                                                                    - Despesas fiscais ou tributárias não computadas na DEX do
+                                                                                                                                                              serviço de esgotamento sanitário (GFI2117)
+                                                                                                                                                              - Volume total de esgoto faturado (GTE1006)
+Gestão                                                                                                                                                        - Total de despesas de exploração (DEX) do serviço de
+                   Administrativo e Despesa de exploração mé                                                                                                                                                                        IN026 - Despesa de exploração por m3
+Administrativa e                                                           IFE2004   Despesa média   R$/m³              GFI2108 / (GTE1006 x 1000)            esgotamento sanitário (GFI2108)                                                                            Ano 01
+                   Financeiro       dia de esgoto                                                                                                                                                                                   faturado
+Financeira                                                                                                                                                    - Volume total de esgoto faturado (GTE1006)
+
+                                                                                                                                                              - Total de despesas de exploração (DEX) do serviço de
+                                                                                                                                                              esgotamento sanitário (GFI21080)
+                                                                                                                                                              - Quantidade de economias urbanas ativas de esgoto (GTE0006)
+Gestão
+                   Administrativo e Despesa de exploração média de                                                      GFI2108 / [(GTE0006 + GTE0016 +       - Quantidade de economias rurais ativas de esgoto (GTE0016)       IN027 - Despesa de exploração por
+Administrativa e                                                           IFE2005   Despesa média   R$/economia/ano                                                                                                                                                      Ano 01
+                   Financeiro       esgoto por economia ativa                                                           GTE0006_A + GTE0016_A)/2]             - Quantidade de economias urbanas ativas de esgoto no ano         economia
+Financeira
+                                                                                                                                                              anterior (GTE0006_A)
+                                                                                                                                                              - Quantidade de economias rurais ativas de esgoto no ano anterior
+                                                                                                                                                              (GTE0016_A)
+
+                                                                                                                                                              - Despesa com pessoal próprio do serviço de esgotamento
+                                                                                                                                                              sanitário (GFI2101)
+Gestão
+                   Administrativo e Despesa média com pessoal próprio                                                                                         - Quantidade de pessoal próprio do serviço de esgotamento             IN008 - Despesa Média Anual por
+Administrativa e                                                           IFE2006   Despesa média   R$/empregado/ano   GFI2101 / [(GFI2145 + GFI2145_A) / 2]                                                                                                             Ano 01
+                   Financeiro       do serviço de esgotamento sanitário                                                                                       sanitário (GFI2145)                                                   Empregado
+Financeira
+                                                                                                                                                              - Quantidade de pessoal próprio do serviço de esgotamento
+                                                                                                                                                              sanitário (GFI2145_A)
+                                                                                                                                                              - Despesa com energia elétrica do serviço de esgotamento
+Gestão                                                                                                                                                                                                                              IN060 - Índice de Despesa por
+                   Administrativo e Despesa média de energia elétrica do                                                                                      sanitário (GFI2104)
+Administrativa e                                                           IFE2007   Despesa média   R$/KWh             GFI2104 / (GTE1016 x 1000)                                                                                  Consumo de Energia Elétrica nos       Ano 01
+                   Financeiro       serviço de esgotamento sanitário                                                                                          - Consumo total de energia elétrica no serviço de esgotamento
+Financeira                                                                                                                                                                                                                          Sistemas de Água e Esgotos
+                                                                                                                                                              sanitário (GTE1016)
+                                                                                                                                                              - Despesa com pessoal próprio do serviço de esgotamento
+Gestão                              Incidência da despesa de pessoal                 Pessoal,                                                                                                                                       IN035 - Participação da Despesa com
+                   Administrativo e                                                                                                                           sanitário (GFI2101)
+Administrativa e                    próprio nas despesas de exploração de IFE2008    Despesas de     Percentual         (GFI2101 / GFI2108) x 100                                                                                   Pessoal Próprio nas Despesas de       Ano 01
+                   Financeiro                                                                                                                                 - Total de despesas de exploração (DEX) do serviço de
+Financeira                          esgoto                                           exploração                                                                                                                                     Exploração
+                                                                                                                                                              esgotamento sanitário (GFI2108)
+                    SECRETARIA NACIONAL DE SANEAMENTO AMBIENTAL/ MINISTÉRIO DAS CIDADES
+                    SISTEMA NACIONAL DE INFORMAÇÕES EM SANEAMENTO BÁSICO - SINISA
+                    INDICADORES DO MÓDULO ESGOTO
+                    24/02/2025
+OBSERVAÇÃO: os indicadores poderão ser calculados em diferentes níveis de agregação, sendo que em alguns deles poderão ser necessários ajustes nas fórmulas de cálculo acordo com a agregação adotada:
+i) no nível individual de cada município, segundo cada prestador de serviços que opera no município;
+ii) no nível agregado de cada município, segundo a soma dos prestadores de serviços que operam no município;
+iii) no nível agregado de cada prestador de serviços, segundo a soma dos municípios por ele operados;
+iv) no nível agregado de cada prestador de serviços, segundo a soma água e esgotos dos municípios por ele operados;
+v) no nível agregado de Estado, Macrorregião e País.
+
+                     GRUPO DO                                                          PALAVRA-                                                                                                                                 INDICADOR CORRESPONDENTE                    ANO DE
+ FÓRMULÁRIO                                NOME DO INDICADOR               CÓDIGO                          UNIDADE        FÓRMULA DE CÁLCULO                                        INFORMAÇÕES
+                    INDICADOR                                                           CHAVE                                                                                                                                        OU SIMILAR NO SNIS                 IMPLEMENTAÇÃO
+                                                                                                                                                           - Despesa com pessoal próprio do serviço de esgotamento
+                                                                                                                                                           sanitário (GFI2101)
+Gestão                                                                               Pessoal,                                                                                                                                  IN036 - Participação da Despesa com
+                   Administrativo e Incidência da despesa de pessoal total                                                                                 - Despesa com pessoal terceirizado do serviço de esgotamento
+Administrativa e                                                           IFE2009   Despesas de      Percentual     [(GFI2101 + GFI2102) / GFI2108] x 100                                                                     Pessoal Total (Equivalente) nas         Ano 01
+                   Financeiro       nas despesas de exploração de esgoto                                                                                   sanitário (GFI2102)
+Financeira                                                                           exploração                                                                                                                                Despesas de Exploração
+                                                                                                                                                           - Total de despesas de exploração (DEX) do serviço de
+                                                                                                                                                           esgotamento sanitário (GFI2108)
+                                                                                                                                                           - Despesa com energia elétrica do serviço de esgotamento
+Gestão                              Incidência da despesa de energia                 Energia elétrica,                                                                                                                         IN037 - Participação da despesa com
+                   Administrativo e                                                                                                                        sanitário (GFI2104)
+Administrativa e                    elétrica nas despesas de exploração   IFE2010    Despesas de       Percentual    (GFI2104 / GFI2108) x 100                                                                                 energia elétrica nas despesas de        Ano 01
+                   Financeiro                                                                                                                              - Total de despesas de exploração (DEX) do serviço de
+Financeira                          de esgoto                                        exploração                                                                                                                                exploração
+                                                                                                                                                           esgotamento sanitário (GFI2108)
+Gestão                                                                                                                                                     - Total de despesas de exploração (DEX) do serviço de
+                   Administrativo e Margem da despesa de exploração de                                                                                                                                                         IN030 - Margem da Despesa de
+Administrativa e                                                          IFE2011    Margem, DEX      Percentual     (GFI2108 / GFI1103) x 100             esgotamento sanitário (GFI2108)                                                                             Ano 01
+                   Financeiro       esgoto                                                                                                                                                                                     Exploração
+Financeira                                                                                                                                                 - Receita operacional direta total de esgoto (GFI1103)
+Gestão                              Margem da despesa com pessoal                                                                                          - Despesa com pessoal próprio do serviço de esgotamento
+                   Administrativo e                                                  Margem,                                                                                                                                   IN031 - Margem da Despesa com
+Administrativa e                    próprio do serviço de esgotamento     IFE2012                    Percentual      (GFI2101 / GFI1103) x 100             sanitário (GFI2101)                                                                                         Ano 01
+                   Financeiro                                                        Pessoal próprio                                                                                                                           Pessoal Próprio
+Financeira                          sanitário                                                                                                              - Receita operacional direta total de esgoto (GFI1103)
+                                                                                                                                                           - Despesa com pessoal próprio do serviço de esgotamento
+Gestão                                                                                                                                                     sanitário (GFI2101)
+                   Administrativo e Margem da despesa com pessoal total              Margem,                                                                                                                                   IN032- Margem da Despesa com
+Administrativa e                                                        IFE2013                       Percentual     [(GFI2101 + GFI2102) / GFI1103] x 100 - Despesa com pessoal terceirizado do serviço de esgotamento                                                Ano 01
+                   Financeiro       do serviço de esgotamento sanitário              Pessoal total                                                                                                                             Pessoal Total
+Financeira                                                                                                                                                 sanitário (GFI2102)
+                                                                                                                                                           - Receita operacional direta total de esgoto (GFI1103)
+Gestão                                                                                                                                                     (Despesas totais com o serviço da dívida de esgotamento
+                   Administrativo e Margem da despesa com serviço da
+Administrativa e                                                          IFE2014    Margem, Dívida   Percentual     (GFI2112 /GFI1103) x 100              sanitário (GFI2112) / Receita operacional direta total de esgoto    IN033 - Margem da Serviço da Dívida     Ano 01
+                   Financeiro       dívida de esgoto
+Financeira                                                                                                                                                 (GFI1103)) x 100
+
+Gestão                                                                               Margem,                                                                - Despesas com depreciação e amortização do ativo intangível do
+                   Administrativo e Margem da despesa com depreciação
+Administrativa e                                                      IFE2015        Depreciação,     Percentual     (GFI2113 + GFI2114 / GFI1103) x 100    serviço de esgotamento sanitário (GFI2113 + GFI2114)            Não há correspondência no SNIS.            Indicador futuro
+                   Financeiro       e amortização de esgoto
+Financeira                                                                           Amortização                                                            - Receita operacional direta total de esgoto (GFI1103)
+                                                                                                                                                            - Arrecadação de receitas total de esgoto (GFI1106)
+                                                                                                                                                            - Total de despesas de exploração (DEX) do serviço de
+                                                                                                                                                            esgotamento sanitário (GFI2108)
+                                                                                                                                                            - Despesas com juros e encargos do serviço da dívida, exceto
+Gestão
+                   Administrativo e Suficiência de caixa do serviço de               Arrecadação,                    [GFI1106 / (GFI2108 + GFI2109 +        variações monetária e cambial do serviço de esgotamento
+Administrativa e                                                          IFE2016                     Percentual                                                                                                              IN101 - Índice de suficiência de caixa   Ano 01
+                   Financeiro       esgotamento sanitário                            Dívida                          GFI2111 + GFI2117)] x 100              sanitário (GFI2109)
+Financeira
+                                                                                                                                                            - Despesas com amortizações do serviço da dívida de
+                                                                                                                                                            esgotamento sanitário (GFI2111)
+                                                                                                                                                            - Despesas fiscais ou tributárias não computadas na DEX do
+                                                                                                                                                            serviço de esgotamento sanitário (GFI2117)
+                                                                                                                                                            - Ativo circulante (GFI3002)
+                                                                                                                                                            - Passivo circulante (GFI3004)
+Gestão                                                                                                                                                      Observações: i) indicador de balanço é calculado no nível
+Administrativa e   Balanço          Liquidez corrente                     IFB3001    Liquidez         -              GFI3002 / GFI3004                      agregado de cada prestador de serviços de direito privado e não é IN061 - Liquidez corrente                Ano 01
+Financeira                                                                                                                                                  calculado no nível individual de cada município; ii) quando o
+                                                                                                                                                            prestador atende com água e esgotos, o indicador é calculado
+                                                                                                                                                            para os dois serviços conjuntamente.
+                    SECRETARIA NACIONAL DE SANEAMENTO AMBIENTAL/ MINISTÉRIO DAS CIDADES
+                    SISTEMA NACIONAL DE INFORMAÇÕES EM SANEAMENTO BÁSICO - SINISA
+                    INDICADORES DO MÓDULO ESGOTO
+                    24/02/2025
+OBSERVAÇÃO: os indicadores poderão ser calculados em diferentes níveis de agregação, sendo que em alguns deles poderão ser necessários ajustes nas fórmulas de cálculo acordo com a agregação adotada:
+i) no nível individual de cada município, segundo cada prestador de serviços que opera no município;
+ii) no nível agregado de cada município, segundo a soma dos prestadores de serviços que operam no município;
+iii) no nível agregado de cada prestador de serviços, segundo a soma dos municípios por ele operados;
+iv) no nível agregado de cada prestador de serviços, segundo a soma água e esgotos dos municípios por ele operados;
+v) no nível agregado de Estado, Macrorregião e País.
+
+                     GRUPO DO                                                    PALAVRA-                                                                                                                              INDICADOR CORRESPONDENTE              ANO DE
+ FÓRMULÁRIO                           NOME DO INDICADOR               CÓDIGO                       UNIDADE           FÓRMULA DE CÁLCULO                                    INFORMAÇÕES
+                    INDICADOR                                                     CHAVE                                                                                                                                     OU SIMILAR NO SNIS           IMPLEMENTAÇÃO
+                                                                                                                                                   - Ativo circulante (GFI3002)
+                                                                                                                                                   - Ativo realizável a longo prazo (GFI3003)
+                                                                                                                                                   - Passivo circulante (GFI3004)
+Gestão                                                                                                                                             - Passivo não circulante (GFI3005)
+                                                                                                                (GFI3002 + GFI3003) / (GFI3004 +
+Administrativa e   Balanço      Liquidez geral                       IFB3002   Liquidez        -                                                   Observações: i) indicador de balanço é calculado no nível           IN062 - Liquidez geral           Ano 01
+                                                                                                                GFI3005)
+Financeira                                                                                                                                         agregado de cada prestador de serviços de direito privado e não é
+                                                                                                                                                   calculado no nível individual de cada município; ii) quando o
+                                                                                                                                                   prestador atende com água e esgotos, o indicador é calculado
+                                                                                                                                                   para os dois serviços conjuntamente.
+                                                                                                                                                   - Passivo circulante (GFI3004)
+                                                                                                                                                   - Passivo não circulante (GFI3005)
+                                                                                                                                                   - Ativo total (GFI3001)
+Gestão
+                                                                                                                                                   Observações: i) indicador de balanço é calculado no nível
+Administrativa e   Balanço      Grau de endividamento                IFB3003   Endividamento   -                (GFI3004 + GFI3005) / GFI3001                                                                          IN063 - Grau de endividamento    Ano 01
+                                                                                                                                                   agregado de cada prestador de serviços de direito privado e não é
+Financeira
+                                                                                                                                                   calculado no nível individual de cada município; ii) quando o
+                                                                                                                                                   prestador atende com água e esgotos, o indicador é calculado
+                                                                                                                                                   para os dois serviços conjuntamente.
+                                                                                                                                                   - Resultado operacional com depreciação (GFI3009)
+                                                                                                                                                   - Receita operacional bruta (GFI3007)
+Gestão                                                                                                                                             Observações: i) indicador de balanço é calculado no nível
+                                                                                                                (GFI3009 / GFI3007) x 100                                                                              IN064 - Margem operacional com
+Administrativa e   Balanço      Margem operacional com depreciação IFB3004     Margem          Percentual                                          agregado de cada prestador de serviços de direito privado e não é                                    Ano 01
+                                                                                                                                                                                                                       depreciação
+Financeira                                                                                                                                         calculado no nível individual de cada município; ii) quando o
+                                                                                                                                                   prestador atende com água e esgotos, o indicador é calculado
+                                                                                                                                                   para os dois serviços conjuntamente.
+                                                                                                                                                   - Lucro líquido com depreciação (GFI3011)
+                                                                                                                                                   - Receita operacional líquida (GFI3008)
+Gestão                                                                                                                                             Observações: i) indicador de balanço é calculado no nível
+                                                                                                                                                                                                                       IN065 - Margem líquida com
+Administrativa e   Balanço      Margem líquida com depreciação       IFB3005   Margem          Percentual       (GFI3011 / GFI3008) x 100          agregado de cada prestador de serviços de direito privado e não é                                    Ano 01
+                                                                                                                                                                                                                       depreciação
+Financeira                                                                                                                                         calculado no nível individual de cada município; ii) quando o
+                                                                                                                                                   prestador atende com água e esgotos, o indicador é calculado
+                                                                                                                                                   para os dois serviços conjuntamente.
+                                                                                                                                                   - Resultado operacional sem depreciação (GFI3010)
+                                                                                                                                                   - Receita operacional bruta (GFI3007)
+Gestão                                                                                                                                             Observações: i) indicador de balanço é calculado no nível
+                                Margem operacional sem depreciação                                                                                                                                                     IN068 - Margem operacional sem
+Administrativa e   Balanço                                           IFB3006   Margem          Percentual       (GFI3010 / GFI3007) x 100          agregado de cada prestador de serviços de direito privado e não é                                    Ano 01
+                                                                                                                                                                                                                       depreciação
+Financeira                                                                                                                                         calculado no nível individual de cada município; ii) quando o
+                                                                                                                                                   prestador atende com água e esgotos, o indicador é calculado
+                                                                                                                                                   para os dois serviços conjuntamente.
+                                                                                                                                                   - Lucro líquido sem depreciação (GFI3012)
+                                                                                                                                                   - Receita operacional líquida (GFI3008)
+Gestão                                                                                                                                             Observações: i) indicador de balanço é calculado no nível
+                                                                                                                                                                                                                       IN069 - Margem líquida sem
+Administrativa e   Balanço      Margem líquida sem depreciação       IFB3007   Margem          Percentual       (GFI3012 / GFI3008) x 100          agregado de cada prestador de serviços de direito privado e não é                                    Ano 01
+                                                                                                                                                                                                                       depreciação
+Financeira                                                                                                                                         calculado no nível individual de cada município; ii) quando o
+                                                                                                                                                   prestador atende com água e esgotos, o indicador é calculado
+                                                                                                                                                   para os dois serviços conjuntamente.
+                    SECRETARIA NACIONAL DE SANEAMENTO AMBIENTAL/ MINISTÉRIO DAS CIDADES
+                    SISTEMA NACIONAL DE INFORMAÇÕES EM SANEAMENTO BÁSICO - SINISA
+                    INDICADORES DO MÓDULO ESGOTO
+                    24/02/2025
+OBSERVAÇÃO: os indicadores poderão ser calculados em diferentes níveis de agregação, sendo que em alguns deles poderão ser necessários ajustes nas fórmulas de cálculo acordo com a agregação adotada:
+i) no nível individual de cada município, segundo cada prestador de serviços que opera no município;
+ii) no nível agregado de cada município, segundo a soma dos prestadores de serviços que operam no município;
+iii) no nível agregado de cada prestador de serviços, segundo a soma dos municípios por ele operados;
+iv) no nível agregado de cada prestador de serviços, segundo a soma água e esgotos dos municípios por ele operados;
+v) no nível agregado de Estado, Macrorregião e País.
+
+                     GRUPO DO                                                    PALAVRA-                                                                                                                               INDICADOR CORRESPONDENTE                    ANO DE
+ FÓRMULÁRIO                           NOME DO INDICADOR               CÓDIGO                       UNIDADE           FÓRMULA DE CÁLCULO                                       INFORMAÇÕES
+                    INDICADOR                                                     CHAVE                                                                                                                                      OU SIMILAR NO SNIS                 IMPLEMENTAÇÃO
+                                                                                                                                                      - Lucro líquido com depreciação (GFI3011)
+                                                                                                                                                      - Patrimônio líquido (GFI3006)
+Gestão                                                                                                                                                Observações: i) indicador de balanço é calculado no nível
+                                                                                                                                                                                                                        IN066 - Retorno sobre o patrimônio
+Administrativa e   Balanço      Retorno sobre o patrimônio líquido   IFB3008   Retorno         Percentual       [GFI3011 / (GFI3006 - GFI3011)] x 100 agregado de cada prestador de serviços de direito privado e não é                                        Ano 01
+                                                                                                                                                                                                                        líquido
+Financeira                                                                                                                                            calculado no nível individual de cada município; ii) quando o
+                                                                                                                                                      prestador atende com água e esgotos, o indicador é calculado
+                                                                                                                                                      para os dois serviços conjuntamente.
+                                                                                                                                                      - Passivo circulante (GFI3004)
+                                                                                                                                                      - Passivo não circulante (GFI3005)
+Gestão                                                                                                                                                Observações: i) indicador de balanço é calculado no nível
+Administrativa e   Balanço      Composição das exigibilidades        IFB3009   Exigibilidade   Percentual       [GFI3004 / (GFI3004 + GFI3005)] x 100 agregado de cada prestador de serviços de direito privado e não é IN067 - Composição de exigibilidades   Ano 01
+Financeira                                                                                                                                            calculado no nível individual de cada município; ii) quando o
+                                                                                                                                                      prestador atende com água e esgotos, o indicador é calculado
+                                                                                                                                                      para os dois serviços conjuntamente.
+

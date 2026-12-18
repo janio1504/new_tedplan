@@ -23,6 +23,7 @@ import {
   InputSNIS,
   DivFormEixo,
 } from "../../styles/financeiro";
+import { withSimisabAuth } from "../../utils/withSimisabAuth";
 
 import {
   Container,
@@ -72,7 +73,9 @@ import {
 import { anosSelect } from "../../util/util";
 import { bold } from "@uiw/react-md-editor/lib/commands";
 import Link from "next/link";
-import { BodyDashboard } from "@/styles/dashboard-original";
+import { BodyDashboard, Footer} from "@/styles/dashboard-original";
+import { CONFIG_CONDICIONAL_DRENAGEM } from "../../utils/indicadoresCondicionaisDrenagem";
+import { useIndicadorCampoCondicional } from "../../utils/indicadorCampoCondicional";
 import {
   ContainerModal,
   Modal,
@@ -166,6 +169,7 @@ const CampoIndicador = ({
   fieldStates,
   setFieldStates,
   setValue,
+  watch,
 }: {
   indicador: IIndicador;
   register: any;
@@ -174,6 +178,7 @@ const CampoIndicador = ({
   fieldStates?: { [key: string]: any };
   setFieldStates?: (states: { [key: string]: any }) => void;
   setValue?: any;
+  watch?: (name?: string) => unknown;
 }) => {
   // Verificações de segurança
   if (!indicador || !anoSelected) {
@@ -192,35 +197,6 @@ const CampoIndicador = ({
       ? indicador.tiposCampo[0]
       : null;
   const fieldName = `${indicador.codigo_indicador}_${anoSelected}`;
-
-  // Função para verificar se um campo deve estar habilitado baseado nas condições
-  const isFieldEnabled = (codigoIndicador: string) => {
-    switch (codigoIndicador) {
-      case "CAD2002":
-        // CAD2002 só é habilitado quando algum campo tem valor "coleta"
-        return fieldStates?.hasColeta === true;
-
-      default:
-        return true; // Por padrão, campos estão habilitados
-    }
-  };
-
-  const isDisabled = !isFieldEnabled(indicador.codigo_indicador);
-
-  function onChangeEnabled(value: any) {
-    if (setFieldStates && fieldStates) {
-      const newStates = { ...fieldStates };
-
-      // Atualizar estado baseado no valor selecionado
-      if (value === "coleta") {
-        newStates.hasColeta = true;
-      } else {
-        newStates.hasColeta = false;
-      }
-
-      setFieldStates(newStates);
-    }
-  }
 
   // Campo não configurado ou com erro
   if (!tipoCampo) {
@@ -246,49 +222,76 @@ const CampoIndicador = ({
     );
   }
 
-  if (!tipoCampo.enable) {
+  const { campoHabilitado, temRegraCondicional } = useIndicadorCampoCondicional({
+    codigoIndicador: indicador.codigo_indicador,
+    fieldName,
+    anoSelected,
+    tipoCampoEnable: tipoCampo.enable,
+    config: CONFIG_CONDICIONAL_DRENAGEM,
+    watch,
+    setValue,
+  });
+
+  const isDisabled = !campoHabilitado || campoEnabled === false;
+
+  if (!campoHabilitado) {
+    if (temRegraCondicional && tipoCampo.type?.toLowerCase() === "select") {
+      const options = tipoCampo.selectOptions || [];
+      return (
+        <select
+          {...register(fieldName)}
+          disabled
+          style={{
+            width: "90%",
+            padding: "8px 12px",
+            border: "1px solid #ddd",
+            borderRadius: "4px",
+            fontSize: "13px",
+            backgroundColor: "#f8f9fa",
+            color: "#6c757d",
+            cursor: "not-allowed",
+          }}
+        >
+          <option value="">Selecione...</option>
+          {options
+            .sort((a, b) => (a.ordem_option || 0) - (b.ordem_option || 0))
+            .map((option, index) => (
+              <option
+                key={option.id_select_option || index}
+                value={option.value}
+              >
+                {option.descricao || option.value}
+              </option>
+            ))}
+        </select>
+      );
+    }
+
     return (
       <input
         {...register(fieldName)}
-        type="text"
-        placeholder="Campo desabilitado"
+        type={tipoCampo.type}
         disabled
-        style={{ backgroundColor: "#f5f5f5", color: "#999" }}
+        style={{
+          backgroundColor: "#f8f9fa",
+          width: "90%",
+          padding: "8px 12px",
+          border: "1px solid #ddd",
+          borderRadius: "4px",
+          fontSize: "13px",
+          color: "#6c757d",
+          cursor: "not-allowed",
+        }}
       />
     );
   }
 
-  // Função para obter a mensagem de placeholder baseada na condição
-  const getPlaceholderMessage = (codigoIndicador: string) => {
-    if (isDisabled) {
-      switch (codigoIndicador) {
-        case "CAD2002":
-          return "Campo CAD2002 desabilitado";
-        default:
-          return "Campo desabilitado";
-      }
-    }
-    return tipoCampo.default_value;
-  };
-
-  // Pegar o registro do react-hook-form
   const fieldRegistration = register(fieldName);
 
-  // Criar onChange combinado que preserva o react-hook-form
-  const combinedOnChange = (e: any) => {
-    // Chamar primeiro o onChange do react-hook-form
-    fieldRegistration.onChange(e);
-    // Depois chamar nossa lógica personalizada
-    onChangeEnabled(e.target.value);
-  };
-
-  // Propriedades base do campo
   const baseProps = {
     ...fieldRegistration,
-    onChange: combinedOnChange, // Usar o onChange combinado
-    placeholder: getPlaceholderMessage(indicador.codigo_indicador),
+    placeholder: tipoCampo.default_value || "",
     defaultValue: tipoCampo.default_value || "",
-    disabled: isDisabled,
     style: {
       width: "90%",
       padding: "8px 12px",
@@ -296,8 +299,8 @@ const CampoIndicador = ({
       borderRadius: "4px",
       fontSize: "13px",
       transition: "all 0.2s ease",
-      backgroundColor: isDisabled ? "#f8f9fa" : "white",
-      color: isDisabled ? "#6c757d" : "#333",
+      backgroundColor: "white",
+      color: "#333",
       boxShadow: "none",
     },
   };
@@ -465,17 +468,20 @@ const CampoIndicador = ({
 };
 
 export default function PrestacaoServicoDrenagem() {
-  const { usuario, signOut, anoEditorSimisab, permission, isEditor } =
+  const { usuario, signOut, anoEditorSimisab, permission, canEditPrestacao } =
     useContext(AuthContext);
   const [dadosMunicipio, setDadosMunicipio] = useState<IMunicipio>(null);
   const [menus, setMenus] = useState([]);
   const [anoSelected, setAnoSelected] = useState(null);
+  const canEditNow = canEditPrestacao(anoSelected);
+  const isEditor = canEditNow; // compat local
   const [campoEnabled, setCampoEnabled] = useState(true);
   const {
     register,
     handleSubmit,
     reset,
     setValue,
+    watch,
     formState: { errors },
   } = useForm();
 
@@ -585,9 +591,19 @@ export default function PrestacaoServicoDrenagem() {
 
   useEffect(() => {
     getMenus();
-    getMunicipio();
-    if (anoEditorSimisab) {
-      setAnoSelected(anoEditorSimisab);
+  }, []);
+
+  useEffect(() => {
+    if (usuario?.id_municipio) {
+      getMunicipio();
+    }
+  }, [usuario?.id_municipio]);
+
+  useEffect(() => {
+    if (!anoEditorSimisab) return;
+    setAnoSelected(anoEditorSimisab);
+    if (usuario?.id_municipio && indicadores.length > 0) {
+      carregarDadosExistentes(String(anoEditorSimisab), indicadores);
     }
   }, [anoEditorSimisab]);
 
@@ -888,7 +904,7 @@ export default function PrestacaoServicoDrenagem() {
   }
 
   async function carregarDadosExistentesUnidade(idUnidade: number) {
-    if (!usuario?.id_municipio || !idUnidade) return;
+    if (!usuario?.id_municipio || !idUnidade || !anoSelected) return;
 
     setLoadingDados(true);
 
@@ -896,7 +912,7 @@ export default function PrestacaoServicoDrenagem() {
       const apiClient = getAPIClient();
 
       const response = await apiClient.get(
-        `/indicadores-municipio/municipio/${usuario.id_municipio}?ano=2025&id_unidade=${idUnidade}`
+        `/indicadores-municipio/municipio/${usuario.id_municipio}?ano=${anoSelected}&id_unidade=${idUnidade}`
       );
       const dados = response.data || [];
       setDadosCarregados(dados);
@@ -1032,6 +1048,14 @@ export default function PrestacaoServicoDrenagem() {
         return;
       }
 
+      if (!anoSelected) {
+        toast.error("Erro: Selecione o ano de referência!", {
+          position: "top-right",
+          autoClose: 5000,
+        });
+        return;
+      }
+
       const valoresIndicadores = [];
       const checkBoxSelecionados = [];
       const checkBoxAgrupados = new Map();
@@ -1106,7 +1130,7 @@ export default function PrestacaoServicoDrenagem() {
 
             valoresIndicadores.push({
               codigo_indicador: codigoIndicador,
-              ano: 2025,
+              ano: Number(anoSelected),
               valor_indicador: valor,
               id_municipio: usuario.id_municipio,
               id_unidade: unidadeSelecionada.id_unidade,
@@ -1123,7 +1147,7 @@ export default function PrestacaoServicoDrenagem() {
         if (indicador) {
           valoresIndicadores.push({
             codigo_indicador: codigoIndicador,
-            ano: 2025,
+            ano: Number(anoSelected),
             valor_indicador: JSON.stringify(descricoes),
             id_municipio: usuario.id_municipio,
             id_unidade: unidadeSelecionada.id_unidade,
@@ -1144,7 +1168,7 @@ export default function PrestacaoServicoDrenagem() {
 
       try {
         const existingDataResponse = await apiClient.get(
-          `/indicadores-municipio/municipio/${usuario.id_municipio}?ano=2025&id_unidade=${unidadeSelecionada.id_unidade}`
+          `/indicadores-municipio/municipio/${usuario.id_municipio}?ano=${anoSelected}&id_unidade=${unidadeSelecionada.id_unidade}`
         );
 
         const existingData = existingDataResponse.data || [];
@@ -1374,7 +1398,7 @@ export default function PrestacaoServicoDrenagem() {
 
       // Se há um ano selecionado, carregar dados existentes
       if (anoSelected && usuario?.id_municipio) {
-        await carregarDadosExistentes(anoSelected);
+        await carregarDadosExistentes(anoSelected, indicadoresComTipos);
       }
     } catch (error) {
       let errorMessage = "Erro desconhecido";
@@ -1809,7 +1833,7 @@ export default function PrestacaoServicoDrenagem() {
     }
   }
 
-  async function carregarDadosExistentes(ano: string) {
+  async function carregarDadosExistentes(ano: string, indicadoresSnapshot?: any[]) {
     if (!usuario?.id_municipio || !ano) return;
 
     setLoadingDados(true);
@@ -1825,7 +1849,7 @@ export default function PrestacaoServicoDrenagem() {
       setDadosCarregados(dados);
 
       // Preencher o formulário com os dados carregados
-      preencherFormulario(dados);
+      preencherFormulario(dados, indicadoresSnapshot);
 
       if (dados.length > 0) {
         toast.info(`Carregados ${dados.length} registro(s) para o ano ${ano}`, {
@@ -1849,7 +1873,8 @@ export default function PrestacaoServicoDrenagem() {
     }
   }
 
-  function preencherFormulario(dados: any[]) {
+  function preencherFormulario(dados: any[], indicadoresSnapshot?: any[]) {
+    const indicadoresRef = indicadoresSnapshot ?? indicadores;
     // Criar objeto com os valores para preencher o formulário
     const valoresFormulario = {};
 
@@ -1869,7 +1894,7 @@ export default function PrestacaoServicoDrenagem() {
 
     // Processar cada grupo de dados de indicadores
     dadosAgrupados.forEach((valores, codigoIndicador) => {
-      const indicador = indicadores.find(
+      const indicador = indicadoresRef.find(
         (ind) => ind.codigo_indicador === codigoIndicador
       );
 
@@ -2322,6 +2347,7 @@ export default function PrestacaoServicoDrenagem() {
                                           fieldStates={fieldStates}
                                           setFieldStates={setFieldStates}
                                           setValue={setValue}
+                                          watch={watch}
                                         />
                                       </div>
                                     ) : (
@@ -2435,6 +2461,7 @@ export default function PrestacaoServicoDrenagem() {
                                       fieldStates={fieldStates}
                                       setFieldStates={setFieldStates}
                                       setValue={setValue}
+                                      watch={watch}
                                     />
                                   ) : (
                                     <input
@@ -2517,6 +2544,12 @@ export default function PrestacaoServicoDrenagem() {
                     <li>
                       <Link href="/indicadores/prestacao-servicos">
                         Prestação de Serviços
+                      </Link>
+                      <span> / </span>
+                    </li>
+                    <li>
+                      <Link href="/indicadores/prestacao-servico-drenagem">
+                        Drenagem
                       </Link>
                       <span> / </span>
                     </li>
@@ -3058,11 +3091,12 @@ export default function PrestacaoServicoDrenagem() {
                                           <CampoIndicador
                                             indicador={indicador}
                                             register={register}
-                                            anoSelected="2025"
+                                            anoSelected={String(anoSelected)}
                                             campoEnabled={campoEnabled}
                                             fieldStates={fieldStates}
                                             setFieldStates={setFieldStates}
                                             setValue={setValue}
+                                            watch={watch}
                                           />
                                         </div>
                                       </div>
@@ -3148,11 +3182,12 @@ export default function PrestacaoServicoDrenagem() {
                                       <CampoIndicador
                                         indicador={indicador}
                                         register={register}
-                                        anoSelected="2025"
+                                        anoSelected={String(anoSelected)}
                                         campoEnabled={campoEnabled}
                                         fieldStates={fieldStates}
                                         setFieldStates={setFieldStates}
                                         setValue={setValue}
+                                        watch={watch}
                                       />
                                     </div>
                                   )}
@@ -3465,6 +3500,9 @@ export default function PrestacaoServicoDrenagem() {
           </Modal>
         </ContainerModal>
       )}
-    </Container>
+    
+      <Footer>&copy; Todos os direitos reservados</Footer>
+</Container>
   );
 }
+export const getServerSideProps = withSimisabAuth();

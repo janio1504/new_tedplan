@@ -44,7 +44,7 @@ import {
   MainContent,
 } from "../../styles/indicadores";
 import Link from "next/link";
-import { BodyDashboard } from "@/styles/dashboard-original";
+import { BodyDashboard, Footer} from "@/styles/dashboard-original";
 import {
   ContainerModal,
   Modal,
@@ -815,7 +815,9 @@ export default function Unidades() {
           </Modal>
         </ContainerModal>
       )}
-    </Container>
+    
+      <Footer>&copy; Todos os direitos reservados</Footer>
+</Container>
   );
 }
 
@@ -825,7 +827,7 @@ export const getServerSideProps: GetServerSideProps = async (ctx) => {
   if (!token) {
     return {
       redirect: {
-        destination: "/login_indicadores",
+        destination: "/",
         permanent: false,
       },
     };

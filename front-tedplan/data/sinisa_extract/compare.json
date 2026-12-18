@@ -1,0 +1,694 @@
+{
+  "agua": [
+    {
+      "codigo": "IN003",
+      "pdf": "GFI2020 / (GTA1221 x 1000)",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN005",
+      "pdf": "(GTA1203)",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN008",
+      "pdf": "(GFI2045 + GFI2045_A)",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN009",
+      "pdf": "(GTA0003 + GTA0003_A)",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN011",
+      "pdf": "(GTA1014)",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN012",
+      "pdf": "(GFI1005 / GFI2020) x 100",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN014",
+      "pdf": "(GTA0010)",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN022",
+      "pdf": "(GTA0001 + GTA0002 + GTA0001_A + abastecimento de água (GTA0002)",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN023",
+      "pdf": "(GTA0001 / DFE0002) x 100",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN025",
+      "pdf": "(GTA0008)",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN026",
+      "pdf": "GFI2008 / (GTA1221 x 1000)",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN030",
+      "pdf": "(GFI2008 / GFI1003) x 100",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN031",
+      "pdf": "(GFI2001 / GFI1003) x 100",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN032",
+      "pdf": "(GFI2001 + GFI2002)",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN035",
+      "pdf": "(GFI2001 / GFI2008) x 100",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN036",
+      "pdf": "(GFI2001 + GFI2002)",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN037",
+      "pdf": "(GFI2004 / GFI2008) x 100",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN042",
+      "pdf": "(GFI1004 / GFI1005) x 100",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN044",
+      "pdf": "(GTA1214 / GTA1211) x 100",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN049",
+      "pdf": "(GTA1207)",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN050",
+      "pdf": "(1.000 / 365)",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN051",
+      "pdf": "(1.000.000 / 365)",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN053",
+      "pdf": "(GTA0015)",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN054",
+      "pdf": "(GFI1007 / GFI1005) x 360",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN058",
+      "pdf": "GTA1301 / (GTA1001 + GTA1009)",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN060",
+      "pdf": "GFI2004 / (GTA1301 x 1000)",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN065",
+      "pdf": "(GFI3011 / GFI3008) x 100",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN066",
+      "pdf": "GFI3011 / (GFI3006 - GFI3011)",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN068",
+      "pdf": "(GFI3010 / GFI3007) x 100",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN069",
+      "pdf": "(GFI3012 / GFI3008) x 100",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN071",
+      "pdf": "GTA3002 / GTA3001",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN072",
+      "pdf": "GTA3110 / GTA3001",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN073",
+      "pdf": "GTA3005 / GTA3003",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN074",
+      "pdf": "GTA3111 / GTA3003",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN083",
+      "pdf": "GTA3104 / GTA3103",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN101",
+      "pdf": "(GFI2009)",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    }
+  ],
+  "drenagem": [
+    {
+      "codigo": "IAP0001",
+      "pdf": "(GAP0303 / GAP0304) x 100",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IAP0002",
+      "pdf": "(GAP0305 / GAP0304) x 100",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IAP0003",
+      "pdf": "(GAP1104 / GAP0402) x 100",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IAP0004",
+      "pdf": "(GAP0404 / GAP0402) x 100",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IAP0005",
+      "pdf": "(GAP0405 / GAP0402) x 100",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IAP0006",
+      "pdf": "(GAP0403 / GAP0402) x 100",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IAP0007",
+      "pdf": "GAP0306 / GAP0303",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IAP0008",
+      "pdf": "GAP0306 / GAP0305",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IAP0009",
+      "pdf": "GAP0312 / GAP0305",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IFAP001",
+      "pdf": "(GFI2336 / DFE0002) x 1.000",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IFAP002",
+      "pdf": "(GFI2334 / GFI2336) x 100",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IFAP003",
+      "pdf": "(GFI2335 / GFI2336) x 100",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IFAP004",
+      "pdf": "GFI1303 / GAP2101",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IFAP005",
+      "pdf": "(GFI1309 / GAP2101) x 100",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IFAP006",
+      "pdf": "GFI2317 / GAP2101",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IFAP007",
+      "pdf": "(GFI2317 / GFI2300) x 100",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IFAP008",
+      "pdf": "GFI2317 / DFE0002",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IFAP009",
+      "pdf": "(GFI2317 / GFI1303) x 100",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IGE0001",
+      "pdf": "(GAP0301 / OGM0005) x 100",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IGR0001",
+      "pdf": "(GAP2110 / GAP2103) x 100",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IGR0002",
+      "pdf": "(GAP2212 + GAP2213)",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IGR0003",
+      "pdf": "(GAP2216 + GAP2217)",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IGR0004",
+      "pdf": "(GAP2306 + GAP2307)",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IGR0009",
+      "pdf": "(GAP2219 / GAP2101) x 100",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    }
+  ],
+  "esgoto": [
+    {
+      "codigo": "IES0002",
+      "pdf": "(GTE0001 / DFE0002) x 100",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IES0003",
+      "pdf": "(GTE0002 / DFE0003) x 100",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IES0011",
+      "pdf": "(OGM5107)",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IES0012",
+      "pdf": "(OGM5124)",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IES0014",
+      "pdf": "(OGM4004 + Não há correspondência no SNIS. Indicador futuro de Esgoto sanitário alternativas por fossa séptica na área urbana (OGM-Z)",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IES0015",
+      "pdf": "(OGM4005 + Não há correspondência no SNIS. Indicador futuro de Esgoto sanitário alternativas por fossa séptica na área rural (OGM-W)",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IES1002",
+      "pdf": "(GTE0003 + - Quantidade de economias rurais ativas de esgoto no ano anterior Não há correspondência no SNIS. Ano 01 de Esgoto operacionais por ligação GTE0003_A)",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IES1003",
+      "pdf": "(GTA0018_A)",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IES1005",
+      "pdf": "(∑GTE2112 x 365 x 24 x 60 x 60)",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IES2001",
+      "pdf": "(GTE1004 / GTE1002) x 100",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IES2002",
+      "pdf": "(GTE1002 / GTA1211) x 100",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IES2003",
+      "pdf": "(GTA1211)",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IES2004",
+      "pdf": "(GTE1002 + GTE1009)",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IES2005",
+      "pdf": "GTE1016 / GTE1002",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IES2101",
+      "pdf": "(GTE2114)",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IES2102",
+      "pdf": "(GTE2116)",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IES2103",
+      "pdf": "(GTE2118)",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IES3001",
+      "pdf": "GTE3002 / GTE1001",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IES3002",
+      "pdf": "GTE3004 / GTE3002",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IES3003",
+      "pdf": "GTE3002 / GTE3001",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IES3004",
+      "pdf": "(GTE3103)",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IES3005",
+      "pdf": "(GTE3105 / GTE3104) x 100",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IES3006",
+      "pdf": "(GTE3107 / GTE3106) x 100",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN003",
+      "pdf": "GFI2120 / (GTE1006 x 1000)",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN0005",
+      "pdf": "(GTE1009)",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN0006",
+      "pdf": "(GTE1006)",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN008",
+      "pdf": "(GFI2145 + GFI2145_A)",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN012",
+      "pdf": "GFI1105 / GFI2120",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN015",
+      "pdf": "AMBIENTAL / MINIST",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN016",
+      "pdf": "(GTE1002 + GTE1009)",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN026",
+      "pdf": "GFI2108 / (GTE1006 x 1000)",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN029",
+      "pdf": "(GFI1106)",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN030",
+      "pdf": "(GFI2108 / GFI1103) x 100",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN031",
+      "pdf": "(GFI2101 / GFI1103) x 100",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN032",
+      "pdf": "(GFI2101 + GFI2102)",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN033",
+      "pdf": "(GFI1103)",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN035",
+      "pdf": "(GFI2101 / GFI2108) x 100",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN036",
+      "pdf": "(GFI2101 + GFI2102)",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN037",
+      "pdf": "(GFI2104 / GFI2108) x 100",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN042",
+      "pdf": "(GFI1104 / GFI1105) x 100",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN054",
+      "pdf": "(GFI1107 / GFI1105) x 360",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN056",
+      "pdf": "(GTE0001 + GTE0002)",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN059",
+      "pdf": "GTE1016 / GTE1002",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN060",
+      "pdf": "GFI2104 / (GTE1016 x 1000)",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN065",
+      "pdf": "(GFI3011 / GFI3008) x 100",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN066",
+      "pdf": "GFI3011 / (GFI3006 - GFI3011)",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN068",
+      "pdf": "(GFI3010 / GFI3007) x 100",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN069",
+      "pdf": "(GFI3012 / GFI3008) x 100",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN077",
+      "pdf": "GTE3004 / GTE3002",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN082",
+      "pdf": "GTE3002 / GTE1001",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN101",
+      "pdf": "(GFI2109)",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    }
+  ],
+  "residuos": [
+    {
+      "codigo": "IN005",
+      "pdf": "(DE x )",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN022",
+      "pdf": "(RDO)",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    },
+    {
+      "codigo": "IN053",
+      "pdf": "(e x ceto mat. orgânica)",
+      "ts": null,
+      "status": "MISSING_IN_CODE"
+    }
+  ]
+}

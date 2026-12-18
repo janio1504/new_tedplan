@@ -1,0 +1,108 @@
+erDiagram
+  EIXOS ||--o{ MENU : "id_eixo"
+  EIXOS ||--o{ TIPO_UNIDADE : "id_eixo"
+  EIXOS ||--o{ UNIDADES : "id_eixo"
+  EIXOS ||--o{ INDICADOR_MUNICIPIO : "id_eixo"
+
+  MENU ||--o{ MENU_ITEM : "id_menu"
+  MENU_ITEM ||--o{ INDICADOR : "id_menu_item"
+
+  INDICADOR ||--o{ TIPO_CAMPO_INDICADOR : "id_indicador"
+  TIPO_CAMPO_INDICADOR ||--o{ SELECT_OPTIONS : "id_tipo_campo_indicador"
+  INDICADOR ||--o{ ITEM_CHECK_BOX : "id_indicador"
+  INDICADOR ||--o{ INDICADOR_MUNICIPIO : "id_indicador"
+  TIPO_UNIDADE ||--o{ INDICADOR : "id_tipo_unidade"
+  TIPO_UNIDADE ||--o{ UNIDADES : "id_tipo_unidade"
+
+  MUNICIPIOS ||--o{ UNIDADES : "id_municipio"
+  MUNICIPIOS ||--o{ INDICADOR_MUNICIPIO : "id_municipio"
+  UNIDADES ||--o{ INDICADOR_MUNICIPIO : "id_unidade"
+
+  EIXOS {
+    int id_eixo PK
+    string nome
+    string descricao
+  }
+
+  MENU {
+    int id_menu PK
+    string titulo
+    string descricao
+    int id_modulo
+    int id_eixo FK
+    int ordem_menu
+  }
+
+  MENU_ITEM {
+    int id_menu_item PK
+    string nome_menu_item
+    int id_menu FK
+    int ordem_item_menu
+  }
+
+  INDICADOR {
+    int id_indicador PK
+    string codigo_indicador
+    string nome_indicador
+    string grupo_indicador
+    string unidade_indicador
+    string formula
+    int id_menu_item FK
+    int id_tipo_unidade FK
+    boolean is_unidade
+  }
+
+  TIPO_CAMPO_INDICADOR {
+    int id_tipo_campo_indicador PK
+    string type
+    string name_campo
+    string default_value
+    boolean enable
+    int id_indicador FK
+  }
+
+  SELECT_OPTIONS {
+    int id_select_option PK
+    string value
+    string descricao
+    int ordem_option
+    int id_tipo_campo_indicador FK
+  }
+
+  ITEM_CHECK_BOX {
+    int id_item_check_box PK
+    string descricao
+    string valor
+    int id_indicador FK
+  }
+
+  TIPO_UNIDADE {
+    int id_tipo_unidade PK
+    string nome_tipo_unidade
+    int id_eixo FK
+  }
+
+  UNIDADES {
+    int id_unidade PK
+    string nome_unidade
+    int id_tipo_unidade FK
+    int id_eixo FK
+    int id_municipio FK
+    datetime data_cadastro
+  }
+
+  MUNICIPIOS {
+    int id_municipio PK
+    string nome
+  }
+
+  INDICADOR_MUNICIPIO {
+    int id_incicador_municipio PK
+    int id_indicador FK
+    string codigo_indicador
+    int id_municipio FK
+    int ano
+    string valor_indicador
+    int id_unidade FK
+    int id_eixo FK
+  }

@@ -44,6 +44,7 @@ import Tarifas from "../../img/tarifas.png"
 import MenuHorizontal from "../../components/MenuHorizontal";
 import { set } from "react-hook-form";
 import Link from "next/link";
+import { Footer } from "@/styles/dashboard-original";
 
 interface IMunicipio {
   id_municipio: string;
@@ -237,7 +238,9 @@ export default function HomeIndicadores({ Imunicipio }: MunicipioProps) {
       </ContainerPs>
       
   
-    </Container>
+    
+      <Footer>&copy; Todos os direitos reservados</Footer>
+</Container>
   );
 }
 

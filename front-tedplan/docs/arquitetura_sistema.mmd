@@ -1,0 +1,54 @@
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#0085bd', 'primaryTextColor': '#fff', 'primaryBorderColor': '#053d68', 'lineColor': '#053d68', 'secondaryColor': '#e8f4fa', 'tertiaryColor': '#f8fafc'}}}%%
+flowchart TB
+  subgraph CLIENT["🖥️ Cliente"]
+    BR["Navegador<br/>Usuário municipal / admin"]
+  end
+
+  subgraph EDGE["🌐 Entrada"]
+    NGX["nginx-tedplan<br/>:8086"]
+  end
+
+  subgraph FRONT["💻 Frontend — front-tedplan"]
+    NEXT["Next.js 12 + React 18<br/>TypeScript · styled-components · Axios"]
+    MOD1["Login / Auth"]
+    MOD2["SIMISAB Indicadores<br/>Cadastro · Gestão · Prestação · Monitoramento"]
+    MOD3["Portal CMS<br/>Publicações · Normas · Galerias · Manuais"]
+    MOD4["Relatórios PDF<br/>pdfmake no cliente"]
+    NEXT --- MOD1
+    NEXT --- MOD2
+    NEXT --- MOD3
+    NEXT --- MOD4
+  end
+
+  subgraph BACK["⚙️ Backend — server-tedplan"]
+    ADONIS["AdonisJS 4 API<br/>JWT · Lucid/Knex · :3333"]
+    AUTH["Auth JWT<br/>middleware auth"]
+    CTRL["Controllers REST<br/>municípios · indicadores · gestão · SNIS · arquivos"]
+    ADONIS --- AUTH
+    ADONIS --- CTRL
+  end
+
+  subgraph DATA["🗄️ Dados"]
+    PG[("PostgreSQL 14<br/>DB tedplan_db<br/>schema tedplan")]
+    FILES["Arquivos locais<br/>tmp/uploads"]
+  end
+
+  BR -->|HTTP| NGX
+  NGX -->|"/ → front"| NEXT
+  NGX -->|"/api → API"| ADONIS
+  NEXT -->|"Bearer JWT<br/>cookie tedplan.token"| ADONIS
+  AUTH --> PG
+  CTRL --> PG
+  CTRL --> FILES
+  MOD4 -.->|"gera PDF no browser"| BR
+
+  classDef client fill:#053d68,stroke:#03263f,color:#fff
+  classDef edge fill:#1caecc,stroke:#0085bd,color:#fff
+  classDef front fill:#0085bd,stroke:#053d68,color:#fff
+  classDef back fill:#0a6a96,stroke:#053d68,color:#fff
+  classDef data fill:#e8f4fa,stroke:#0085bd,color:#053d68
+  class BR client
+  class NGX edge
+  class NEXT,MOD1,MOD2,MOD3,MOD4 front
+  class ADONIS,AUTH,CTRL back
+  class PG,FILES data

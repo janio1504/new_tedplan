@@ -35,9 +35,10 @@ function sanitizeBoolean(value) {
 }
 
 class UsuariosController {
-  async index() {
+  async index({ request, response }) {
     try {
-      const usuarios = await Usuario.query()
+      const flags = request.tedplanFlags;
+      let query = Usuario.query()
         .select(
           "u.id_usuario",
           "u.id_pessoa",
@@ -61,9 +62,14 @@ class UsuariosController {
           "tedplan.permissoes as pss",
           "ps.id_permissao",
           "pss.id_permissao"
-        )
-        .fetch();
+        );
 
+      // Admin plataforma: só usuários do próprio município
+      if (flags && !flags.adminGeral && flags.idMunicipio) {
+        query = query.where("u.id_municipio", flags.idMunicipio);
+      }
+
+      const usuarios = await query.fetch();
       return usuarios;
     } catch (error) {
       return response.status(500).json({ error: 'Erro ao buscar usuários' });
@@ -83,8 +89,24 @@ class UsuariosController {
         id_permissao,
       } = request.all();
 
+      const flags = request.tedplanFlags;
+      let municipioFinal = id_municipio;
+      if (flags && !flags.adminGeral) {
+        municipioFinal = flags.idMunicipio || request._forcedMunicipio || id_municipio;
+        if (
+          flags.idMunicipio &&
+          id_municipio &&
+          Number(id_municipio) !== Number(flags.idMunicipio)
+        ) {
+          return response.status(403).json({
+            success: false,
+            error: "Só é permitido cadastrar usuários do próprio município",
+          });
+        }
+      }
+
       // Validações básicas
-      if (!nome || !login || !senha || !email || !id_sistema || !id_municipio) {
+      if (!nome || !login || !senha || !email || !id_sistema || !municipioFinal) {
         return response.status(400).json({
           success: false,
           error: 'Campos obrigatórios não preenchidos'
@@ -107,7 +129,7 @@ class UsuariosController {
           login: login,
           senha: md5(senha),
           id_pessoa: idPessoa[0],
-          id_municipio: id_municipio,
+          id_municipio: municipioFinal,
         });
 
       await Usuario.query()
@@ -115,7 +137,7 @@ class UsuariosController {
         .insert({
           id_sistema: id_sistema,
           id_usuario: idUsuario[0],
-          id_permissao: id_permissao || 2, // Valor padrão se não fornecido
+          id_permissao: id_permissao || 3, // default editor; admin plataforma não deve nascer por omissão
         });
 
       return response.status(201).json({

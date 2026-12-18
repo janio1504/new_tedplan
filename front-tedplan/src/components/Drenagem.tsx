@@ -23,6 +23,7 @@ import {
   FaChartArea,
   FaChartBar,
   FaChartLine,
+  FaDatabase,
   FaEllipsisV,
   FaFileCsv,
   FaFileExcel,
@@ -30,6 +31,19 @@ import {
   FaPrint,
 } from "react-icons/fa";
 import { TabsInfoIndicador } from "./TabsInfoIndicador";
+import {
+  getFormula,
+  CODIGOS_CALCULADOS,
+  getLabel,
+} from "../utils/formulasAguasPluviais";
+import {
+  extrairCodigosFormula,
+  indicadoresParaMapa,
+  calcularFormula,
+  normalizarListaIndicadores,
+} from "../utils/formulaCalculadora";
+import { getChartOptions } from "../utils/chartOptionsEstatisticas";
+import { AuthContext } from "../contexts/AuthContext";
 
 interface IMunicipio {
   id_municipio: string;
@@ -42,6 +56,7 @@ interface MunicipioProps {
 }
 
 export default function Drenagem({ municipio }: MunicipioProps) {
+  const { usuario } = useContext(AuthContext);
   const [title, setTitle] = useState<IMunicipio | any>(municipio);
   const [municipios, setMunicipios] = useState(null);
   const [indicador, setIndicador] = useState(null);
@@ -60,11 +75,10 @@ export default function Drenagem({ municipio }: MunicipioProps) {
   const reportRef = useRef(null);
   const infoRef = useRef(null);
   const [data, setData] = useState(null);
-  var options = {
-    title: title,
-    curveType: "default",
-    legend: { position: "rigth" },
-  };
+  const options = useMemo(
+    () => getChartOptions(tituloIndicador || title, typeChart),
+    [tituloIndicador, title, typeChart]
+  );
 
   useEffect(() => {
     let data = {
@@ -137,6 +151,80 @@ export default function Drenagem({ municipio }: MunicipioProps) {
       .catch((error) => {
         console.log(error);
       });
+  }
+
+  async function getDadosCodigos(
+    codigos: string[],
+    params: { id_eixo?: number; id_municipio?: number; ano?: number | null } = {}
+  ) {
+    try {
+      const body: Record<string, unknown> = {
+        codigos: Array.isArray(codigos) ? codigos : [codigos],
+        id_eixo: params.id_eixo ?? 2,
+        id_municipio: params.id_municipio ?? usuario?.id_municipio,
+      };
+      if (params.ano != null && params.ano !== undefined) {
+        body.ano = params.ano;
+      }
+      const res = await api.post("get-por-codigos/", body);
+      return normalizarListaIndicadores(res?.data);
+    } catch (error) {
+      console.log(error);
+      return [];
+    }
+  }
+
+  async function handleIndicadorFormula(data: {
+    indicador: string;
+    id_municipio?: number;
+  }) {
+    const codigo = data.indicador;
+    const id_municipio = Number(data.id_municipio ?? usuario?.id_municipio);
+    const formula = getFormula(codigo);
+    if (!formula) return;
+
+    const codigos = extrairCodigosFormula(formula);
+    if (codigos.length === 0) return;
+
+    const indicadores = await getDadosCodigos(codigos, {
+      id_municipio,
+      id_eixo: 2,
+    });
+    const anosUnicos = Array.from(
+      new Set(
+        indicadores
+          .map((i) => (i.ano != null ? Number(i.ano) : null))
+          .filter((a): a is number => a != null && !Number.isNaN(a))
+      )
+    ).sort((a, b) => b - a);
+
+    const opcoes = { toInt: false, precision: 2 };
+    const rs: ([string, number, string] | null)[] = anosUnicos.map((ano) => {
+      const dadosMap = indicadoresParaMapa(indicadores, ano);
+      const result = calcularFormula(formula, dadosMap, opcoes);
+      if (result === null) return null;
+      const anoStr = String(ano);
+      const valorNum = parseFloat(Number(result).toFixed(2));
+      const valorStr = Number.isInteger(Number(result))
+        ? String(Math.round(Number(result)))
+        : Number(result).toFixed(2).toString();
+      return [anoStr, valorNum, valorStr];
+    });
+
+    const rsFilter = rs.filter(
+      (item): item is [string, number, string] => item !== null
+    );
+    if (rsFilter.length === 0) {
+      setActiveTab("error");
+      setData(null);
+      return;
+    }
+    setActiveTab("graficos");
+    setActiveButtonGrafico(true);
+    setActiveButtonDados(false);
+    setTituloIndicador(getLabel(codigo));
+    setIndicador(rsFilter);
+    setData([["Ano", "Dados", { role: "annotation" }], ...rsFilter]);
   }
 
   function handleIndicador(data) {
@@ -1137,9 +1225,9 @@ export default function Drenagem({ municipio }: MunicipioProps) {
     setData(dados);
   }
 
-  const [activeTab, setActiveTab] = useState("dados");
-  const [activeButtonDados, setActiveButtonDados] = useState(true);
-  const [activeButtonGrafico, setActiveButtonGrafico] = useState(false);
+  const [activeTab, setActiveTab] = useState("graficos");
+  const [activeButtonDados, setActiveButtonDados] = useState(false);
+  const [activeButtonGrafico, setActiveButtonGrafico] = useState(true);
 
   const [visibleMenuChart, setVisibleMenuChart] = useState(false);
   const [visibleMenuReports, setVisibleMenuReports] = useState(false);
@@ -1177,18 +1265,18 @@ export default function Drenagem({ municipio }: MunicipioProps) {
   return (
     <>
       <TabsList>
-        <TabButtonDados
-          $activeButtonDados={activeButtonDados}
-          onClick={() => handleActiveTab({ value: "dados" })}
-        >
-          Dados
-        </TabButtonDados>
         <TabButtonGrafico
           $activeButtonGrafico={activeButtonGrafico}
           onClick={() => handleActiveTab({ value: "graficos" })}
         >
-          Gráficos
+          <FaChartLine /> Gráficos
         </TabButtonGrafico>
+        <TabButtonDados
+          $activeButtonDados={activeButtonDados}
+          onClick={() => handleActiveTab({ value: "dados" })}
+        >
+          <FaDatabase /> Dados
+        </TabButtonDados>
       </TabsList>
       <Tabs>
         <TabsForm>
@@ -1234,7 +1322,18 @@ export default function Drenagem({ municipio }: MunicipioProps) {
           <TabsInstructons>
             Para obter os indicadores, selecione o município e o indicador.
           </TabsInstructons>
-          <form onSubmit={handleSubmit(handleIndicador)}>
+          <form
+            onSubmit={handleSubmit(
+              (data: { indicador?: string; id_municipio?: number }) => {
+                if (data.indicador) {
+                  handleIndicadorFormula({
+                    ...data,
+                    indicador: data.indicador,
+                  });
+                }
+              }
+            )}
+          >
             <table>
               <thead>
                 <tr>
@@ -1248,7 +1347,7 @@ export default function Drenagem({ municipio }: MunicipioProps) {
                       <option>Município</option>
                       {municipios?.map((municipio, key) => (
                         <option key={key} value={municipio.id_municipio}>
-                          {municipio.nome}
+                          {municipio.municipio_nome}
                         </option>
                       ))}
                     </select>
@@ -1256,97 +1355,14 @@ export default function Drenagem({ municipio }: MunicipioProps) {
 
                   <td>
                     <select {...register("indicador")}>
-                      <option>Indicardor</option>
-                      <option value="IN042">
-                        IN042 - Parcela de área urbana em relação à área total
-                      </option>
-                      <option value="IN043">
-                        IN043 - Densidade Demográfica na Área Urbana
-                      </option>
-                      <option value="IN044">
-                        IN044 - Densidade de Domicílios na Área Urbana
-                      </option>
-                      <option value="IN001">
-                        IN001 - Participação do Pessoal Próprio Sobre o Total de
-                        Pessoal Alocado nos Serviços de Drenagem e Manejo das
-                        Águas Pluviais Urbanas
-                      </option>
-                      <option value="IN006">
-                        IN006 - Receita Operacional Média do Serviço por
-                        Unidades Tributadas
-                      </option>
-                      <option value="IN010">
-                        IN006 - Despesa per capita com manejo de rsu em relação
-                        à população urbana
-                      </option>
-                      <option value="IN050">
-                        IN050 - Diferença relativa entre despesas e receitas de
-                        Drenagem e Manejo de Águas Pluviais urbanas
-                      </option>
-                      <option value="IN054">
-                        IN054 - Investimentos totais desembolsados em relação
-                        aos investimentos totais contratados
-                      </option>
-                      <option value="IN005">
-                        IN005 - Taxa Média Praticada para os Serviços de
-                        Drenagem e Manejo das Águas Pluviais Urbanas
-                      </option>
-                      <option value="IN009">
-                        IN009 - Despesa Média Praticada para os Serviços de
-                        Drenagem e Manejo das Águas Pluviais Urbanas
-                      </option>
-                      <option value="IN048">
-                        IN048 - Despesa per capita com serviços de Drenagem e
-                        Manejo das Águas Pluviais Urbanas
-                      </option>
-                      <option value="IN053">
-                        IN053 - Desembolso de investimentos per capta
-                      </option>
-                      <option value="IN020">
-                        IN020 - Taxa de Cobertura de Pavimentação e Meio-Fio na
-                        Área Urbana do Município
-                      </option>
-                      <option value="IN021">
-                        IN021 - Taxa de cobertura de vias públicas com redes ou
-                        canais pluviais subterrâneos na área urbana
-                      </option>
-                      <option value="IN025">
-                        IN025 - Parcela de Cursos d’Água Naturais Perenes em
-                        Área Urbana com Parques Lineares
-                      </option>
-                      <option value="IN026">
-                        IN026 - Parcela de Cursos d’Água Naturais Perenes com
-                        Canalização Aberta
-                      </option>
-                      <option value="IN027">
-                        IN027 - Parcela de Cursos d’Água Naturais Perenes com
-                        Canalização Fechada
-                      </option>
-                      <option value="IN029">
-                        IN029 - Parcela de Cursos d’Água Naturais Perenes com
-                        Diques
-                      </option>
-                      <option value="IN035">
-                        IN035 - Volume de reservação de águas pluviais por
-                        unidade de área urbana
-                      </option>
-                      <option value="IN051">
-                        IN051 - Densidade de captações de águas pluviais na área
-                        urbana
-                      </option>
-                      <option value="IN040">
-                        IN040 - Parcela de Domicílios em Situação de Risco de
-                        Inundação
-                      </option>
-                      <option value="IN041">
-                        IN041 - Parcela da População Impactada por Eventos
-                        Hidrológicos
-                      </option>
-                      <option value="IN046">IN046 - Índice de Óbitos</option>
-                      <option value="IN047">
-                        IN047 - Habitantes Realocados em Decorrência de Eventos
-                        Hidrológicos
-                      </option>
+                      <option>Indicador</option>
+                      <optgroup label="Águas Pluviais (fórmula SINISA)">
+                        {CODIGOS_CALCULADOS.map((cod) => (
+                          <option key={cod} value={cod}>
+                            {getLabel(cod)}
+                          </option>
+                        ))}
+                      </optgroup>
                     </select>
                   </td>
                   <td>
@@ -1376,7 +1392,9 @@ export default function Drenagem({ municipio }: MunicipioProps) {
                 </TabsTable>
               </TabsContent>
             )}
-            {activeTab === "graficos" && (
+            {activeTab === "graficos" &&
+              Array.isArray(data) &&
+              data.length > 0 && (
               <TabsContent ref={printRef}>
                 <TabsTitleIndicador>{tituloIndicador}</TabsTitleIndicador>
                 <Chart
@@ -1387,6 +1405,13 @@ export default function Drenagem({ municipio }: MunicipioProps) {
                   height={"500px"}
                 />
               </TabsContent>
+            )}
+            {activeTab === "graficos" &&
+              (!Array.isArray(data) || data.length === 0) && (
+              <TabsInstructons>
+                Selecione o município e o indicador e clique em Buscar para gerar
+                o gráfico.
+              </TabsInstructons>
             )}
             {activeTab === "error" && (
               <TabsError>

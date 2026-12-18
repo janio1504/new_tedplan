@@ -35,15 +35,17 @@ import {
   FaPrint,
 } from "react-icons/fa";
 import { TabsInfoIndicador } from "./TabsInfoIndicador";
+import { getChartOptions } from "../utils/chartOptionsEstatisticas";
 import {
-  getFormula,
-  isCodigoCalculado,
-  CODIGOS_CALCULADOS,
-} from "../utils/formulasAguasPluviais";
+  getFormulaAgua,
+  CODIGOS_CALCULADOS_AGUA,
+  getLabelAgua,
+} from "../utils/formulasAbastecimentoAgua";
 import {
   extrairCodigosFormula,
   indicadoresParaMapa,
   calcularFormula,
+  normalizarListaIndicadores,
 } from "../utils/formulaCalculadora";
 
 interface IMunicipio {
@@ -78,18 +80,10 @@ export default function Agua({ municipio }: MunicipioProps) {
   const [visibleMenuChart, setVisibleMenuChart] = useState(false);
   const [visibleMenuReports, setVisibleMenuReports] = useState(false);
   const [visibleInfo, setVisibleInfo] = useState(false);
-  var options = {
-    title: title,
-    curveType: "function",
-    legend: { position: "bottom" },
-    pointSize: 5,
-    annotations: {
-      textStyle: {
-        fontSize: 14,
-        color: "black",
-      },
-    },
-  };
+  const options = useMemo(
+    () => getChartOptions(tituloIndicador || title, typeChart),
+    [tituloIndicador, title, typeChart]
+  );
 
   useEffect(() => {
     getMunucipios();
@@ -127,18 +121,50 @@ export default function Agua({ municipio }: MunicipioProps) {
       });
   }
 
-  async function handleIndicadorFormula(data) {
+  async function getDadosCodigos(
+    codigos: string[],
+    params: { id_eixo?: number; id_municipio?: number; ano?: number | null } = {}
+  ) {
+    try {
+      const body: Record<string, unknown> = {
+        codigos: Array.isArray(codigos) ? codigos : [codigos],
+        id_eixo: params.id_eixo ?? 1,
+        id_municipio: params.id_municipio ?? usuario?.id_municipio,
+      };
+      if (params.ano != null && params.ano !== undefined) {
+        body.ano = params.ano;
+      }
+      const res = await api.post("get-por-codigos/", body);
+      return normalizarListaIndicadores(res?.data);
+    } catch (error) {
+      console.log(error);
+      return [];
+    }
+  }
+
+  async function handleIndicadorFormula(data: {
+    indicador: string;
+    id_municipio?: number;
+  }) {
     const codigo = data.indicador;
     const id_municipio = Number(data.id_municipio ?? usuario?.id_municipio);
-    const formula = getFormula(codigo);
+    const formula = getFormulaAgua(codigo);
     if (!formula) return;
 
     const codigos = extrairCodigosFormula(formula);
     if (codigos.length === 0) return;
 
-    // Busca todos os anos em indicador_municipio (sem filtrar por ano) para ter 2023, 2025, etc.
-    const indicadores = await getDadosCodigos(codigos, { id_municipio, id_eixo: 2 });
-    const anosUnicos = Array.from(new Set((indicadores as { ano?: number }[]).map((i) => i.ano).filter((a): a is number => a != null))).sort((a, b) => b - a);
+    const indicadores = await getDadosCodigos(codigos, {
+      id_municipio,
+      id_eixo: 1,
+    });
+    const anosUnicos = Array.from(
+      new Set(
+        indicadores
+          .map((i) => (i.ano != null ? Number(i.ano) : null))
+          .filter((a): a is number => a != null && !Number.isNaN(a))
+      )
+    ).sort((a, b) => b - a);
 
     const opcoes = { toInt: false, precision: 2 };
     const rs: ([string, number, string] | null)[] = anosUnicos.map((ano) => {
@@ -147,24 +173,24 @@ export default function Agua({ municipio }: MunicipioProps) {
       if (result === null) return null;
       const anoStr = String(ano);
       const valorNum = parseFloat(Number(result).toFixed(2));
-      const valorStr = Number.isInteger(Number(result)) ? String(Math.round(Number(result))) : Number(result).toFixed(2).toString();
+      const valorStr = Number.isInteger(Number(result))
+        ? String(Math.round(Number(result)))
+        : Number(result).toFixed(2).toString();
       return [anoStr, valorNum, valorStr];
     });
 
-    const rsFilter = rs.filter((item): item is [string, number, string] => item !== null);
+    const rsFilter = rs.filter(
+      (item): item is [string, number, string] => item !== null
+    );
     if (rsFilter.length === 0) {
       setActiveTab("error");
       setData(null);
       return;
     }
     setActiveTab("graficos");
-
-    const titulos = {
-      IFAP003: "IFAP003 - Participação do pessoal terceirizado",
-      IFAP002: "IFAP002 - Participação do pessoal próprio",
-      IFAP001: "IFAP001 - Produtividade de pessoal",
-    };
-    setTituloIndicador(titulos[codigo] || `${codigo} - Indicador calculado`);
+    setActiveButtonGrafico(true);
+    setActiveButtonDados(false);
+    setTituloIndicador(getLabelAgua(codigo));
     setIndicador(rsFilter);
     setData([["Ano", "Dados", { role: "annotation" }], ...rsFilter]);
   }
@@ -204,24 +230,170 @@ export default function Agua({ municipio }: MunicipioProps) {
   
   }
 
-  async function getDadosCodigos(codigos, params: { id_eixo?: number; id_municipio?: number; ano?: number | null } = {}) {
-    try {
-      const body: Record<string, unknown> = {
-        codigos: Array.isArray(codigos) ? codigos : [codigos],
-        id_eixo: params.id_eixo ?? 2,
-        id_municipio: params.id_municipio ?? usuario.id_municipio,
-      };
-      if (params.ano != null && params.ano !== undefined) {
-        body.ano = params.ano;
-      }
-      const res = await api.post("get-por-codigos/", body);
-      return res?.data ?? [];
-    } catch (error) {
-      console.log(error);
-      return [];
+  function handleIndicador(data) {
+    if (data.indicador == "IN001") {
+      IN001(data);
+    }
+    if (data.indicador == "IN002") {
+      IN002(data);
+    }
+    if (data.indicador == "IN003") {
+      IN003(data);
+    }
+    if (data.indicador == "IN004") {
+      IN004(data);
+    }
+    if (data.indicador == "IN005") {
+      IN005(data);
+    }
+    if (data.indicador == "IN006") {
+      IN006(data);
+    }
+    if (data.indicador == "IN007") {
+      IN007(data);
+    }
+    if (data.indicador == "IN008") {
+      IN008(data);
+    }
+    if (data.indicador == "IN009") {
+      IN009(data);
+    }
+    if (data.indicador == "IN010") {
+      IN010(data);
+    }
+    if (data.indicador == "IN011") {
+      IN011(data);
+    }
+    if (data.indicador == "IN012") {
+      IN012(data);
+    }
+    if (data.indicador == "IN013") {
+      IN013(data);
+    }
+    if (data.indicador == "IN014") {
+      IN014(data);
+    }
+    if (data.indicador == "IN017") {
+      IN017(data);
+    }
+    if (data.indicador == "IN018") {
+      IN018(data);
+    }
+    if (data.indicador == "IN019") {
+      IN019(data);
+    }
+    if (data.indicador == "IN020") {
+      IN020(data);
+    }
+    if (data.indicador == "IN022") {
+      IN022(data);
+    }
+    if (data.indicador == "IN023") {
+      IN023(data);
+    }
+    if (data.indicador == "IN025") {
+      IN025(data);
+    }
+    if (data.indicador == "IN026") {
+      IN026(data);
+    }
+    if (data.indicador == "IN027") {
+      IN027(data);
+    }
+    if (data.indicador == "IN028") {
+      IN028(data);
+    }
+    if (data.indicador == "IN029") {
+      IN029(data);
+    }
+    if (data.indicador == "IN030") {
+      IN030(data);
+    }
+    if (data.indicador == "IN031") {
+      IN031(data);
+    }
+    if (data.indicador == "IN032") {
+      IN032(data);
+    }
+    if (data.indicador == "IN033") {
+      IN033(data);
+    }
+    if (data.indicador == "IN034") {
+      IN034(data);
+    }
+    if (data.indicador == "IN035") {
+      IN035(data);
+    }
+    if (data.indicador == "IN036") {
+      IN036(data);
+    }
+    if (data.indicador == "IN037") {
+      IN037(data);
+    }
+    if (data.indicador == "IN038") {
+      IN038(data);
+    }
+    if (data.indicador == "IN039") {
+      IN039(data);
+    }
+    if (data.indicador == "IN040") {
+      IN040(data);
+    }
+    if (data.indicador == "IN041") {
+      IN041(data);
+    }
+    if (data.indicador == "IN042") {
+      IN042(data);
+    }
+    if (data.indicador == "IN043") {
+      IN043(data);
+    }
+    if (data.indicador == "IN044") {
+      IN044(data);
+    }
+    if (data.indicador == "IN045") {
+      IN045(data);
+    }
+    if (data.indicador == "IN048") {
+      IN048(data);
+    }
+    if (data.indicador == "IN049") {
+      IN049(data);
+    }
+    if (data.indicador == "IN050") {
+      IN050(data);
+    }
+    if (data.indicador == "IN051") {
+      IN051(data);
+    }
+    if (data.indicador == "IN052") {
+      IN052(data);
+    }
+    if (data.indicador == "IN053") {
+      IN053(data);
+    }
+    if (data.indicador == "IN054") {
+      IN054(data);
+    }
+    if (data.indicador == "IN055") {
+      IN055(data);
+    }
+    if (data.indicador == "IN057") {
+      IN057(data);
+    }
+    if (data.indicador == "IN058") {
+      IN058(data);
+    }
+    if (data.indicador == "IN060") {
+      IN060(data);
+    }
+    if (data.indicador == "IN101") {
+      IN101(data);
+    }
+    if (data.indicador == "IN102") {
+      IN102(data);
     }
   }
-  
 
   async function IN002(data) {
     getDescricaoIndicador(data);
@@ -3331,7 +3503,18 @@ export default function Agua({ municipio }: MunicipioProps) {
           <TabsInstructons>
             Para obter os indicadores, selecione o município e o indicador.
           </TabsInstructons>
-          <form onSubmit={handleSubmit(handleIndicadorFormula)}>
+          <form
+            onSubmit={handleSubmit(
+              (data: { indicador?: string; id_municipio?: number }) => {
+                if (data.indicador) {
+                  handleIndicadorFormula({
+                    ...data,
+                    indicador: data.indicador,
+                  });
+                }
+              }
+            )}
+          >
             <table>
               <thead>
                 <tr>
@@ -3346,10 +3529,10 @@ export default function Agua({ municipio }: MunicipioProps) {
                     {...register("id_municipio", {
                       required: true,
                     })}>
-                      <option value="2">Cutias</option>
+                      <option value="">Município</option>
                       {municipios?.map((municipio, key) => (
                         <option key={key} value={municipio.id_municipio}>
-                          {municipio.nome}
+                          {municipio.municipio_nome}
                         </option>
                       ))}
                     </select><br />
@@ -3365,10 +3548,11 @@ export default function Agua({ municipio }: MunicipioProps) {
                      {...register("indicador", {
                       required: true,
                     })}>
-                      <optgroup label="Águas Pluviais (fórmula)">
-                        {CODIGOS_CALCULADOS.map((cod) => (
+                      <option value="">Indicador</option>
+                      <optgroup label="Abastecimento de Água (fórmula SINISA)">
+                        {CODIGOS_CALCULADOS_AGUA.map((cod) => (
                           <option key={cod} value={cod}>
-                            {cod}
+                            {getLabelAgua(cod)}
                           </option>
                         ))}
                       </optgroup>
@@ -3406,7 +3590,9 @@ export default function Agua({ municipio }: MunicipioProps) {
             </TabsTable>
           </TabsContent>
         )}
-        {activeTab === "graficos" && (
+        {activeTab === "graficos" &&
+          Array.isArray(data) &&
+          data.length > 0 && (
           <TabsContent ref={printRef}>
             <TabsTitleIndicador>{tituloIndicador}</TabsTitleIndicador>
             <Chart
@@ -3417,6 +3603,13 @@ export default function Agua({ municipio }: MunicipioProps) {
               height={"500px"}
             />
           </TabsContent>
+        )}
+        {activeTab === "graficos" &&
+          (!Array.isArray(data) || data.length === 0) && (
+          <TabsInstructons>
+            Selecione o município e o indicador e clique em Buscar para gerar o
+            gráfico.
+          </TabsInstructons>
         )}
         {activeTab === "error" && (
           <TabsError>

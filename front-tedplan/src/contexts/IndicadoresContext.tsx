@@ -73,7 +73,7 @@ export function AuthProvider({ children }) {
       })
       .catch((error) => {
         if (error) {
-          Router.push("/indicadores/login_indicadores");
+          Router.push("/");
           return data;
         }
         return error;

@@ -1,0 +1,326 @@
+                             SECRETARIA NACIONAL DE SANEAMENTO AMBIENTAL / MINISTÉRIO DAS CIDADES
+                             SISTEMA NACIONAL DE INFORMAÇÕES EM SANEAMENTO BÁSICO - SINISA
+                             INDICADORES DO MÓDULO ÁGUAS PLUVIAIS
+                             04/04/2025
+
+
+                                                                                 PALAVRA-                                                                                                                                           INDICADOR CORRESPONDENTE OU                       ANO DE
+GRUPO DO INDICADOR                 NOME DO INDICADOR                 CÓDIGO                         UNIDADE          FÓRMULA DE CÁLCULO                                         INFORMAÇÕES
+                                                                                  CHAVE                                                                                                                                                    SIMILAR NO SNIS                        IMPLEMENTAÇÃO
+                             Parcela de área urbanizada em relação                                                                                GAP0301: Área urbana total, incluindo áreas urbanas isoladas                     IN042 - Parcela de área urbana em relação à
+          Geral                                                      IGE0001   Área urbanizada      percentual      (GAP0301 / OGM0005) x 100                                                                                                                                         Ano 01
+                             à área total                                                                                                         OGM0005: Área territorial total do município                                     área total
+                             Produtividade de pessoal dos serviços                                                                                GFI2336: Quantidade total de pessoal dos serviços de Drenagem e Manejo das
+                                                                                                 empregados/1.000                                                                                                            IN044 - Produtividade média dos varredores
+     Administrativo          de Drenagem e Manejo das Águas          IFAP001       Pessoal                          (GFI2336 / DFE0002) x 1.000   Águas Pluviais Urbanas                                                                                                              Ano 01
+                                                                                                    habitantes                                                                                                               (prefeitura + empresas contratadas)
+                             Pluviais Urbanas                                                                                                     DFE0002: População urbana residente
+                                                                                                                                                  GFI2334: Quantidade de pessoal próprio dos serviços de Drenagem e Manejo         IN001 - Participação do Pessoal Próprio
+                             Participação do pessoal próprio nos
+                                                                                                                                                  das Águas Pluviais Urbanas                                                       Sobre o Total de Pessoal Alocado nos
+     Administrativo          serviços de Drenagem e Manejo das       IFAP002       Pessoal          percentual        (GFI2334 / GFI2336) x 100                                                                                                                                       Ano 01
+                                                                                                                                                  GFI2336: Quantidade total de pessoal dos serviços de Drenagem e Manejo das       Serviços de Drenagem e Manejo das Águas
+                             Águas Pluviais Urbanas
+                                                                                                                                                  Águas Pluviais Urbanas                                                           Pluviais Urbanas
+                                                                                                                                                  GFI2335: Quantidade de pessoal terceirizado dos serviços de Drenagem e           IN002 - Participação do Pessoal Terceirizado
+                             Participação do pessoal terceirizado
+                                                                                                                                                  Manejo das Águas Pluviais Urbanas                                                sobre o Total de Pessoal Alocado nos
+     Administrativo          nos serviços de Drenagem e Manejo       IFAP003       Pessoal          percentual        (GFI2335 / GFI2336) x 100                                                                                                                                       Ano 01
+                                                                                                                                                  GFI2336: Quantidade total de pessoal dos serviços de Drenagem e Manejo das       Serviços de Drenagem e Manejo das Águas
+                             das Águas Pluviais Urbanas
+                                                                                                                                                  Águas Pluviais Urbanas                                                           Pluviais Urbanas
+                             Receita operacional total média dos                                                                                  GFI1303: Receita operacional total (direta + indireta) dos serviços Drenagem e   IN005 - Taxa média praticada para os
+       Financeiro            serviços de Drenagem e Manejo das       IFAP004    Receita média     R$/imóvel.ano         GFI1303 / GAP2101         Manejo das Águas Pluviais Urbanas                                                serviços de Drenagem e Manejo das Águas            Ano 01
+                             Águas Pluviais Urbanas                                                                                               GAP2101: Quantidade total de imóveis existente na área urbana                    Pluviais Urbanas
+                             Incidência de cobrança dos serviços
+                                                                                                                                                  GFI1309: Quantidade total de imóveis urbanos com cobrança relativa aos
+                             de Drenagem e Manejo das Águas                                                                                                                                                                        IN006 - Receita Operacional Média do
+       Financeiro                                                    IFAP005      Cobrança          percentual       (GFI1309 / GAP2101) x 100    serviços de Drenagem e Manejo das Águas Pluviais Urbanas                                                                            Ano 01
+                             Pluviais Urbanas nos imóveis                                                                                                                                                                          Serviço por Unidades Tributadas
+                                                                                                                                                  GAP2101: Quantidade total de imóveis existente na área urbana
+                             existentes
+                                                                                                                                                                                                                                   IN010 - Participação da Despesa Total dos
+                             Despesa total média dos serviços de                                                                                  GFI2317: Despesas totais com os serviços (DTS) de Drenagem e Manejo das
+                                                                                                                                                                                                                                   Serviços de Drenagem e Manejo das Águas
+       Financeiro            Drenagem e Manejo das Águas Pluviais    IFAP006    Despesa média     R$/imóvel.ano          GFI2317 / GAP2101        Águas Pluviais Urbanas                                                                                                              Ano 01
+                                                                                                                                                                                                                                   Pluviais Urbanas na Despesa Total do
+                             Urbanas                                                                                                              GAP2101: Quantidade total de imóveis existente na área urbana
+                                                                                                                                                                                                                                   Município
+                             Participação das despesas totais dos                                                                                                                                                                  IN010 - Participação da Despesa Total dos
+                                                                                                                                                  GFI2317: Despesas totais com os serviços (DTS) de Drenagem e Manejo das
+                             serviços de Drenagem e Manejo das                                                                                                                                                                     Serviços de Drenagem e Manejo das Águas
+       Financeiro                                                    IFAP007      Despesa           percentual        (GFI2317 / GFI2300) x 100   Águas Pluviais Urbanas                                                                                                              Ano 01
+                             Águas Pluviais Urbanas na despesa                                                                                                                                                                     Pluviais Urbanas na Despesa Total do
+                                                                                                                                                  GFI2300: Despesa total do município
+                             total do município                                                                                                                                                                                    Município
+                             Despesa total média per capita dos                                                                                   GFI2317: Despesas totais com os serviços (DTS) de Drenagem e Manejo das          IN048 - Despesa per capita com serviços de
+       Financeiro            serviços de Drenagem e Manejo das       IFAP008    Despesa média       R$/hab.ano           GFI2317 / DFE0002        Águas Pluviais Urbanas                                                           Drenagem e Manejo das Águas Pluviais               Ano 01
+                             Águas Pluviais Urbanas                                                                                               DFE0002: População urbana residente                                              Urbanas
+                                                                                                                                                  GFI1303: Receita operacional total (direta + indireta) dos serviços Drenagem e
+                             Margem das despesas totais com os                                                                                                                                                                     IN050 - Diferença relativa entre despesas e
+                                                                                                                                                  Manejo das Águas Pluviais Urbanas
+       Financeiro            serviços de Drenagem e Manejo de        IFAP009   Margem, Despesa      percentual        (GFI2317 / GFI1303) x 100                                                                                    receitas de Drenagem e Manejo de Águas             Ano 01
+                                                                                                                                                  GFI2317: Despesas totais com os serviços (DTS) de Drenagem e Manejo das
+                             Águas Pluviais urbanas                                                                                                                                                                                Pluviais urbanas
+                                                                                                                                                  Águas Pluviais Urbanas
+                             Investimento total médio per capita                                                                                  GFI2321: Investimento total realizado pelo prestador para os serviços de
+                                                                                                                                                                                                                                   IN049 - Investimento per capita em drenagem
+      Investimento           nos serviços de Drenagem e Manejo de    IFAP010     Investimento       R$/hab.ano          GFI2321) / DFE0002        Drenagem e Manejo das Águas Pluviais Urbanas                                                                                        Ano 01
+                                                                                                                                                                                                                                   e Manejo de Águas Pluviais Urbanas
+                             Águas Pluviais Urbanas                                                                                               DFE0002: População urbana residente
+
+
+                             Parcela de vias públicas pavimentadas                                                                                GAP0304: Extensão total de vias públicas urbanas (com e sem pavimento)           IN020 - Taxa de cobertura de pavimentação e
+Operacional/Infraestrutura                                           IAP0001     Via pública        percentual       (GAP0303 / GAP0304) x 100                                                                                                                                        Ano 01
+                             na área urbana                                                                                                       GAP0303: Extensão total de vias públicas urbanas com pavimento                   meio-fio na área urbana do município
+
+
+
+                           Parcela de vias públicas com redes de                                                                                  GAP0305: Extensão total de vias públicas urbanas com redes de águas pluviais IN021 - Taxa de cobertura de vias públicas
+                                                                                Rede de água
+Operacional/Infraestrutura águas pluviais subterrâneas na área       IAP0002                        percentual       (GAP0305 / GAP0304) x 100    subterrâneas                                                                 com redes ou canais pluviais subterrâneos              Ano 01
+                                                                                   pluvial
+                           urbana                                                                                                                 GAP0304: Extensão total de vias públicas urbanas (com e sem pavimento)       na área urbana
+
+                                                                                                                                                                                                                                   IN025 - Parcela de cursos d’água naturais
+                             Parcela de parques lineares na área                                                                                  GAP1104: Extensão ocupada total de parques lineares
+Operacional/Infraestrutura                                           IAP0003    Parque linear       percentual       (GAP1104 /GAP0402) x 100                                                                                      perenes em área urbana com parques                 Ano 01
+                             urbana                                                                                                               GAP0402: Extensão total dos cursos d’água naturais em áreas urbanas
+                                                                                                                                                                                                                                   lineares
+                                                                                                                                                  GAP0404: Extensão total dos cursos d’água naturais canalizados abertos em
+                             Parcela de cursos d'água naturais                                                                                                                                                                     IN026 - Parcela de cursos d’água naturais
+Operacional/Infraestrutura                                           IAP0004     Curso d'água       percentual       (GAP0404 / GAP0402) x 100    áreas urbanas                                                                                                                       Ano 01
+                             perenes com canalização aberta                                                                                                                                                                        perenes com canalização aberta
+                                                                                                                                                  GAP0402: Extensão total dos cursos d’água naturais em áreas urbanas
+                             SECRETARIA NACIONAL DE SANEAMENTO AMBIENTAL / MINISTÉRIO DAS CIDADES
+                             SISTEMA NACIONAL DE INFORMAÇÕES EM SANEAMENTO BÁSICO - SINISA
+                             INDICADORES DO MÓDULO ÁGUAS PLUVIAIS
+                             04/04/2025
+
+
+                                                                                   PALAVRA-                                                                                                                                                          INDICADOR CORRESPONDENTE OU                      ANO DE
+GRUPO DO INDICADOR                 NOME DO INDICADOR                  CÓDIGO                            UNIDADE                    FÓRMULA DE CÁLCULO                                               INFORMAÇÕES
+                                                                                    CHAVE                                                                                                                                                                   SIMILAR NO SNIS                       IMPLEMENTAÇÃO
+                                                                                                                                                                       GAP0405: Extensão total dos cursos d’água naturais canalizados fechados em
+                             Parcela de cursos d’água naturais                                                                                                                                                                                    IN027 - Parcela de cursos d’água naturais
+Operacional/Infraestrutura                                            IAP0005     Curso d'água          percentual                 (GAP0405 / GAP0402) x 100           áreas urbanas                                                                                                                  Ano 01
+                             perenes com canalização fechada                                                                                                                                                                                      perenes com canalização fechada
+                                                                                                                                                                       GAP0402: Extensão total dos cursos d’água naturais em áreas urbanas
+
+                                                                                                                                                                       GAP0403: Extensão total dos cursos d’água naturais com diques ou pôlderes
+                             Parcela de cursos d’água naturais                                                                                                                                                                                     IN029 - Parcela de cursos d’água naturais
+Operacional/Infraestrutura                                            IAP0006     Curso d'água          percentual                 (GAP0403 / GAP0402) x 100           em áreas urbanas                                                                                                               Ano 01
+                             perenes com diques                                                                                                                                                                                                    perenes com diques
+                                                                                                                                                                       GAP0402: Extensão total dos cursos d’água naturais em áreas urbanas
+
+                           Quantidade média de pontos de
+                                                                                Captação de água                                                                       GAP0306: Quantidade de pontos de captação de águas pluviais
+Operacional/Infraestrutura captação de águas pluviais em vias         IAP0007                          unidades/km                    GAP0306 / GAP0303                                                                                            Não há                                             Ano 01
+                                                                                     pluvial                                                                           GAP0303: Extensão total de vias públicas urbanas com pavimento
+                           públicas urbanas com pavimento
+                             Quantidade média de pontos de
+                                                                                                                                                                       GAP0306: Quantidade de pontos de captação de águas pluviais
+                             captação de águas pluviais em vias                 Captação de água
+Operacional/Infraestrutura                                            IAP0008                          unidades/km                    GAP0306 / GAP0305                GAP0305: Extensão total de vias públicas urbanas com redes de águas pluviais Não há                                            Ano 01
+                             públicas urbanas com redes de águas                     pluvial
+                                                                                                                                                                       subterrâneas
+                             pluviais
+
+                           Quantidade média de poços de visita                                                                                                         GAP0312: Quantidade de poços de visita (PV) da rede de drenagem
+Operacional/Infraestrutura (PV) em vias públicas urbanas com          IAP0009     Poço de visita       unidades/km                    GAP0312 / GAP0305                GAP0305: Extensão total de vias públicas urbanas com redes de águas pluviais Não há                                            Ano 01
+                           redes de águas pluviais                                                                                                                     subterrâneas
+
+
+                                                                                                                                                                       GAP2110: Quantidade de domicílios sujeitos a risco de inundação na área
+                             Parcela de domicílios sujeitos a risco                Domicílio,                                                                                                                                                      IN040 - Parcela de domicílios em situação de
+     Gestão de risco                                                  IGR0001                           percentual                 (GAP2110 / GAP2103) x 100           urbana                                                                                                                         Ano 01
+                             de inundação na área urbana                           Inundação                                                                                                                                                       risco de inundação
+                                                                                                                                                                       GAP2103: Quantidade total de domicílios existente na área urbana
+
+
+                                                                                                                                                                       GAP2212: Quantidade total de pessoas desabrigadas ou desalojadas, na área
+                                                                                                                                                                       urbana, devido a ocorrência de eventos hidrológicos impactantes no ano de
+                                                                                                                                                                       referência, registrada no sistema eletrônico da Secretaria Nacional de
+                                                                                   População,                                                                          Proteção e Defesa Civil (Fonte: S2ID)
+                             Parcela da população impactada por                                                                                                                                                                                     IN041 - Parcela da população impactada por
+     Gestão de risco                                                  IGR0002        Evento             percentual           [(GAP2212 + GAP2213) / DFE0002] x 100     GAP2213: Número de pessoas desabrigadas ou desalojadas na área urbana                                                          Ano 01
+                             eventos hidrológicos                                                                                                                                                                                                   eventos hidrológicos
+                                                                                   hidrológico                                                                         devido a eventos hidrológicos impactantes no ano de referência, que não foi
+                                                                                                                                                                       registrado no sistema eletrônico (S2ID) da Secretaria Nacional de Proteção e
+                                                                                                                                                                       Defesa Civil
+                                                                                                                                                                       DFE0002: População urbana residente
+
+
+                                                                                                                                                                     GAP2216: Quantidade total de óbitos, na área urbana, devido a ocorrência de
+                                                                                                                                                                     eventos hidrológicos impactantes no ano de referência, registrada no sistema
+                             Quantidade média de óbitos por                                                                                                          eletrônico da Secretaria Nacional de Proteção e Defesa Civil (Fonte: S2ID)
+                                                                                  Óbito, Evento
+     Gestão de risco         habitante em decorrência de eventos      IGR0003                       óbitos/100 mil hab.    [(GAP2216 + GAP2217) / DFE0002] x 100.000 GAP2217: Número de óbitos na área urbana decorrentes de eventos              IN046 - Índice de Óbitos                            Ano 01
+                                                                                   hidrológico
+                             hidrológicos                                                                                                                            hidrológicos impactantes no ano de referência, que não foi registrado no
+                                                                                                                                                                     sistema eletrônico (S2ID) da Secretaria Nacional de Proteção e Defesa Civil
+                                                                                                                                                                     DFE0002: População urbana residente
+
+                                                                                                                                                                     GAP2306: Quantidade de pessoas transferidas para habitações provisórias
+                             Quantidade média de pessoas                             Pessoa                                                                          durante ou após os eventos hidrológicos impactantes
+                                                                                                                                                                                                                                                   IN047 - Habitantes realocados em
+     Gestão de risco         realocadas por habitante em              IGR0004   realocada, Evento   pessoas/100 mil hab.   [(GAP2306 + GAP2307) / DFE0002] x 100.000 GAP2307: Quantidade de pessoas realocadas para habitações permanentes                                                            Ano 01
+                                                                                                                                                                                                                                                   decorrência de eventos hidrológicos
+                             decorrência de eventos hidrológicos                   hidrológico                                                                       durante ou após os eventos hidrológicos impactantes
+                                                                                                                                                                     DFE0002: População urbana residente
+                     SECRETARIA NACIONAL DE SANEAMENTO AMBIENTAL / MINISTÉRIO DAS CIDADES
+                     SISTEMA NACIONAL DE INFORMAÇÕES EM SANEAMENTO BÁSICO - SINISA
+                     INDICADORES DO MÓDULO ÁGUAS PLUVIAIS
+                     04/04/2025
+
+
+                                                               PALAVRA-                                                                                                                                                   INDICADOR CORRESPONDENTE OU                  ANO DE
+GRUPO DO INDICADOR        NOME DO INDICADOR         CÓDIGO                         UNIDADE                 FÓRMULA DE CÁLCULO                                            INFORMAÇÕES
+                                                                CHAVE                                                                                                                                                            SIMILAR NO SNIS                   IMPLEMENTAÇÃO
+                                                                                                                                            GAP2212: Quantidade total de pessoas desabrigadas ou desalojadas, na área
+                                                                                                                                            urbana, devido a ocorrência eventos hidrológicos impactantes, no ano de
+                                                                                                                                            referência, registrada no sistema eletrônico da Secretaria Nacional de
+                                                                                                                                            Proteção e Defesa Civil (Fonte: S2ID)
+                                                                                                                                            GAP2213: Número de pessoas desabrigadas ou desalojadas na área urbana
+                                                                                                                                            devido a eventos hidrológicos impactantes no ano de referência, que não foi
+                                                                                                                                            registrado no sistema eletrônico (S2ID) da Secretaria Nacional de Proteção e
+                                                                                                                                            Defesa Civil
+                                                                                                                                            GAP2202: Quantidade de ocorrências de enxurradas na área urbana, no ano
+                                                                                                                                            de referênca, registrado no sistema eletrônico da Secretaria Nacional de
+                                                                                                                                            Proteção e Defesa Civil (Fonte: S2ID)
+                                                                                                    (GAP2212 + GAP2213) / (GAP2202 +
+                                                                                                                                            GAP2203: Número de enxurradas na área urbana do município, no ano de
+                     Quantidade média de pessoas                                                    GAP2203 + GAP2205 + GAP2206 + GAP2208                                                                                 IN053 - Quantidade de enxurradas,
+                                                              Pessoa, Evento                                                                referência, que não foi registrado no sistema eletrônico (S2ID) da Secretaria
+   Gestão de risco   impactadas em decorrência de   IGR0005                    pessoas/evento.ano   + GAP2209)                                                                                                            alagamentos e inundações nos últimos 5       Ano 01
+                                                                hidrológico                                                                 Nacional de Proteção e Defesa Civil
+                     eventos hidrológicos                                                                                                                                                                                 anos
+                                                                                                                                            GAP2205: Quantidade de ocorrências de alagamentos na área urbana, no ano
+                                                                                                                                            de referência, registrado no sistema eletrônico da Secretaria Nacional de
+                                                                                                                                            Proteção e Defesa Civil (Fonte: S2ID)
+                                                                                                                                            GAP2206: Número de alagamentos na área urbana do município, no ano de
+                                                                                                                                            referência, que não foi registrado no sistema eletrônico (S2ID) da Secretaria
+                                                                                                                                            Nacional de Proteção e Defesa Civil
+                                                                                                                                            GAP2208: Quantidade de ocorrências de inundações na área urbana, no ano
+                                                                                                                                            de referência, registrado no sistema eletrônico da Secretaria Nacional de
+                                                                                                                                            Proteção e Defesa Civil (Fonte: S2ID)
+                                                                                                                                            GAP2209: Número de inundações na área urbana do município, no ano de
+                                                                                                                                            referência, que não foi registrado no sistema eletrônico (S2ID) da Secretaria
+                                                                                                                                            Nacional de Proteção e Defesa Civil
+                     SECRETARIA NACIONAL DE SANEAMENTO AMBIENTAL / MINISTÉRIO DAS CIDADES
+                     SISTEMA NACIONAL DE INFORMAÇÕES EM SANEAMENTO BÁSICO - SINISA
+                     INDICADORES DO MÓDULO ÁGUAS PLUVIAIS
+                     04/04/2025
+
+
+                                                                      PALAVRA-                                                                                                                                                         INDICADOR CORRESPONDENTE OU                  ANO DE
+GRUPO DO INDICADOR         NOME DO INDICADOR               CÓDIGO                          UNIDADE                   FÓRMULA DE CÁLCULO                                               INFORMAÇÕES
+                                                                       CHAVE                                                                                                                                                                  SIMILAR NO SNIS                   IMPLEMENTAÇÃO
+
+                                                                                                                                                      GAP2211: Quantidade total de pessoas desabrigadas ou desalojadas, na área
+                                                                                                                                                      urbana, devido a ocorrência eventos hidrológicos impactantes, nos últimos 5
+                                                                                                                                                      anos, registrada no sistema eletrônico da Secretaria Nacional de Proteção e
+                                                                                                                                                      Defesa Civil (Fonte: S2ID)
+                                                                                                                                                      GAP2213: Número de pessoas desabrigadas ou desalojadas na área urbana
+                                                                                                                                                      devido a eventos hidrológicos impactantes no ano de referência, que não foi
+                                                                                                                                                      registrado no sistema eletrônico (S2ID) da Secretaria Nacional de Proteção e
+                                                                                                                                                      Defesa Civil
+                                                                                                                                                      GAP2201: Quantidade de ocorrências de enxurradas na área urbana, nos
+                                                                                                                                                      últimos 5 anos, registrado no sistema eletrônico da Secretaria Nacional de
+                                                                                                                (GAP2211 + GAP2213) / (GAP2201 +      Proteção e Defesa Civil (Fonte: S2ID)
+                                                                                                            GAP2203 + GAP2204 + GAP2206 + GAP2207 GAP2203: Número de enxurradas na área urbana do município, no ano de
+                     Quantidade média de pessoas                                                                             + GAP2209)               referência, que não foi registrado no sistema eletrônico (S2ID) da Secretaria
+                                                                                                                                                                                                                                    IN053 - Quantidade de enxurradas,
+                     impactadas em decorrência de                    Pessoa, Evento                                                                   Nacional de Proteção e Defesa Civil
+   Gestão de risco                                         IGR0006                    pessoas/evento.5 anos                                                                                                                         alagamentos e inundações nos últimos 5          Ano 5
+                     eventos hidrológicos nos últimos 5                hidrológico                          Observação: GAP2213, GAP2203, GAP2206 e GAP2204: Quantidade de ocorrências de alagamentos na área urbana, nos
+                                                                                                                                                                                                                                    anos
+                     anos                                                                                    2209 é a soma soma dos valores do SINISA últimos 5 anos, registrado no sistema eletrônico da Secretaria Nacional de
+                                                                                                               dos últimos 5 anos. Necessita de série Proteção e Defesa Civil (Fonte: S2ID)
+                                                                                                                    histórica para ser calculado.     GAP2206: Número de alagamentos na área urbana do município, no ano de
+                                                                                                                                                      referência, que não foi registrado no sistema eletrônico (S2ID) da Secretaria
+                                                                                                                                                      Nacional de Proteção e Defesa Civil
+                                                                                                                                                      GAP2207: Quantidade de ocorrências de inundações na área urbana, nos
+                                                                                                                                                      últimos 5 anos, registrado no sistema eletrônico da Secretaria Nacional de
+                                                                                                                                                      Proteção e Defesa Civil (Fonte: S2ID)
+                                                                                                                                                      GAP2209: Número de inundações na área urbana do município, no ano de
+                                                                                                                                                      referência, que não foi registrado no sistema eletrônico (S2ID) da Secretaria
+                                                                                                                                                      Nacional de Proteção e Defesa Civil
+                                                                                                                                                      Observação: GAP2213, GAP2203, GAP2206 e 2209 é a soma dos valores do
+                                                                                                                                                      SINISA dos últimos 5 anos. Necessita de série histórica para ser calculado.
+
+
+                                                                                                                                                         GAP2216: Quantidade total de óbitos, na área urbana, devido a ocorrência
+                                                                                                                                                         eventos hidrológicos impactantes, no ano de referência, registrada no sistema
+                                                                                                                                                         eletrônico da Secretaria Nacional de Proteção e Defesa Civil (Fonte: S2ID)
+                                                                                                                                                         GAP2217: Número de óbitos na área urbana decorrentes de eventos
+                                                                                                                                                         hidrológicos impactantes no ano de referência, que não foi registrado no
+                                                                                                                                                         sistema eletrônico (S2ID) da Secretaria Nacional de Proteção e Defesa Civil
+                                                                                                                                                         GAP2202: Quantidade de ocorrências de enxurradas na área urbana, no ano
+                                                                                                                                                         de referênca, registrado no sistema eletrônico da Secretaria Nacional de
+                                                                                                                                                         Proteção e Defesa Civil (Fonte: S2ID)
+                                                                                                                                                         GAP2203: Número de enxurradas na área urbana do município, no ano de
+                                                                                                             (GAP2216 + GAP2217) / (GAP2202 +
+                                                                                                                                                         referência, que não foi registrado no sistema eletrônico (S2ID) da Secretaria
+                                                                                                             GAP2203 + GAP2205 + GAP2206 + GAP2208                                                                                     IN053 - Quantidade de enxurradas,
+                     Quantidade média de óbitos em                   Pessoa, Evento                                                                      Nacional de Proteção e Defesa Civil
+   Gestão de risco                                         IGR0007                      óbitos/evento.ano    + GAP2209)                                                                                                                alagamentos e inundações nos últimos 5       Ano 01
+                     decorrência de eventos hidrológicos               hidrológico                                                                       GAP2205: Quantidade de ocorrências de alagamentos na área urbana, no ano
+                                                                                                                                                                                                                                       anos
+                                                                                                                                                         de referência, registrado no sistema eletrônico da Secretaria Nacional de
+                                                                                                                                                         Proteção e Defesa Civil (Fonte: S2ID)
+                                                                                                                                                         GAP2206: Número de alagamentos na área urbana do município, no ano de
+                                                                                                                                                         referência, que não foi registrado no sistema eletrônico (S2ID) da Secretaria
+                                                                                                                                                         Nacional de Proteção e Defesa Civil
+                                                                                                                                                         GAP2208: Quantidade de ocorrências de inundações na área urbana, no ano
+                                                                                                                                                         de referência, registrado no sistema eletrônico da Secretaria Nacional de
+                                                                                                                                                         Proteção e Defesa Civil (Fonte: S2ID)
+                                                                                                                                                         GAP2209: Número de inundações na área urbana do município, no ano de
+                                                                                                                                                         referência, que não foi registrado no sistema eletrônico (S2ID) da Secretaria
+                                                                                                                                                         Nacional de Proteção e Defesa Civil
+                     SECRETARIA NACIONAL DE SANEAMENTO AMBIENTAL / MINISTÉRIO DAS CIDADES
+                     SISTEMA NACIONAL DE INFORMAÇÕES EM SANEAMENTO BÁSICO - SINISA
+                     INDICADORES DO MÓDULO ÁGUAS PLUVIAIS
+                     04/04/2025
+
+
+                                                                      PALAVRA-                                                                                                                                                           INDICADOR CORRESPONDENTE OU                   ANO DE
+GRUPO DO INDICADOR         NOME DO INDICADOR               CÓDIGO                          UNIDADE                    FÓRMULA DE CÁLCULO                                                INFORMAÇÕES
+                                                                       CHAVE                                                                                                                                                                    SIMILAR NO SNIS                    IMPLEMENTAÇÃO
+
+                                                                                                                                                        GAP2215: Quantidade total de óbitos, na área urbana, devido a ocorrência
+                                                                                                                                                        eventos hidrológicos impactantes, nos últimos 5 anos, registrada no sistema
+                                                                                                                                                        eletrônico da Secretaria Nacional de Proteção e Defesa Civil (Fonte: S2ID)
+                                                                                                                                                        GAP2217: Número de óbitos na área urbana decorrentes de eventos
+                                                                                                                                                        hidrológicos impactantes no ano de referência, que não foi registrado no
+                                                                                                                                                        sistema eletrônico (S2ID) da Secretaria Nacional de Proteção e Defesa Civil
+                                                                                                                                                        GAP2201: Quantidade de ocorrências de enxurradas na área urbana, nos
+                                                                                                                                                        últimos 5 anos, registrado no sistema eletrônico da Secretaria Nacional de
+                                                                                                                                                        Proteção e Defesa Civil (Fonte: S2ID)
+                                                                                                                  (GAP2215 + GAP2217) / (GAP2201 +      GAP2203: Número de enxurradas na área urbana do município, no ano de
+                                                                                                              GAP2203 + GAP2204 + GAP2206 + GAP2207 referência, que não foi registrado no sistema eletrônico (S2ID) da Secretaria
+                                                                                                                               + GAP2209)               Nacional de Proteção e Defesa Civil
+                     Quantidade média de óbitos em
+                                                                      Óbito, Evento                                                                     GAP2204: Quantidade de ocorrências de alagamentos na área urbana, nos           IN054 - Quantidade de óbitos por eventos
+   Gestão de risco   decorrência de eventos hidrológicos   IGR0008                     óbitos/evento.5 anos                                                                                                                                                                            Ano 5
+                                                                       hidrológico                            Observação: GAP2217, GAP2203, GAP2206 e últimos 5 anos, registrado no sistema eletrônico da Secretaria Nacional de        pluviométricos nos últimos 5 anos
+                     nos últimos 5 anos
+                                                                                                               2209 é a soma soma dos valores do SINISA Proteção e Defesa Civil (Fonte: S2ID)
+                                                                                                                 dos últimos 5 anos. Necessita de série GAP2206: Número de alagamentos na área urbana do município, no ano de
+                                                                                                                      histórica para ser calculado.     referência, que não foi registrado no sistema eletrônico (S2ID) da Secretaria
+                                                                                                                                                        Nacional de Proteção e Defesa Civil
+                                                                                                                                                        GAP2207: Quantidade de ocorrências de inundações na área urbana, nos
+                                                                                                                                                        últimos 5 anos, registrado no sistema eletrônico da Secretaria Nacional de
+                                                                                                                                                        Proteção e Defesa Civil (Fonte: S2ID)
+                                                                                                                                                        GAP2209: Número de inundações na área urbana do município, no ano de
+                                                                                                                                                        referência, que não foi registrado no sistema eletrônico (S2ID) da Secretaria
+                                                                                                                                                        Nacional de Proteção e Defesa Civil
+                                                                                                                                                        Observação: GAP2217, GAP2203, GAP2206 e 2209 é a soma dos valores do
+                                                                                                                                                        SINISA dos últimos 5 anos. Necessita de série histórica para ser calculado.
+
+                                                                                                                                                          GAP2219: Quantidade de imóveis atingidos na área urbana devido a eventos
+                     Parcela de imóveis atingidos por                Imóveis, Evento
+   Gestão de risco                                         IGR0009                         percentual                 (GAP2219 / GAP2101) x 100           hidrológicos impactantes no ano de referência                                 Não há                                         Ano 01
+                     eventos hidrológicos na área urbana               hidrológico
+                                                                                                                                                          GAP2101: Quantidade total de imóveis existente na área urbana
+

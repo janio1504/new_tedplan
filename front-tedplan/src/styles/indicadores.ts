@@ -220,6 +220,7 @@ export const StatusMunicipio = styled.div`
   padding: 40px 0;
   justify-content: center;
   width: 100%;
+  clear: both;
   display: flex;
   background: #1caecc;
   justify-content: center;
@@ -512,16 +513,19 @@ export const DivConteudo = styled.div`
 export const DivRelatorios = styled.div`
   display: flex;
   flex-direction: row;
-  justify-content: space-around;
+  justify-content: center;
+  align-items: stretch;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: 8px 0 16px;
 
   @media (max-width: 1000px) {
     flex-direction: column;
     min-width: 0;
-    max-width: 100vh;
+    max-width: 100%;
     width: 100%;
     gap: 12px;
     align-items: center;
-    width: 100%;
   }
 `;
 
@@ -529,10 +533,24 @@ export const DivColRelatorios = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 25%;
-  height: 100%;
+  justify-content: space-between;
+  width: 300px;
+  max-width: 100%;
   color: #666;
-  padding: 20px;
+  padding: 14px 12px;
+  background: #fff;
+  border: 1px solid #e8eef3;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(5, 61, 104, 0.05);
+
+  img {
+    width: 250px !important;
+    height: auto !important;
+    max-width: 250px;
+    object-fit: contain;
+    margin: 8px 0;
+  }
+
   li {
     color: blue;
     cursor: pointer;
@@ -541,29 +559,42 @@ export const DivColRelatorios = styled.div`
   }
 
   @media (max-width: 1000px) {
-    width: 90%;
+    width: 300px;
   }
 `;
 
 export const TituloRelatorios = styled.div`
-  font-size: 24px;
-  font-weight: bolder;
-  color: #70b8c2;
+  font-size: 15px;
+  font-weight: 700;
+  color: #0085bd;
   text-align: center;
+  line-height: 1.25;
+
   p {
-    font-size: 18px;
+    margin: 0 0 2px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #64748b;
   }
 `;
+
 export const BaixarRelatorio = styled.div`
-  width: 200px;
+  width: 100%;
+  max-width: 140px;
   text-align: center;
-  margin-top: 10px;
-  background-color: #3d6ca6;
-  font-size: 22px;
+  margin-top: 8px;
+  background-color: #0085bd;
+  font-size: 14px;
+  font-weight: 600;
   color: #fff;
-  border-radius: 5px;
-  padding: 5px 20px;
+  border-radius: 8px;
+  padding: 8px 14px;
   cursor: pointer;
+  transition: background 0.2s ease;
+
+  &:hover {
+    background-color: #053d68;
+  }
 `;
 
 export const BotaoResiduos = styled.div`
@@ -971,10 +1002,8 @@ export const InputG = styled.div`
   }
 
   @media (max-width: 768px) {
-  width: 100%;
+    width: 100%;
   }
-
-}
 `;
 
 export const DivEixo = styled.div`
@@ -997,59 +1026,59 @@ export const DivEixo = styled.div`
 `;
 
 export const Form = styled.form`
-  display: flex;  
-  background-color: #fff;
+  display: flex;
+  background-color: transparent;
   width: 100%;
   font-size: 14px;
   flex-direction: column;
-  border-radius: 10px;
-  align-items: center;
-  justify-content: center;
-  input {
-    border: 2px solid #ccc;
-    border-radius: 5px;
-    padding: 15px 15px;
-    margin: 0px 5px 10px 5px;
-    color: #666;
-    float: left;
-  }
+  border-radius: 12px;
+  align-items: stretch;
+  justify-content: flex-start;
 
-  input:focus-within {
-   
+  input {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 0.65rem 0.85rem;
+    margin: 0;
+    color: #1e293b;
+    float: none;
   }
 
   textarea {
-    border: 1px solid #eee;
-    border-radius: 5px;
-    padding: 10px 15px;
-    margin: 10px;
-    height: 200px;
-    border: 2px solid #ccc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 0.65rem 0.85rem;
+    margin: 0;
+    min-height: 120px;
   }
+
   label {
-    color: #666;
-    margin: 10px 0 0 15px;
-    font-size: 14px;
+    color: #475569;
+    margin: 0 0 0.35rem 0;
+    font-size: 0.875rem;
+    font-weight: 600;
   }
 
   select {
-    border: 2px solid #999999;
-    border-radius: 5px;
-    padding: 10px 15px;
-    margin: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 0.65rem 0.85rem;
+    margin: 0;
     background: #fff;
   }
+
   option {
-    border: 1px solid #999999;
-    border-radius: 5px;
-    padding: 10px 15px;
-    margin: 10px;
-    width: 500px;
+    border: none;
+    border-radius: 0;
+    padding: 8px 12px;
+    margin: 0;
+    width: auto;
     background: #fff;
   }
+
   span {
-    color: red;
-    font-weight: bold;
+    color: #ef4444;
+    font-weight: 600;
   }
 `;
 
@@ -1495,103 +1524,140 @@ export const BotaoMenuActiveCadastro = styled(BotaoMenuCadastro)`
 `;
 
 // Novo CSS SIDE BAR
-// export const Container = styled.div`
-//   display: flex;
-//   width: 100%;
-// `;
+export const ContentLayout = styled.div`
+  display: flex;
+  width: 100%;
+  clear: both;
+  align-items: flex-start;
+  min-height: calc(100vh - 220px);
+  background: #f3f4f6;
+  padding-bottom: 32px;
+
+  @media (max-width: 1000px) {
+    flex-direction: column;
+    min-height: 0;
+  }
+`;
 
 export const Sidebar = styled.div.withConfig({
   shouldForwardProp: (prop) => prop !== "$isCollapsed",
 })<{ $isCollapsed: boolean }>`
-  width: ${(props) => (props.$isCollapsed ? "0" : "270px")};
-  background: linear-gradient(180deg, #ffffff 0%, #f8f9fa 100%);
-  padding: ${(props) => (props.$isCollapsed ? "0" : "32px 24px")};
-  position: absolute;
-  overflow-y: 1000px;
-  display: flex;
+  width: ${(props) => (props.$isCollapsed ? "0" : "280px")};
+  min-width: ${(props) => (props.$isCollapsed ? "0" : "280px")};
+  background: linear-gradient(180deg, #ffffff 0%, #f7fafc 100%);
+  padding: ${(props) => (props.$isCollapsed ? "0" : "20px 16px")};
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  overflow-x: hidden;
+  overflow-y: auto;
+  display: ${(props) => (props.$isCollapsed ? "none" : "flex")};
   flex-direction: column;
-  height: 100vh;
-  border-right: 1px solid rgba(0, 0, 0, 0.1);
-  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
-  transition: transform 0.3s ease-in-out;
+  gap: 4px;
+  height: calc(100vh - 40px);
+  max-height: calc(100vh - 40px);
+  border-right: 1px solid #e2e8f0;
+  box-shadow: 4px 0 18px rgba(5, 61, 104, 0.06);
+  transition: width 0.25s ease, padding 0.25s ease;
+  z-index: 15;
+  box-sizing: border-box;
 
   &::-webkit-scrollbar {
-    width: 8px;
+    width: 6px;
   }
 
   &::-webkit-scrollbar-thumb {
-    background-color: #888;
-    border-radius: 4px;
+    background-color: #94a3b8;
+    border-radius: 999px;
   }
 
   &::-webkit-scrollbar-track {
-    background-color: #f1f1f1;
+    background-color: transparent;
   }
 
   @media (max-width: 1000px) {
     position: relative;
-    width: auto;
+    width: 100%;
+    min-width: 100%;
     height: auto;
+    max-height: none;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    border-radius: 0;
-    z-index: 1000;
-    margin-bottom: 16px;
+    box-shadow: 0 4px 12px rgba(5, 61, 104, 0.08);
+    border-right: none;
+    border-bottom: 1px solid #e2e8f0;
+    z-index: 15;
   }
 `;
 
 export const ExpandButton = styled.button`
-  width: 50px;
-  height: 50px;
-  background: white;
-  color: rgb(102, 102, 102);
-  border: none;
-  border-radius: 50%;
-  position: absolute;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  width: 48px;
+  min-width: 48px;
+  height: 48px;
+  background: #fff;
+  color: #053d68;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(5, 61, 104, 0.08);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  postition: relative;
-  margin: 10px 0 0 10px;
-  z-index: 1000;
-
-  transition: background-color 0.3s ease;
+  margin: 12px 0 0 12px;
+  position: sticky;
+  top: 12px;
+  z-index: 15;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 
   &:hover {
-    background-color: #f3f4f6;
+    background-color: #f0f9ff;
+    border-color: #0085bd;
+    color: #0085bd;
   }
 
   @media (max-width: 1000px) {
-    width: 100%;
-    border-radius: 0;
-    margin: 0;
+    width: calc(100% - 24px);
+    margin: 12px;
+    border-radius: 10px;
   }
 `;
 
 export const CollapseButton = styled.button`
-  background: transparent;
-  color: rgb(102, 102, 102);
-  border: none;
+  background: #f0f9ff;
+  color: #0085bd;
+  border: 1px solid #dbeafe;
+  border-radius: 10px;
   cursor: pointer;
   align-self: flex-end;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+
+  &:hover {
+    background: #e0f2fe;
+  }
 `;
 
 export const MainContent = styled.div.withConfig({
   shouldForwardProp: (prop) => prop !== "isCollapsed",
 })<{ isCollapsed: boolean }>`
-  margin-left: ${(props) => (props.isCollapsed ? "70px" : "320px")};
-  padding: 1.25rem;
-  min-height: calc(100vh - 160px);
+  flex: 1;
+  min-width: 0;
+  margin-left: 0;
+  padding: 1.25rem 1.5rem 2.5rem;
+  min-height: calc(100vh - 220px);
+  box-sizing: border-box;
 
   @media (max-width: 1000px) {
     min-height: 0;
-    height: 80%;
-    margin: 30px;
+    margin: 0;
+    padding: 1rem 1rem 2.5rem;
+    width: 100%;
   }
 `;
 
@@ -1599,18 +1665,23 @@ export const SidebarItem = styled.div.withConfig({
   shouldForwardProp: (prop) => prop !== "active",
 })<{ active?: boolean }>`
   cursor: pointer;
-  padding: 0.75rem 1rem;
-  margin-bottom: 0.25rem;
-  font-size: 1rem;
+  padding: 0.7rem 0.9rem;
+  margin-bottom: 0.2rem;
+  font-size: 0.92rem;
+  font-weight: ${(props) => (props.active ? "600" : "500")};
   background-color: ${(props) => (props.active ? "#0085bd" : "transparent")};
-  color: ${(props) => (props.active ? "white" : "#333")};
-  border-radius: 4px;
-  transition: all 0.2s ease;
-  border-left: 3px solid transparent;
+  color: ${(props) => (props.active ? "#fff" : "#334155")};
+  border-radius: 10px;
+  transition: all 0.18s ease;
+  border-left: 3px solid
+    ${(props) => (props.active ? "#1caecc" : "transparent")};
+  display: flex;
+  align-items: center;
 
   &:hover {
-    background-color: ${(props) => (props.active ? "#0073a3" : "#e0e0e0")};
+    background-color: ${(props) => (props.active ? "#0073a3" : "#e8f4fa")};
     border-left-color: #0085bd;
+    color: ${(props) => (props.active ? "#fff" : "#053d68")};
   }
 
   &:active {
@@ -1620,17 +1691,14 @@ export const SidebarItem = styled.div.withConfig({
   &:last-child {
     margin-bottom: 0;
   }
-  &:first-child {
-    margin-top: 5px;
-  }
 `;
 
 export const SidebarTitle = styled.h2`
-  font-size: 1.25rem;
-  color: #333;
+  font-size: 1.05rem;
+  color: #053d68;
   margin: 0.5rem 0;
-  padding: 0 0.5rem 0.5rem;
-  border-bottom: 2px solid #ffff;
+  padding: 0 0.5rem 0.75rem;
+  border-bottom: 2px solid #e2e8f0;
 `;
 
 export const SidebarSection = styled.div`
@@ -1852,35 +1920,41 @@ export const DivFormCadastro = styled.div.withConfig({
   shouldForwardProp: (prop) => prop !== "active",
 })<{ active?: boolean }>`
   display: ${(props) => (props.active ? "block" : "none")};
-  background-color: white;
-  padding: 0 0 1.9rem;
-  border-radius: 7.6px;
-  box-shadow: 0 3.8px 5.7px rgba(0, 0, 0, 0.1);
+  background-color: #fff;
+  padding: 0 0 1.25rem;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06);
   width: 100%;
   z-index: 1;
-  margin: 0px auto;
+  margin: 0 auto;
   position: relative;
-  color: #333;
+  color: #334155;
   overflow: hidden;
+  box-sizing: border-box;
 
   ${DivTituloForm} {
     display: flex;
-    width: auto;
-    padding: 15px;
+    align-items: center;
+    width: 100%;
+    padding: 0.95rem 1.25rem;
     color: #fff;
     margin: 0;
-    background-color: #0085bd;
-    border-top-left-radius: 6px;
-    border-top-right-radius: 6px;
-    font-weight: bolder;
+    background: linear-gradient(135deg, #0085bd 0%, #1caecc 100%);
+    border-radius: 0;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 0.01em;
+    box-sizing: border-box;
   }
 
   .form-header {
-    background-color: none;
+    background-color: transparent;
     color: white;
     padding: 0.95rem;
-    margin: -1.9rem -1.9rem 0.95rem -1.9rem;
-    border-radius: 7.6px 7.6px 0 0;
+    margin: 0;
+    border-radius: 12px 12px 0 0;
   }
 
   .form-title {
@@ -1893,119 +1967,197 @@ export const DivFormCadastro = styled.div.withConfig({
   table {
     width: 100%;
     border-collapse: separate;
-    padding: 9.5px 10px 0 10px;
-    border-spacing: 0 9.5px;
+    padding: 12px 16px 0;
+    border-spacing: 12px 8px;
+    table-layout: fixed;
   }
 
   td {
-    padding: 0 0.475rem;
+    padding: 0;
     vertical-align: top;
   }
 
-  ${InputG}, ${InputM}, ${InputP} {
-    margin-bottom: 1.2rem;
+  ${InputP},
+  ${InputM},
+  ${InputG} {
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 0;
+    box-sizing: border-box;
   }
 
-  ${InputG}, ${InputM}, ${InputP} {
-    width: 95%;
+  ${DivEixo} {
+    flex-direction: row;
+    display: flex;
+    align-items: center;
+    width: auto;
+    margin: 1.25rem 1.25rem 0.5rem;
+    padding: 0.5rem 0;
+    border-bottom: 2px solid #e2e8f0;
+    color: #053d68;
+    font-weight: 700;
+    font-size: 0.95rem;
   }
 
   label {
     display: block;
-    margin-bottom: 0.475rem;
-    font-weight: bold;
-    font-size: 15.2px;
-    color: #333;
+    margin: 0 0 0.35rem 0;
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: #475569;
+    letter-spacing: 0.01em;
   }
 
   input[type="text"],
   input[type="email"],
   input[type="tel"],
-  select {
+  input[type="number"],
+  input[type="password"],
+  select,
+  textarea {
     width: 100%;
-    padding: 0.75rem;
-    border: 1px solid #ccc;
-    border-radius: 4px;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
     box-sizing: border-box;
-    font-size: 16px;
-    line-height: 1.5;
-    transition: all 0.3s ease;
-    color: #333;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    color: #1e293b;
     background-color: #fff;
+    margin: 0;
+    float: none;
     -webkit-appearance: none;
     -moz-appearance: none;
     appearance: none;
 
     &:focus {
       outline: none;
-      border-color: #008080;
-      box-shadow: 0 0 0 3px rgba(0, 128, 128, 0.1);
+      border-color: #0085bd;
+      box-shadow: 0 0 0 3px rgba(0, 133, 189, 0.15);
     }
 
-    &:hover {
-      border-color: #999;
+    &:hover:not(:disabled):not(:focus) {
+      border-color: #94a3b8;
     }
 
     &::placeholder {
-      color: #999;
+      color: #94a3b8;
       opacity: 1;
     }
 
     &:disabled {
-      background-color: #f5f5f5;
+      background-color: #f1f5f9;
+      color: #64748b;
       cursor: not-allowed;
+      border-color: #e2e8f0;
     }
+  }
+
+  textarea {
+    min-height: 120px;
+    resize: vertical;
   }
 
   select {
     padding-right: 2rem;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23333' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23475569' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 0.75rem center;
     background-size: 12px;
   }
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    width: auto;
+    margin: 0 0.5rem 0 0;
+    accent-color: #0085bd;
+    cursor: pointer;
+  }
+
+  span {
+    color: #ef4444;
+    font-weight: 600;
+  }
+
   .required::after {
     content: "*";
-    color: red;
-    margin-left: 0.2375rem;
+    color: #ef4444;
+    margin-left: 0.25rem;
   }
 
   ${SubmitButtonContainer} {
-    margin-top: 11.4rem;
+    position: static;
+    margin-top: 1rem;
+    padding: 0.5rem 1.25rem 0.25rem;
+    width: auto;
     display: flex;
     justify-content: flex-end;
+    gap: 0.75rem;
   }
 
   ${SubmitButton} {
     background-color: #0085bd;
-    color: white;
+    color: #fff;
     border: none;
-    margin: 6.65px 1.9px 0.95px 0;
-    padding: 0.7125rem 1.9rem;
-    border-radius: 3.8px;
+    margin: 0;
+    padding: 0.7rem 1.5rem;
+    border-radius: 8px;
     cursor: pointer;
     font-size: 0.95rem;
-    font-weight: bold;
-    transition: background-color 0.285s ease, transform 0.095s ease;
+    font-weight: 600;
+    width: auto;
+    min-width: 110px;
+    float: none;
+    box-shadow: 0 2px 6px rgba(0, 133, 189, 0.25);
+    transition: background-color 0.2s ease, transform 0.1s ease,
+      box-shadow 0.2s ease;
 
     &:hover {
-      background-color: #006666;
+      background-color: #0277bd;
+      box-shadow: 0 4px 10px rgba(0, 133, 189, 0.3);
     }
 
     &:active {
-      transform: translateY(0.95px);
+      transform: translateY(1px);
     }
   }
 
   @media (max-width: 1000px) {
-    width: 95%;
+    width: 100%;
     margin: 0;
 
-    td {
+    table {
+      padding: 0.5rem 0.75rem 0;
+      border-spacing: 0 0.35rem;
+    }
+
+    tr {
       display: flex;
       flex-direction: column;
-      align-items: stretch;
-      width: 95%;
+      width: 100%;
+    }
+
+    td {
+      display: block;
+      width: 100% !important;
+      padding: 0.15rem 0;
+    }
+
+    ${InputP},
+    ${InputM},
+    ${InputG} {
+      width: 100%;
+      max-width: 100%;
+    }
+
+    ${SubmitButtonContainer} {
+      justify-content: stretch;
+      padding: 0.75rem;
+
+      ${SubmitButton} {
+        width: 100%;
+      }
     }
   }
 `;
@@ -2018,13 +2170,13 @@ export const StepperContainer = styled.div`
 export const StepperWrapper = styled.div`
   display: flex;
   justify-content: space-between;
-  margin-bottom: 20px;
+  margin: 1rem 1.25rem 2.5rem;
   position: relative;
 
   &::before {
     content: "";
     position: absolute;
-    background: #ddd;
+    background: #e2e8f0;
     height: 2px;
     width: 100%;
     top: 50%;
@@ -2035,34 +2187,38 @@ export const StepperWrapper = styled.div`
 `;
 
 export const StepButton = styled.div<{ active?: boolean; completed?: boolean }>`
-  width: 50px;
-  height: 50px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   background-color: ${(props) =>
-    props.completed ? "#008080" : props.active ? "#2dd9d0" : "#fff"};
+    props.completed ? "#0085bd" : props.active ? "#1caecc" : "#fff"};
   border: 2px solid
     ${(props) =>
-      props.completed ? "#008080" : props.active ? "#2dd9d0" : "#ddd"};
+      props.completed ? "#0085bd" : props.active ? "#1caecc" : "#cbd5e1"};
   display: flex;
   justify-content: center;
   align-items: center;
-  color: ${(props) => (props.completed || props.active ? "#fff" : "#666")};
-  font-weight: bold;
+  color: ${(props) => (props.completed || props.active ? "#fff" : "#64748b")};
+  font-weight: 700;
   position: relative;
   z-index: 2;
   cursor: pointer;
-  transition: all 0.3s ease;
+  box-shadow: ${(props) =>
+    props.active || props.completed
+      ? "0 2px 8px rgba(0, 133, 189, 0.25)"
+      : "none"};
+  transition: all 0.2s ease;
 `;
 
 export const StepLabel = styled.div<{ active?: boolean }>`
   position: absolute;
-  top: 60px;
+  top: 54px;
   left: 50%;
   transform: translateX(-50%);
   text-align: center;
-  color: ${(props) => (props.active ? "#008080" : "#666")};
-  font-size: 14px;
-  font-weight: ${(props) => (props.active ? "bold" : "normal")};
+  color: ${(props) => (props.active ? "#0085bd" : "#64748b")};
+  font-size: 13px;
+  font-weight: ${(props) => (props.active ? "600" : "500")};
   width: 90px;
 `;
 
@@ -2074,9 +2230,10 @@ export const StepContent = styled.div<{ active?: boolean }>`
 export const StepperNavigation = styled.div`
   display: flex;
   justify-content: space-between;
-  margin-top: 20px;
-  padding: 20px 0;
-  border-top: 1px solid #ddd;
+  margin: 1.25rem 1.25rem 0;
+  padding: 1rem 0 0.25rem;
+  border-top: 1px solid #e2e8f0;
+  gap: 0.75rem;
 `;
 
 export const SteppButton = styled.button<{
@@ -2085,11 +2242,11 @@ export const SteppButton = styled.button<{
 }>`
   padding: 10px 20px;
   border: none;
-  border-radius: 5px;
-  background-color: ${(props) => (props.active ? "#666" : "#008080")};
+  border-radius: 8px;
+  background-color: ${(props) => (props.active ? "#64748b" : "#0085bd")};
   color: white;
   cursor: pointer;
-  font-weight: bold;
+  font-weight: 600;
   transition: all 0.3s ease;
 
   &:hover {

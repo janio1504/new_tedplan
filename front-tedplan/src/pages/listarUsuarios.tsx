@@ -81,7 +81,8 @@ export default function Postagens({
     formState: { errors },
   } = useForm();
 
-  const { permission } = useContext(AuthContext);
+  const { permission, canManageUsers, canManageUserOfMunicipio, canAccessTedplanAdmin } =
+    useContext(AuthContext);
 
   const [isModalEditorVisible, setModalEditorVisible] = useState(false);
   const { signOut} = useContext(AuthContext);

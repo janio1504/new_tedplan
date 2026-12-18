@@ -1,0 +1,93 @@
+erDiagram
+  MUNICIPIOS ||--o{ USUARIO : "id_municipio"
+  MUNICIPIOS ||--o| TITULAR_SERVICOS_MS : "id_municipio"
+  MUNICIPIOS ||--o| PS_ABASTECIMENTO_AGUA : "id_municipio"
+  MUNICIPIOS ||--o| PS_ESGOTAMENTO_SANITARIO : "id_municipio"
+  MUNICIPIOS ||--o| PS_DRENAGEM_AGUAS_PLUVIAIS : "id_municipio"
+  MUNICIPIOS ||--o| PS_RESIDUO_SOLIDO : "id_municipio"
+  MUNICIPIOS ||--o| REGULADOR_FISCALIZADOR_SS : "id_municipio"
+  MUNICIPIOS ||--o| CONTROLE_SOCIAL_SMS : "id_municipio"
+  MUNICIPIOS ||--o| RESPONSAVEL_SIMISAB : "id_municipio"
+  MUNICIPIOS ||--o| DADOS_DEMOGRAFICOS : "id_municipio"
+  MUNICIPIOS ||--o| DADOS_GEOGRAFICOS : "id_municipio"
+  MUNICIPIOS ||--o{ POLITICA_MUNICIPAL : "id_municipio"
+  MUNICIPIOS ||--o{ PLANO_MUNICIPAL : "id_municipio"
+  MUNICIPIOS ||--o{ PARTICIPACAO_CONTROLE_SOCIAL : "id_municipio"
+  MUNICIPIOS ||--o{ GESTAO_ASSOCIADA : "id_municipio"
+  MUNICIPIOS ||--o{ REPRESENTANTE_SERVICOS_GA : "id_municipio"
+  MUNICIPIOS ||--o{ CONSELHO_MUNICIPAL_SANEAMENTO_BASICO : "id_municipio"
+  MUNICIPIOS ||--o{ UNIDADES : "id_municipio"
+  MUNICIPIOS ||--o{ INDICADOR_MUNICIPIO : "id_municipio"
+  MUNICIPIOS ||--o{ AGUA : "id_municipio"
+  MUNICIPIOS ||--o{ ESGOTO : "id_municipio"
+  MUNICIPIOS ||--o{ DRENAGEM_AGUAS_PLUVIAIS : "id_municipio"
+  MUNICIPIOS ||--o{ RESIDUOS_SOLIDOS_COLETA : "id_municipio"
+
+  EIXOS ||--o{ MENU : "id_eixo"
+  EIXOS ||--o{ TIPO_UNIDADE : "id_eixo"
+  EIXOS ||--o{ UNIDADES : "id_eixo"
+  EIXOS ||--o{ INDICADOR_MUNICIPIO : "id_eixo"
+  MENU ||--o{ MENU_ITEM : "id_menu"
+  MENU_ITEM ||--o{ INDICADOR : "id_menu_item"
+  INDICADOR ||--o{ INDICADOR_MUNICIPIO : "id_indicador"
+  INDICADOR ||--o{ TIPO_CAMPO_INDICADOR : "id_indicador"
+  TIPO_CAMPO_INDICADOR ||--o{ SELECT_OPTIONS : "id_tipo_campo_indicador"
+  INDICADOR ||--o{ ITEM_CHECK_BOX : "id_indicador"
+  TIPO_UNIDADE ||--o{ UNIDADES : "id_tipo_unidade"
+  UNIDADES ||--o{ INDICADOR_MUNICIPIO : "id_unidade"
+
+  MUNICIPIOS {
+    int id_municipio PK
+    string nome
+    string codigo_ibge
+    string cnpj
+  }
+
+  EIXOS {
+    int id_eixo PK
+    string nome
+  }
+
+  MENU {
+    int id_menu PK
+    string titulo
+    int id_modulo
+    int id_eixo FK
+  }
+
+  MENU_ITEM {
+    int id_menu_item PK
+    string nome_menu_item
+    int id_menu FK
+  }
+
+  INDICADOR {
+    int id_indicador PK
+    string codigo_indicador
+    string nome_indicador
+    int id_menu_item FK
+  }
+
+  INDICADOR_MUNICIPIO {
+    int id_incicador_municipio PK
+    int id_indicador FK
+    int id_municipio FK
+    int id_unidade FK
+    int id_eixo FK
+    int ano
+    string valor_indicador
+  }
+
+  UNIDADES {
+    int id_unidade PK
+    string nome_unidade
+    int id_tipo_unidade FK
+    int id_eixo FK
+    int id_municipio FK
+  }
+
+  TIPO_UNIDADE {
+    int id_tipo_unidade PK
+    string nome_tipo_unidade
+    int id_eixo FK
+  }

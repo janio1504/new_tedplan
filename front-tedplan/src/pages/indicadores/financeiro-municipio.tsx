@@ -71,8 +71,9 @@ interface MunicipioProps {
 }
 
 export default function Financeiro({ municipio }: MunicipioProps) {
-  const { usuario, isEditor, isAuthenticated, anoEditorSimisab, permission } =
+  const { usuario, canEditCadastroGestao, isAuthenticated, anoEditorSimisab, permission } =
     useContext(AuthContext);
+  const isEditor = canEditCadastroGestao;
   const [isMunicipio, setMunicipio] = useState<IMunicipio | any>(municipio);
   const {
     register,
@@ -3217,7 +3218,7 @@ export default function Financeiro({ municipio }: MunicipioProps) {
               </DivFormEixo>
             </DivForm>
 
-            {anoSelected && usuario?.id_permissao !== 4 && (
+            {anoSelected && canEditCadastroGestao && (
               <SubmitButton type="submit">Gravar</SubmitButton>
             )}
           </Form>

@@ -2,7 +2,7 @@
  * Calculadora de fórmulas com indicadores municipais.
  *
  * - CÓDIGO do indicador (ex: IFAP003) identifica qual fórmula usar
- * - FÓRMULA usa códigos de valor_indicador (ex: GFI2335, GFI2336)
+ * - FÓRMULA usa códigos de valor_indicador (ex: GFI2335, GTA0003_A)
  * - getDadosCodigos busca indicadores; valor_indicador (string) é convertido para número
  * - Resultado é usado em gráficos e listas
  */
@@ -20,10 +20,14 @@ export interface OpcoesCalculo {
   valorPadrao?: number | null;
 }
 
-const REGEX_CODIGO = /\b[A-Z]{2,}[A-Z0-9]*\b/g;
+/** Códigos SINISA: GTA0001, GTA0003_A, OGM-X, etc. */
+const REGEX_CODIGO = /\b[A-Z]{2,}[A-Z0-9]*(?:[_-][A-Z0-9]+)*\b/g;
+const PALAVRAS_RESERVADAS = new Set(["SUM", "ANO"]);
 
 /** Converte valor_indicador (string) para número */
-export function parseValorToNumber(valor: string | number | null | undefined): number {
+export function parseValorToNumber(
+  valor: string | number | null | undefined
+): number {
   if (valor === null || valor === undefined) return 0;
   if (typeof valor === "number" && !Number.isNaN(valor)) return valor;
   const str = String(valor).trim();
@@ -32,14 +36,31 @@ export function parseValorToNumber(valor: string | number | null | undefined): n
   return Number.isNaN(num) ? 0 : num;
 }
 
-/** Extrai códigos da fórmula (ex: GFI2335, DFE0002) */
+/** Extrai códigos da fórmula (ex: GFI2335, GTA0003_A, OGM-X) */
 export function extrairCodigosFormula(formula: string): string[] {
-  const matches = formula.match(REGEX_CODIGO);
-  return matches ? Array.from(new Set(matches)) : [];
+  const normalized = formula
+    .replace(/∑/g, "SUM ")
+    .replace(/\bSUM\s+/gi, " ");
+  const matches = normalized.match(REGEX_CODIGO) || [];
+  return Array.from(
+    new Set(matches.filter((c) => !PALAVRAS_RESERVADAS.has(c.toUpperCase())))
+  );
 }
 
 function normalizarExpressao(expr: string): string {
-  return expr.replace(/\s*x\s*/gi, " * ").trim();
+  return expr
+    .replace(/∑/g, "SUM ")
+    .replace(/\bSUM\s+/gi, " ")
+    .replace(/[{[]/g, "(")
+    .replace(/[}\]]/g, ")")
+    // só " x " como multiplicação (não confundir com OGM-X, GTA0003_A, etc.)
+    .replace(/\s+[xX]\s+/g, " * ")
+    .replace(/\b(\d{1,3}(?:\.\d{3})+)\b/g, (m) => m.replace(/\./g, ""))
+    .trim();
+}
+
+function escapeRegExp(s: string): string {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
 function substituirFormulaComValores(
@@ -47,14 +68,19 @@ function substituirFormulaComValores(
   dadosMap: Record<string, number>
 ): string {
   let expr = normalizarExpressao(formula);
-  for (const [codigo, valor] of Object.entries(dadosMap)) {
-    expr = expr.replace(new RegExp(`\\b${codigo}\\b`, "g"), String(valor));
+  const codigos = Object.keys(dadosMap).sort((a, b) => b.length - a.length);
+  for (const codigo of codigos) {
+    const valor = dadosMap[codigo];
+    expr = expr.replace(
+      new RegExp(`\\b${escapeRegExp(codigo)}\\b`, "g"),
+      String(valor)
+    );
   }
   return expr;
 }
 
 function avaliarExpressao(expr: string): number {
-  const sanitized = expr.replace(/[^\d\s\+\-\*\/\(\)\.]/g, "");
+  const sanitized = expr.replace(/[^\d\s+\-*/().]/g, "");
   try {
     const fn = new Function(`return (${sanitized})`);
     const result = fn();
@@ -64,15 +90,28 @@ function avaliarExpressao(expr: string): number {
   }
 }
 
+/** Normaliza resposta da API get-por-codigos para array de indicadores */
+export function normalizarListaIndicadores(payload: unknown): DadosIndicador[] {
+  if (Array.isArray(payload)) return payload as DadosIndicador[];
+  if (payload && typeof payload === "object") {
+    const data = (payload as { data?: unknown }).data;
+    if (Array.isArray(data)) return data as DadosIndicador[];
+  }
+  return [];
+}
+
 /** Converte array de indicadores em mapa codigo -> valor (número) */
 export function indicadoresParaMapa(
   indicadores: DadosIndicador[],
   ano?: number
 ): Record<string, number> {
   const map: Record<string, number> = {};
+  const anoNum = ano != null ? Number(ano) : undefined;
   for (const ind of indicadores) {
-    if (ano != null && ind.ano != null && ind.ano !== ano) continue;
-    map[ind.codigo_indicador] = parseValorToNumber(ind.valor_indicador);
+    if (!ind?.codigo_indicador) continue;
+    if (anoNum != null && ind.ano != null && Number(ind.ano) !== anoNum) continue;
+    const codigo = String(ind.codigo_indicador).trim();
+    map[codigo] = parseValorToNumber(ind.valor_indicador);
   }
   return map;
 }
@@ -95,7 +134,7 @@ export function calcularFormula(
   if (faltando.length > 0) return valorPadrao;
 
   const expr = substituirFormulaComValores(formula, dadosMap);
-  let result = avaliarExpressao(expr);
+  const result = avaliarExpressao(expr);
 
   if (Number.isNaN(result) || !Number.isFinite(result)) return valorPadrao;
 
@@ -122,7 +161,7 @@ export async function calcularPorCodigo(
 ): Promise<number | null> {
   const formula = getFormula(codigoIndicador);
   if (!formula) return opcoes.valorPadrao ?? null;
-  
+
   const codigos = extrairCodigosFormula(formula);
   if (codigos.length === 0) return opcoes.valorPadrao ?? null;
 
@@ -140,7 +179,10 @@ export async function calcularPorCodigo(
  * Uso: const getDados = criarGetDadosPorApi(api);
  */
 export function criarGetDadosPorApi(apiClient: {
-  get: (url: string, config?: { params?: Record<string, unknown> }) => Promise<{ data: unknown }>;
+  get: (
+    url: string,
+    config?: { params?: Record<string, unknown> }
+  ) => Promise<{ data: unknown }>;
 }): (
   codigos: string[],
   params: Record<string, unknown>

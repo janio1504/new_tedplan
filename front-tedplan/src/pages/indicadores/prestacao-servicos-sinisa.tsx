@@ -41,6 +41,7 @@ import MenuHorizontal from "../../components/MenuHorizontal";
 import { set } from "react-hook-form";
 import Link from "next/link";
 import { styled } from "styled-components";
+import { Footer } from "@/styles/dashboard-original";
 
 interface IMunicipio {
   id_municipio: string;
@@ -98,19 +99,19 @@ export default function HomeIndicadores({ Imunicipio }: MunicipioProps) {
     Router.push("/indicadores/financeiro-municipio");
   }
   async function handleAgua() {
-    Router.push("/indicadores/sinisa-agua");
+    Router.push("/indicadores/prestacao-servico-agua");
   }
   async function handleEsgoto() {
-    Router.push("/indicadores/sinisa-esgoto");
+    Router.push("/indicadores/prestacao-servico-esgoto");
   }
   async function handleDrenagem() {
-    Router.push("/indicadores/sinisa-drenagem");
+    Router.push("/indicadores/prestacao-servico-drenagem");
   }
   async function handleResiduosUnidade() {
-    Router.push("/indicadores/sinisa-residuos");
+    Router.push("/indicadores/prestacao-servico-residuos");
   }
   async function handleInstitucional() {
-    Router.push("/indicadores/sinisa-institucional");
+    Router.push("/indicadores/prestacao-servico-institucional");
   }
   async function handleManuais() {
     Router.push("/indicadores/Manuais");
@@ -268,7 +269,9 @@ const ServiceIcon = styled.div<{ rotation: number }>`
               height={100}
               alt="Modelo"
               />
-    </Container>
+    
+      <Footer>&copy; Todos os direitos reservados</Footer>
+</Container>
   );
 }
 

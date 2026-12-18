@@ -52,6 +52,43 @@ export const FORMULAS_AGUAS_PLUVIAIS: Record<string, string> = {
   IGR0009: "(GAP2219 / GAP2101) x 100",
 };
 
+export const NOMES_AGUAS_PLUVIAIS: Record<string, string> = {
+  IGE0001: "Parcela de área urbanizada em relação à área total",
+  IFAP001: "Produtividade de pessoal dos serviços de Drenagem e Manejo das Águas Pluviais Urbanas",
+  IFAP002: "Participação do pessoal próprio nos serviços de Drenagem e Manejo das Águas Pluviais Urbanas",
+  IFAP003: "Participação do pessoal terceirizado nos serviços de Drenagem e Manejo das Águas Pluviais Urbanas",
+  IFAP004: "Receita operacional total média dos serviços de Drenagem e Manejo das Águas Pluviais Urbanas",
+  IFAP005: "Incidência de cobrança dos serviços de Drenagem e Manejo das Águas Pluviais Urbanas nos imóveis existentes",
+  IFAP006: "Despesa total média dos serviços de Drenagem e Manejo das Águas Pluviais Urbanas",
+  IFAP007: "Participação das despesas totais dos serviços de Drenagem e Manejo das Águas Pluviais Urbanas na despesa total do município",
+  IFAP008: "Despesa total média per capita dos serviços de Drenagem e Manejo das Águas Pluviais Urbanas",
+  IFAP009: "Margem das despesas totais com os serviços de Drenagem e Manejo de Águas Pluviais urbanas",
+  IFAP010: "Investimento total médio per capita nos serviços de Drenagem e Manejo de Águas Pluviais Urbanas",
+  IAP0001: "Parcela de vias públicas pavimentadas na área urbana",
+  IAP0002: "Parcela de vias públicas com redes de águas pluviais subterrâneas na área urbana",
+  IAP0003: "Parcela de parques lineares na área urbana",
+  IAP0004: "Parcela de cursos d'água naturais perenes com canalização aberta",
+  IAP0005: "Parcela de cursos d'água naturais perenes com canalização fechada",
+  IAP0006: "Parcela de cursos d'água naturais perenes com diques",
+  IAP0007: "Quantidade média de pontos de captação de águas pluviais em vias públicas urbanas pavimentadas",
+  IAP0008: "Quantidade média de pontos de captação de águas pluviais em vias públicas urbanas com redes de águas pluviais subterrâneas",
+  IAP0009: "Quantidade média de poços de visita (PV) em vias públicas urbanas com redes de águas pluviais subterrâneas",
+  IGR0001: "Parcela de domicílios sujeitos a risco de inundação ou alagamento na área urbana",
+  IGR0002: "Parcela da população impactada por eventos hidrológicos",
+  IGR0003: "Quantidade média de óbitos por habitante em decorrência de eventos hidrológicos",
+  IGR0004: "Quantidade média de pessoas realocadas por habitante em decorrência de eventos hidrológicos",
+  IGR0005: "Quantidade média de pessoas impactadas em decorrência de eventos hidrológicos por evento",
+  IGR0006: "Quantidade média de pessoas impactadas em decorrência de eventos hidrológicos em 5 anos",
+  IGR0007: "Quantidade média de óbitos em decorrência de eventos hidrológicos por evento",
+  IGR0008: "Quantidade média de óbitos em decorrência de eventos hidrológicos em 5 anos",
+  IGR0009: "Parcela de imóveis atingidos por eventos hidrológicos",
+};
+
+export function getNome(codigo: string): string | undefined {
+  return NOMES_AGUAS_PLUVIAIS[codigo];
+}
+
+
 export type CodigoFormula = keyof typeof FORMULAS_AGUAS_PLUVIAIS;
 
 export function getFormula(codigo: string): string | undefined {
@@ -64,3 +101,8 @@ export function isCodigoCalculado(codigo: string): boolean {
 
 /** Lista de códigos que são calculados por fórmula (para filtros, etc.) */
 export const CODIGOS_CALCULADOS = Object.keys(FORMULAS_AGUAS_PLUVIAIS);
+
+export function getLabel(codigo: string): string {
+  const nome = NOMES_AGUAS_PLUVIAIS[codigo];
+  return nome ? `${codigo} - ${nome}` : codigo;
+}
